@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap URL is written at deploy time once a real domain is configured
+# (see DEPLOYMENT_INSTRUCTIONS.md). The build emits /sitemap.xml.

@@ -1,0 +1,132 @@
+---
+// Demo B — Payment identity preservation (AGRN-0001).
+// Data below is taken from the published synthetic fixtures in
+// agorail-labs/research-notes v1.0.0 (fixtures/min_pair_alpha.xml,
+// fixtures/min_pair_beta.xml, corpus66/perm0.xml) and from the note's
+// verified replay results. This is an illustrative visualization of
+// verified published results — NOT a live parser execution.
+const U = {
+  a: '3f6b8f2e-7c4a-4d1b-9e2a-5c8d0a1b2c3d',
+  b: 'a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d',
+  p1: '00000000-0000-4000-8000-000000000001',
+  p2: '00000000-0000-4000-8000-000000000002',
+  p3: '00000000-0000-4000-8000-000000000003',
+  p4: '00000000-0000-4000-8000-000000000004',
+};
+---
+<div class="demo-panel" data-demo-b>
+  <div class="demo-head">
+    <span class="demo-title">Demo B — Does the rejected payment keep its identity?</span>
+    <span class="sim-tag">Illustrative — verified published results, not a live parser run</span>
+  </div>
+  <div class="demo-body">
+    <p class="small">
+      From <a href="/notes/agrn-0001">AGRN-0001</a>: the synthetic fixtures below are the actual
+      inputs published in <span class="mono">agorail-labs/research-notes</span> v1.0.0. Choose a
+      fixture set and a parser version; the parsed output and reconciliation outcome shown are
+      the note's verified results for those inputs.
+    </p>
+    <form>
+      <fieldset>
+        <legend>Fixture set (synthetic, published)</legend>
+        <label><input type="radio" name="ds" value="pair" checked />
+          Minimal pair — two reports differing only in <span class="mono">OrgnlUETR</span> (<span class="mono">min_pair_alpha.xml</span> / <span class="mono">min_pair_beta.xml</span>)</label>
+        <label><input type="radio" name="ds" value="perm" />
+          Permutation representative — four transactions, four statuses
+          (<span class="mono">corpus66/perm0.xml</span>)</label>
+      </fieldset>
+      <fieldset>
+        <legend>Parser version (hupe1980/sepa)</legend>
+        <label><input type="radio" name="ver" value="0.10.0" checked /> 0.10.0 — before the fix</label>
+        <label><input type="radio" name="ver" value="0.11.0" /> 0.11.0 — with the maintainer's TransactionRefs fix</label>
+      </fieldset>
+    </form>
+
+    <h2 class="serif demo-subhead">Input (as published)</h2>
+    <div id="db-input"></div>
+    <h2 class="serif demo-subhead">Parsed result</h2>
+    <div id="db-parsed"></div>
+    <h2 class="serif demo-subhead">Reconciliation outcome</h2>
+    <p id="db-outcome" role="status"></p>
+
+    <details>
+      <summary class="small">The differing line in the minimal pair (verbatim from the fixtures)</summary>
+      <pre><code>alpha: &lt;TxInfAndSts&gt;&lt;OrgnlUETR&gt;{U.a}&lt;/OrgnlUETR&gt;&lt;TxSts&gt;RJCT&lt;/TxSts&gt;&lt;/TxInfAndSts&gt;
+beta:  &lt;TxInfAndSts&gt;&lt;OrgnlUETR&gt;{U.b}&lt;/OrgnlUETR&gt;&lt;TxSts&gt;RJCT&lt;/TxSts&gt;&lt;/TxInfAndSts&gt;</code></pre>
+    </details>
+
+    <h2 class="serif demo-subhead">Full-corpus results (static, from AGRN-0001 §4)</h2>
+    <div class="table-scroll"><table class="results">
+      <caption>Fresh three-version replay, 2026-12-20 — original 66-document corpus: 313 OrgnlUETR occurrences, 100 distinct values, 342 transaction rows.</caption>
+      <thead>
+        <tr><th scope="col">Version</th><th scope="col" class="num">Preserved</th><th scope="col" class="num">Association correct</th><th scope="col" class="num">Distinct parsed docs (of 66)</th><th scope="col" class="num">24-permutation set distinct</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">0.10.0</td><td class="num">0/313</td><td class="num">0/313</td><td class="num">27</td><td class="num">1</td></tr>
+        <tr><td class="num">0.11.0</td><td class="num">313/313</td><td class="num">313/313</td><td class="num">63</td><td class="num">24</td></tr>
+        <tr><td class="num">0.12.0</td><td class="num">313/313</td><td class="num">313/313</td><td class="num">63</td><td class="num">24</td></tr>
+      </tbody>
+    </table></div>
+    <p class="limits-footnote">
+      Limits: the remaining 0.11.0/0.12.0 “collisions” are byte-identical duplicate inputs
+      (none1–none4.xml), not parser collisions. Negative control: documents with no references
+      gain no UETR in any version. The UETR-only row shape is schema-permitted, not observed bank
+      practice — see the note's limitations.
+    </p>
+  </div>
+</div>
+
+<script define:vars={{ U }}>
+  const root = document.querySelector('[data-demo-b]');
+  if (root) {
+    const sets = {
+      pair: {
+        rows: [
+          { doc: 'report_alpha', uetr: U.a, sts: 'RJCT' },
+          { doc: 'report_beta', uetr: U.b, sts: 'RJCT' },
+        ],
+        outcomes: {
+          '0.10.0': 'Ambiguous. The two reports parse to identical results and no UETR is exposed: from the parsed report alone, the rejected payment cannot be routed to the correct invoice. Any roster-based routing must be wrong in one of the two worlds.',
+          '0.11.0': 'Matched by identity. Each parsed report exposes its own UETR as refs.uetr, the two parsed documents differ, and the rejected payment routes to the invoice its UETR names.',
+        },
+      },
+      perm: {
+        rows: [
+          { doc: 'perm0 · tx 1', uetr: U.p1, sts: 'ACSC' },
+          { doc: 'perm0 · tx 2', uetr: U.p2, sts: 'RJCT' },
+          { doc: 'perm0 · tx 3', uetr: U.p3, sts: 'PDNG' },
+          { doc: 'perm0 · tx 4', uetr: U.p4, sts: 'ACSP' },
+        ],
+        outcomes: {
+          '0.10.0': 'Ambiguous. All four transactions parse without a UETR, so the rejected transaction (tx 2) carries no identity. Across the full control, all 24 permutations of UETR-to-status assignments collapse to 1 distinct parsed result.',
+          '0.11.0': 'Matched by identity. Every transaction keeps its UETR; the rejected transaction routes to UETR ' + U.p2 + '. Across the full control, the 24 permutations give 24 distinct parsed results.',
+        },
+      },
+    };
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const table = (rows, version) => {
+      const fixed = version !== '0.10.0';
+      let h = '<div class="table-scroll"><table class="results"><thead><tr><th scope="col">Document</th><th scope="col">OrgnlUETR in input</th><th scope="col">Status</th></tr></thead><tbody>';
+      for (const r of rows) h += `<tr><td class="mono">${esc(r.doc)}</td><td class="mono">${esc(r.uetr)}</td><td class="mono">${esc(r.sts)}</td></tr>`;
+      return h + '</tbody></table></div>';
+    };
+    const parsed = (rows, version) => {
+      const fixed = version !== '0.10.0';
+      let h = '<div class="table-scroll"><table class="results"><thead><tr><th scope="col">Document</th><th scope="col">' + (fixed ? 'refs.uetr after parsing' : 'UETR after parsing') + '</th><th scope="col">Status</th></tr></thead><tbody>';
+      for (const r of rows) h += `<tr><td class="mono">${esc(r.doc)}</td><td class="mono">${fixed ? esc(r.uetr) : '— dropped at parse; not exposed'}</td><td class="mono">${esc(r.sts)}</td></tr>`;
+      return h + '</tbody></table></div>';
+    };
+    const update = () => {
+      const ds = root.querySelector('input[name="ds"]:checked').value;
+      const ver = root.querySelector('input[name="ver"]:checked').value;
+      root.querySelector('#db-input').innerHTML = table(sets[ds].rows, ver);
+      root.querySelector('#db-parsed').innerHTML = parsed(sets[ds].rows, ver);
+      root.querySelector('#db-outcome').textContent = sets[ds].outcomes[ver];
+    };
+    root.querySelectorAll('input[name="ds"], input[name="ver"]').forEach((el) => el.addEventListener('change', update));
+    update();
+  }
+</script>
+<noscript>
+  <p class="small">With JavaScript disabled, the static full-corpus table above carries the verified results; the minimal pair parses identically under 0.10.0 and distinctly under 0.11.0, as reported in AGRN-0001.</p>
+</noscript>

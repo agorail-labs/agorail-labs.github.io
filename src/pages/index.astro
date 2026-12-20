@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import projectsData from '../data/projects.json';
+import reproData from '../data/reproductions.json';
+
+const featured = projectsData.projects.filter((p) => p.featured);
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Agorail',
+  alternateName: 'Agorail Labs',
+  url: 'https://github.com/agorail-labs',
+  slogan: 'Where commerce meets payments.',
+  founder: {
+    '@type': 'Person',
+    name: 'Arjun Garg',
+    url: 'https://github.com/arjun2075',
+    identifier: 'https://orcid.org/0009-0003-3474-0840',
+  },
+};
+---
+<Base
+  title="Where commerce meets payments"
+  description="An independent research and engineering platform exploring how commerce and payments work today, and how AI agents are transforming them."
+  jsonLd={orgJsonLd}
+>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1 class="tagline">Where commerce meets payments.</h1>
+          <p class="lede">
+            An independent research and engineering platform exploring how commerce and
+            payments work today, and how AI agents are transforming them.
+          </p>
+          <p>
+            Commerce runs on payment infrastructure — authorization, clearing, settlement,
+            refunds and reconciliation — and AI agents are beginning to act inside those
+            flows: buying, paying, cancelling and changing orders. Agorail Labs, the research
+            and open-source engineering initiative within Agorail founded by Arjun Garg,
+            studies that intersection. When an agent acts in a commercial flow, what record
+            would let a third party check what actually happened — and what the agent was
+            authorized to do? Each project takes one such question, builds the smallest thing
+            that can answer it, and publishes the code, the fixtures and the limits.
+          </p>
+          <p>
+            Research areas: <a href="/research#authorization">agent authorization &amp; auditability</a> ·
+            <a href="/research#commerce">agentic commerce &amp; payments</a> ·
+            <a href="/research#reliability">execution reliability</a> ·
+            <a href="/research#financial">financial correctness</a> ·
+            <a href="/research#interop">protocol interoperability</a> ·
+            <a href="/research#verification">reproducible verification</a>
+          </p>
+        </div>
+        <aside class="founder-card" aria-labelledby="founder-h">
+          <h2 id="founder-h">Arjun Garg</h2>
+          <p><strong>Founder and Lead Researcher</strong>, Agorail Labs — the research and
+            open-source engineering initiative within Agorail; independent research, not a
+            company and not affiliated with any employer.</p>
+          <p class="meta-row">
+            <span><a href="https://github.com/arjun2075">github.com/arjun2075</a></span>
+            <span><a href="https://orcid.org/0009-0003-3474-0840">ORCID 0009-0003-3474-0840</a></span>
+          </p>
+          <div class="cta-row">
+            <a class="btn" href="/notes/agrn-0001">Read AGRN-0001</a>
+            <a class="btn" href="/projects">Browse projects</a>
+            <a class="btn" href="https://github.com/agorail-labs">GitHub organization</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <section class="block band" aria-labelledby="featured-research">
+    <div class="wrap">
+      <h2 id="featured-research">Featured research — AGRN-0001</h2>
+      <div class="entry">
+        <p><span class="id-chip">AGRN-0001</span> <span class="kind">Upstream engineering case study · Research Notes</span></p>
+        <h3><a href="/notes/agrn-0001">When the Report Cannot Say Which Invoice Was Rejected: OrgnlUETR Preservation in a SEPA pain.002 Parser</a></h3>
+        <p>
+          In hupe1980/sepa 0.10.0, two schema-valid pain.002 reports differing only in
+          <span class="mono">OrgnlUETR</span> parsed identically: across the preserved 66-document
+          corpus the parser preserved 0/313 UETRs. After the upstream maintainer's fix, 0.11.0
+          and 0.12.0 each preserved 313/313 with correct per-transaction association.
+        </p>
+        <p class="meta-row"><span>Arjun Garg · 20 December 2026 · v1.0.0</span>
+          <span>DOI <a href="https://doi.org/10.5281/zenodo.25453798">10.5281/zenodo.25453798</a> (version DOI, Zenodo)</span>
+          <span><a href="/notes/agrn-0001">Read the note</a></span>
+          <span><a href="https://github.com/agorail-labs/research-notes/releases/download/v1.0.0/AGRN-0001.pdf">PDF</a></span>
+          <span><a href="/notes">All research notes</a></span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="repro-strip">
+    <div class="wrap">
+      <h2 id="repro-strip">Independent reproductions and references</h2>
+      <p class="measure">
+        Independent work by other people that reproduced, incorporated, or credited specific
+        contributions. None of it is an adoption of an Agorail Labs repository as a tool, and
+        none of it is an endorsement; the linked records say exactly what each record says.
+      </p>
+      {reproData.entries.map((e) => (
+        <div class="entry">
+          <h3><a href={`/reproductions#${e.id}`}>{e.title}</a></h3>
+          <p class="meta-row"><span>{e.who}</span></p>
+        </div>
+      ))}
+      <p class="mt"><a href="/reproductions">All reproduction records, with sources and framing</a></p>
+    </div>
+  </section>
+
+  <section class="block band" aria-labelledby="featured-tools">
+    <div class="wrap">
+      <h2 id="featured-tools">Featured developer tools</h2>
+      <div class="grid-cards">
+        {featured.map((p) => (
+          <article class="proj">
+            <h3><a href={p.repo}>{p.name}</a></h3>
+            <p>{p.description}</p>
+            <p class="foot">
+              <span class="chip">{p.maturity}</span>
+              <span class="mono">{p.latestTag}</span>
+              <a href={`/projects#${p.name}`}>Quick-start &amp; details</a>
+            </p>
+          </article>
+        ))}
+      </div>
+      <p class="mt">All fourteen public projects, searchable and filterable, are in the
+        <a href="/projects">Projects directory</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="demos">
+    <div class="wrap">
+      <h2 id="demos">Interactive demonstrations</h2>
+      <p class="measure">
+        Two lightweight demonstrations of verified published research. Both are labelled for
+        what they are — simulated or illustrative presentations, not live executions — and
+        each has a dedicated page with the full demonstration and its technical background.
+      </p>
+      <div class="teaser-grid">
+        <article class="teaser">
+          <h3><a href="/demos/authorization-evidence">What does this evidence establish?</a></h3>
+          <p>
+            One execution record, five kinds of evidence. Toggle which evidence is available
+            and watch which conclusions about the agent's authority are established,
+            contradicted, or not established.
+          </p>
+          <p class="foot"><span class="sim-tag">Simulated inputs — illustrative</span>
+            <a href="/demos/authorization-evidence">Open the demonstration</a></p>
+        </article>
+        <article class="teaser">
+          <h3><a href="/demos/payment-identity">Does the rejected payment keep its identity?</a></h3>
+          <p>
+            AGRN-0001's published synthetic fixtures under two parser versions: when the
+            <span class="mono">OrgnlUETR</span> identifier is dropped at parse time, a rejected
+            payment can no longer be routed to the invoice it belongs to.
+          </p>
+          <p class="foot"><span class="sim-tag">Illustrative — verified published results</span>
+            <a href="/demos/payment-identity">Open the demonstration</a></p>
+        </article>
+      </div>
+      <p class="mt">
+        <a class="btn" href="/contribute">How to contribute a reproduction</a>
+        <a class="btn" href="https://github.com/agorail-labs">Agorail Labs on GitHub</a>
+      </p>
+    </div>
+  </section>
+</Base>

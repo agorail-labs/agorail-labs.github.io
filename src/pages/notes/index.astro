@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const notes = (await getCollection('notes')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base
+  title="Research Notes"
+  description="Agorail Research Notes (AGRN): self-contained, reproducible technical research notes from Agorail Labs. Each note ships with the fixtures and tooling its claims depend on."
+>
+  <div class="wrap">
+    <section class="block">
+      <h1>Agorail Research Notes</h1>
+      <p class="measure">
+        Agorail Research Notes (AGRN) is a series of independently useful, reproducible technical
+        research notes — positive results, negative results, and upstream engineering case studies.
+        Every note is self-contained: its claims can be checked from the artifacts in the
+        <a href="https://github.com/agorail-labs/research-notes">research-notes repository</a> alone.
+        Notes are published through that repository; this page is the reading copy.
+      </p>
+      <p class="measure small muted">
+        Subscribe: <a href="/feed.xml">RSS feed</a>. No DOI has been assigned to any note unless
+        the note's page states one.
+      </p>
+    </section>
+    <section class="block" aria-label="Notes">
+      {notes.map((n) => (
+        <div class="entry">
+          <p><span class="id-chip">{n.data.id}</span> <span class="kind">{n.data.kind}</span></p>
+          <h2 class="entry-title"><a href={`/notes/${n.id}`}>{n.data.title}</a></h2>
+          <p>{n.data.finding}</p>
+          <p class="meta-row">
+            <span>{n.data.author}</span>
+            <span>{fmt(n.data.date)}</span>
+            <span>Version {n.data.version}</span>
+            {n.data.doi && n.data.doi !== 'none' && <span>DOI <a href={`https://doi.org/${n.data.doi}`}>{n.data.doi}</a></span>}
+            <span><a href={n.data.pdfUrl}>PDF</a></span>
+            <span><a href={n.data.reproUrl}>Reproducibility package</a></span>
+          </p>
+        </div>
+      ))}
+    </section>
+  </div>
+</Base>

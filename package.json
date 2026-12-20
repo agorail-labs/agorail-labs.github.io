@@ -1,0 +1,16 @@
+{
+  "name": "agorail-labs-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agorail Labs — official research website (private preview build, AG-03).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check-links": "node tools/check-links.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "entries": [
+    {
+      "body": "VLC-1's ADOPTION.md (row added 2026-12-18) records an independently implemented adapter for examples/octa-reconcile-vectors/ and a published cross-suite comparison — xq-1/xq-2, four controlled cases and a matrix with its applicability limits — using fixture copies byte-identical to VLC-1's at commit 5766a2e, pointing to agorail-labs/agentproto-freshness-demo commit ca56f45.",
+      "framing": "ADOPTION.md's own framing: “Nothing here is a testimonial or an endorsement: it records what other people did.”",
+      "id": "vlc-1",
+      "links": [
+        [
+          "VLC-1 ADOPTION.md",
+          "https://github.com/MattyIceMatrix/vlc-1/blob/main/ADOPTION.md"
+        ],
+        [
+          "agentproto-freshness-demo @ ca56f45",
+          "https://github.com/agorail-labs/agentproto-freshness-demo"
+        ]
+      ],
+      "quote": "Arjun Garg (agorail-labs) | Implemented an independent adapter for examples/octa-reconcile-vectors/ and published a cross-suite comparison: xq-1/xq-2, four controlled cases and a matrix with its applicability limits. Its fixture copies are byte-identical to this repository's at 5766a2e",
+      "title": "VLC-1 — independent adapter and cross-suite comparison, credited in ADOPTION.md",
+      "who": "Matthew Moore (GitHub: MattyIceMatrix), author of VLC-1"
+    },
+    {
+      "body": "PR #33, “interop: add octa-reconcile vectors (journal-only decision)”, was merged on 19 December 2026 (merge commit d39776f). Its provenance statement reads: “All files are byte-identical to examples/octa-reconcile-vectors/ in MattyIceMatrix/vlc-1, the fixture commit 5766a2e that Arjun Garg's independent cross-suite comparison pinned (agorail-labs/agentproto-freshness-demo @ ca56f45).” The maintainer accepted both documented divergences (hash-chain form, reconcile-vectors/ directory) as submitted. The chain is: the Q1 cross-suite comparison → VLC-1 fixtures → the AAE conformance suite (for draft-kroehl-agentic-trust-aae-00). The PR itself describes the vector set at submission as “proposed, not frozen, and not a conformance claim”.",
+      "framing": "This is incorporation of vectors whose provenance cites the comparison — not adoption of an Agorail tool.",
+      "id": "aae-33",
+      "links": [
+        [
+          "AAE PR #33",
+          "https://github.com/MoltyCel/aae-conformance-vectors/pull/33"
+        ]
+      ],
+      "quote": null,
+      "title": "AAE conformance vectors — PR #33, merged",
+      "who": "MoltyCel/aae-conformance-vectors; PR authored by MattyIceMatrix"
+    },
+    {
+      "body": "Brennan Zambo independently ran the composition example (factorial/) from aer1-authorization-availability-demo at pinned commit 2eae055 against his own draft (run against revision -26, its closing revision) and published a per-claim report on 16 December 2026. As reported by Zambo: all steps passed; 25 fixture files byte-identical to builder output; 49/49 tests; determinism byte-identical across two runs; kit probe CONFORMANCE OK (144 vectors, 147 checks, digest matches the live corpus). Every per-claim verdict in the report is HOLDS, and the report states “Zero disagreements” for the claims checked in that run. Its limits section notes the assertions are unsigned (digest, not signature) — the example “establishes neither authentication nor enforcement”.",
+      "framing": "An independent run of a composition example against the reproducer’s own draft — a reproduction record, not an endorsement. The report’s limits are limits of the evidence, not disagreements: every per-claim verdict in the run was HOLDS, with zero disagreements recorded.",
+      "id": "zambo-aer1",
+      "links": [
+        [
+          "Independent Run Report, 16 December 2026",
+          "https://rambozambodotdev.gitlab.io/aer1-hub/garg-composition-run.html"
+        ],
+        [
+          "aer1-authorization-availability-demo",
+          "https://github.com/agorail-labs/aer1-authorization-availability-demo"
+        ]
+      ],
+      "quote": null,
+      "title": "AER-1 composition example — independent run report by the draft's author",
+      "who": "Brennan Zambo, author of the AER-1 draft (draft-zambo-aer1)"
+    },
+    {
+      "body": "Poke-nushi reproduced all four Q1 cases at commit 08dbb41: “I reproduced all four cases at 08dbb41. The two runs without a basis_ref produced identical bank_trace values, as you reported.” The reproduction also tested a branch the original had not tested, in both directions — both mismatches produced provenance_unknown, as intended. It closed with a genuine open question, still unresolved in the issue: whether bank_trace is meant to show only what the gateway sent, or also the authority's confirm_issuance reply — because that reply, outside bank_trace, was the deciding input in each pair.",
+      "framing": "The bank_trace scope question is presented here as the reproduction raised it: open, not answered.",
+      "id": "q1-repro",
+      "links": [
+        [
+          "Issue #1",
+          "https://github.com/agorail-labs/agentproto-freshness-demo/issues/1"
+        ]
+      ],
+      "quote": "I reproduced all four cases at 08dbb41. The two runs without a basis_ref produced identical bank_trace values, as you reported.",
+      "title": "AgentProto Q1 — independent reproduction, with an open question",
+      "who": "Poke-nushi (GitHub: Poke-nushi) — independent reproduction reported in agentproto-freshness-demo issue #1"
+    }
+  ],
+  "intro": "Independent work by other people that reproduced, incorporated, or credited specific Agorail Labs contributions. None of it is an adoption of an Agorail Labs repository as a tool, and none of it is an endorsement — the records below say exactly what each record says, including disagreements and open questions."
+}

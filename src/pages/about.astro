@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Arjun Garg',
+  jobTitle: 'Founder and Lead Researcher, Agorail Labs',
+  url: 'https://github.com/arjun2075',
+  identifier: 'https://orcid.org/0009-0003-3474-0840',
+  knowsAbout: [
+    'Agent authorization and auditability',
+    'Agentic commerce and payments',
+    'Execution reliability',
+    'Financial correctness',
+    'Protocol interoperability',
+    'Reproducible verification',
+  ],
+};
+---
+<Base
+  title="About"
+  description="Arjun Garg is the founder and lead researcher of Agorail Labs, the research and open-source engineering initiative within Agorail, working on the reliability, authorization and auditability of AI agent systems."
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <section class="block">
+      <h1>About</h1>
+      <div class="measure">
+        <p>
+          <strong>Arjun Garg</strong> is the Founder and Lead Researcher of Agorail Labs, the
+          independent research and open-source engineering initiative he founded within
+          Agorail — an independent research and engineering platform exploring how commerce
+          and payments work today, and how AI agents are transforming them. Agorail Labs works
+          on a practical
+          problem: when an AI agent buys, pays, cancels or changes something, what record would let
+          a third party check what actually happened — and what the agent was authorized to do?
+        </p>
+        <p>
+          The work is deliberately small-claims research. Each project takes one such question,
+          builds the smallest thing that can answer it, and publishes the code, the fixtures and
+          the limits. Findings are stated with their qualifications attached; independent
+          reproductions are welcomed, credited to their authors, and linked with their
+          disagreements intact.
+        </p>
+        <h2>Research interests</h2>
+        <ul>
+          <li>Agent authorization and auditability</li>
+          <li>Agentic commerce and payments</li>
+          <li>Execution reliability</li>
+          <li>Financial correctness</li>
+          <li>Protocol interoperability</li>
+          <li>Reproducible verification</li>
+        </ul>
+        <h2>Identity</h2>
+        <p>
+          GitHub: <a href="https://github.com/arjun2075">@arjun2075</a><br />
+          ORCID: <a href="https://orcid.org/0009-0003-3474-0840">0009-0003-3474-0840</a><br />
+          Organization: <a href="https://github.com/agorail-labs">github.com/agorail-labs</a>
+        </p>
+        <p>
+          Standards contributions listed on this site are Arjun Garg's personal contributions.
+          Agorail Labs is not affiliated with, and is not endorsed by, any standards body or
+          project listed. Work by other contributors is attributed to its individual authors in
+          the repository where it appears.
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>

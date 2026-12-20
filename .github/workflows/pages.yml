@@ -1,0 +1,52 @@
+# Build and deploy the Agorail Labs website to GitHub Pages.
+# Prepared for AG-03A deployment readiness — NOT yet in any repository.
+# Target repo: agorail-labs/agorail-labs.github.io (Pages source: GitHub Actions).
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build (Astro, static)
+        env:
+          # Production origin for the org Pages site. For a custom domain,
+          # change this one value (and add public/CNAME) — nothing else.
+          PUBLIC_SITE_URL: https://agorail-labs.github.io
+        run: npm run build
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

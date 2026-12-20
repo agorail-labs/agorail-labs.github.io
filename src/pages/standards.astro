@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/standards.json';
+---
+<Base
+  title="Standards contributions"
+  description="Standards contributions by Arjun Garg personally — individual Internet-Drafts and open proposals — each with its current, dated status. None is an adopted standard."
+>
+  <div class="wrap">
+    <section class="block">
+      <h1>Standards contributions</h1>
+      <p class="measure">
+        All entries below are by <strong>Arjun Garg personally</strong>. Agorail Labs is not
+        affiliated with, and is not endorsed by, any standards body or project listed. Statuses use
+        a controlled vocabulary — <em>Personal proposal</em>, <em>Published Internet-Draft
+        (individual, not adopted)</em>, <em>Open proposal</em>, <em>Merged contribution</em> — and
+        each status was verified individually against its primary source on 20 December 2026.
+        Nothing listed here is an adopted standard.
+      </p>
+    </section>
+    <section class="block" aria-label="Standards entries">
+      {data.entries.map((e) => (
+        <div class="entry">
+          <p>
+            <span class={`chip ${e.statusClass === 'draft' ? 'status-draft' : ''}`}>{e.status}</span>
+          </p>
+          <h2 class="entry-title">{e.title}</h2>
+          <p class="kind">{e.label}</p>
+          <p class="measure">{e.summary}</p>
+          <p class="meta-row">
+            {e.links.map(([label, href]) => <span><a href={href}>{label}</a></span>)}
+          </p>
+        </div>
+      ))}
+      <div class="limitations">
+        <span class="lim-label">Reading these statuses</span>
+        <p class="measure">
+          An individual Internet-Draft is an individual submission, not a working-group document
+          and not an RFC. An open proposal is submitted and under discussion; it may change or
+          close without being merged. Where a proposal's status matters, check the linked primary
+          source — it, not this page, is current.
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>

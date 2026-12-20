@@ -1,0 +1,349 @@
+/* Agorail Labs — design tokens per AG-03 DESIGN_RATIONALE.md §2.
+   Light is the default; dark tokens apply under [data-theme="dark"].
+   The logo lockup keeps the mark's own fills (#0a2242 / #e8f2fd / #2e9be6 / #ffb454);
+   UI tokens below are the site palette, independent of the mark. */
+
+:root {
+  --ink: #0B1F3A;
+  --paper: #FFFFFF;
+  --paper-warm: #F7F5F0;
+  --body: #334155;
+  --accent: #1D4ED8;
+  --accent-strong: #2563EB;
+  --amber: #9A4307;
+  --amber-deep: #92400E;
+  --line: rgba(11, 31, 58, 0.14);
+  --panel: #FFFFFF;
+  --chip-bg: #F7F5F0;
+  --code-bg: #F1F0EB;
+  --focus: #1D4ED8;
+  --header-bg: rgba(255, 255, 255, 0.94);
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  --ink: #E8EDF4;
+  --paper: #0B1F3A;
+  --paper-warm: #12294B;
+  --body: #C7D2E0;
+  --accent: #60A5FA;
+  --accent-strong: #93B4D8;
+  --amber: #FBBF24;
+  --amber-deep: #FBBF24;
+  --line: rgba(232, 237, 244, 0.18);
+  --panel: #0E2547;
+  --chip-bg: #12294B;
+  --code-bg: #12294B;
+  --focus: #60A5FA;
+  --header-bg: rgba(11, 31, 58, 0.94);
+}
+
+* { box-sizing: border-box; }
+
+/* Global overflow safety net (AG-03 fix pass): real fixes are per-component
+   below; this clip guarantees no page can scroll sideways if a future
+   component overflows. `clip` (not `hidden`) preserves position: sticky. */
+html, body { overflow-x: clip; }
+img, svg, table, pre { max-width: 100%; }
+
+html { font-size: 17px; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body);
+  font-family: var(--sans);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .serif {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+}
+h1 { font-size: 2.441rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.953rem; margin-top: 1.4em; }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent-strong); }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 50;
+  background: var(--ink); color: var(--paper); padding: 0.5rem 1rem; border-radius: 0 0 6px 6px;
+  transition: top 160ms ease-out;
+}
+.skip-link:focus { top: 0; color: var(--paper); }
+
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+.measure { max-width: 42rem; }
+.breakout { max-width: 56rem; }
+section.block { padding: 2rem 0; }
+.band { background: var(--paper-warm); }
+
+.mono { font-family: var(--mono); font-size: 0.92em; }
+.id-chip {
+  font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.02em;
+  color: var(--ink); background: var(--chip-bg); border: 1px solid var(--line);
+  padding: 0.1rem 0.45rem; border-radius: 4px; white-space: nowrap;
+}
+.kind { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--body); }
+
+table.results {
+  border-collapse: collapse; width: 100%; margin: 1rem 0 0.5rem;
+  font-size: 0.94rem;
+}
+/* Wide results tables scroll inside their container instead of stretching
+   the page; the first column stays visible while scrolling. */
+.table-scroll { overflow-x: auto; max-width: 100%; margin: 1rem 0 0.5rem; }
+.table-scroll table.results { margin: 0; min-width: 36rem; }
+.table-scroll th:first-child, .table-scroll td:first-child {
+  position: sticky; left: 0; background: var(--panel);
+}
+.table-scroll thead th:first-child { background: var(--paper-warm); }
+table.results caption {
+  caption-side: top; text-align: left; color: var(--body);
+  font-size: 0.88rem; padding-bottom: 0.5rem;
+}
+table.results th, table.results td {
+  border: 1px solid var(--line); padding: 0.5rem 0.7rem; text-align: left; vertical-align: top;
+}
+table.results thead th { background: var(--paper-warm); color: var(--ink); font-family: var(--sans); }
+table.results td.num, table.results th.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.limits-footnote { color: var(--amber-deep); font-size: 0.88rem; }
+
+.limitations {
+  border-left: 2px solid var(--amber);
+  padding: 0.25rem 0 0.25rem 1rem; margin: 1.25rem 0;
+}
+.limitations .lim-label {
+  color: var(--amber-deep); font-size: 0.8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.35rem;
+}
+
+.demo-panel {
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  margin: 1.5rem 0; overflow: hidden;
+}
+.demo-head {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; justify-content: space-between;
+  padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); background: var(--paper-warm);
+}
+.demo-head .demo-title { font-family: var(--serif); color: var(--ink); font-weight: 600; }
+.sim-tag {
+  font-size: 0.78rem; color: var(--amber-deep); border: 1px solid var(--amber);
+  padding: 0.08rem 0.5rem; border-radius: 999px; overflow-wrap: anywhere;
+}
+.demo-body { padding: 1rem; }
+.demo-body fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 0 0 1rem; }
+.demo-body legend { font-size: 0.85rem; color: var(--ink); padding: 0 0.4rem; }
+.demo-body label { display: block; padding: 0.3rem 0.2rem; cursor: pointer; color: var(--body); }
+.demo-body input[type="checkbox"], .demo-body input[type="radio"] { accent-color: var(--accent); margin-right: 0.5rem; }
+.verdict { font-family: var(--mono); font-size: 0.85rem; white-space: nowrap; }
+.verdict.established { color: var(--accent); font-weight: 700; }
+.verdict.notestablished { color: var(--amber-deep); font-weight: 700; }
+.verdict.contradicted { color: #B91C1C; font-weight: 700; }
+:root[data-theme="dark"] .verdict.contradicted { color: #FCA5A5; }
+
+pre, code { font-family: var(--mono); }
+pre {
+  background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px;
+  padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; color: var(--ink);
+}
+code { font-size: 0.9em; }
+pre code { font-size: inherit; }
+:not(pre) > code { overflow-wrap: anywhere; }
+
+button.btn, .btn {
+  display: inline-block; font-family: var(--sans); font-size: 0.92rem;
+  border: 1px solid var(--accent); color: var(--accent); background: transparent;
+  padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer; text-decoration: none;
+  transition: background 160ms ease-out, color 160ms ease-out;
+}
+button.btn:hover, .btn:hover { background: var(--accent); color: #fff; }
+:root[data-theme="dark"] button.btn:hover, :root[data-theme="dark"] .btn:hover { color: #0B1F3A; }
+
+.entry { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.entry:last-child { border-bottom: none; }
+.entry h3 { margin-bottom: 0.25rem; }
+.entry h3 a { color: var(--ink); text-decoration: none; }
+.entry h3 a:hover { color: var(--accent); text-decoration: underline; }
+/* Section-entry titles promoted h3 -> h2 for heading order (fix pass);
+   .entry-title keeps the h3 visual size so the design is unchanged. */
+.entry h2.entry-title { font-size: 1.25rem; margin-top: 0; margin-bottom: 0.25rem; }
+.entry h2.entry-title a { color: var(--ink); text-decoration: none; }
+.entry h2.entry-title a:hover { color: var(--accent); text-decoration: underline; }
+/* Demo sub-headings promoted h3 -> h2 for heading order on the note page,
+   where the demo precedes the article's own h2 sections. */
+.demo-body h2.demo-subhead { font-size: 1.1rem; margin: 0 0 0.6em; }
+.meta-row { font-size: 0.88rem; color: var(--body); display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; }
+
+blockquote.credit {
+  margin: 1rem 0; padding: 0.75rem 1rem; border-left: 2px solid var(--accent);
+  background: var(--paper-warm); color: var(--ink); font-family: var(--serif); font-size: 1.05rem;
+}
+
+.chip {
+  display: inline-block; font-size: 0.78rem; font-family: var(--mono);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.6rem;
+  color: var(--ink); background: var(--chip-bg); max-width: 100%; overflow-wrap: anywhere;
+}
+.chip.status-draft { border-color: var(--amber); color: var(--amber-deep); }
+
+header.site {
+  position: sticky; top: 0; z-index: 40; background: var(--header-bg);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--line);
+}
+header.site .bar {
+  display: flex; align-items: center; gap: 1.25rem; min-height: 3.5rem;
+  max-width: 72rem; margin: 0 auto; padding: 0.4rem 1.5rem; flex-wrap: wrap;
+}
+.wordmark { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); }
+.wordmark img { width: 34px; height: 34px; border-radius: 8px; display: block; }
+.wordmark .wm-name { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
+nav.main { display: flex; gap: 1.1rem; flex-wrap: wrap; margin-left: auto; align-items: center; }
+nav.main a { color: var(--body); text-decoration: none; font-size: 0.95rem; padding: 0.3rem 0.1rem; }
+nav.main a:hover, nav.main a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.theme-toggle {
+  font-family: var(--sans); font-size: 0.85rem; background: none; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; color: var(--body); padding: 0.3rem 0.7rem;
+}
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+
+footer.site { border-top: 1px solid var(--line); margin-top: 3rem; padding: 2rem 0 2.5rem; font-size: 0.9rem; }
+footer.site .cols { display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
+footer.site p { margin-bottom: 0.4rem; }
+
+.hero { padding: 3.5rem 0 2rem; }
+.hero .tagline { font-size: 2.441rem; max-width: 42rem; }
+.hero .lede { font-size: 1.15rem; max-width: 42rem; }
+
+.grid-cards { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 640px) { .grid-cards { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .grid-cards { grid-template-columns: 1fr 1fr 1fr; } }
+.grid-cards > * { min-width: 0; }
+.proj {
+  border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; background: var(--panel);
+  display: flex; flex-direction: column; gap: 0.45rem; min-width: 0;
+}
+.proj h3 { font-family: var(--mono); font-size: 1rem; margin: 0; word-break: break-word; }
+.proj h3 a { color: var(--ink); text-decoration: none; }
+.proj h3 a:hover { color: var(--accent); text-decoration: underline; }
+.proj p { margin: 0; font-size: 0.92rem; }
+.proj .foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; font-size: 0.85rem; align-items: center; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 1rem 0; }
+.toolbar input[type="search"] {
+  font: inherit; padding: 0.5rem 0.8rem; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--panel); color: var(--ink); min-width: min(22rem, 100%); flex: 1;
+}
+.filter-btn {
+  font: inherit; font-size: 0.85rem; cursor: pointer; background: var(--chip-bg); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.8rem;
+}
+.filter-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] .filter-btn[aria-pressed="true"] { color: #0B1F3A; }
+
+.chain { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; font-family: var(--mono); font-size: 0.85rem; margin: 0.5rem 0 1rem; }
+.chain .node { border: 1px solid var(--line); border-radius: 6px; padding: 0.35rem 0.6rem; background: var(--paper-warm); color: var(--ink); }
+.chain .arrow { color: var(--body); }
+.chain .link-state { font-size: 0.78rem; }
+
+.article-body { font-size: 1rem; line-height: 1.65; max-width: 42rem; }
+.article-body h2 { font-size: 1.563rem; }
+.article-body table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.92rem; display: block; overflow-x: auto; }
+.article-body th, .article-body td { border: 1px solid var(--line); padding: 0.45rem 0.6rem; text-align: left; }
+.article-body thead th { background: var(--paper-warm); color: var(--ink); }
+
+/* AG-03B additions */
+
+/* Screen-reader-only text (text alternatives for diagrams). */
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px;
+  margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); border: 0; white-space: nowrap;
+}
+
+/* Two-column desktop hero: positioning left, founder + calls to action right. */
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem 3rem; align-items: start; }
+@media (min-width: 1024px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) 21rem; }
+  .hero .tagline { max-width: none; }
+  .hero .lede { max-width: 38rem; }
+}
+.founder-card {
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  padding: 1.1rem 1.25rem;
+}
+.founder-card h2 { font-size: 1.25rem; margin: 0 0 0.3rem; }
+.founder-card p { font-size: 0.94rem; margin-bottom: 0.6rem; }
+.founder-card .cta-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+
+/* Demo teaser cards on the home page (full demos live on /demos/*). */
+.teaser-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 768px) { .teaser-grid { grid-template-columns: 1fr 1fr; } }
+.teaser {
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; min-width: 0;
+}
+.teaser h3 { margin: 0; font-size: 1.15rem; }
+.teaser h3 a { color: var(--ink); text-decoration: none; }
+.teaser h3 a:hover { color: var(--accent); text-decoration: underline; }
+.teaser p { margin: 0; font-size: 0.92rem; }
+.teaser .foot { margin-top: auto; font-size: 0.88rem; }
+
+/* Accessible evidence-chain SVG (EvidenceChain.astro). Colours inherit the
+   theme tokens, so the diagram works in light and dark mode. */
+.chain-figure { margin: 1rem 0; max-width: 56rem; }
+.chain-figure figcaption { margin-top: 0.4rem; }
+.chain-svg { width: 100%; height: auto; display: block; }
+.chain-svg .chain-box rect {
+  fill: var(--paper-warm); stroke: var(--line); stroke-width: 1.5;
+}
+.chain-svg .chain-box-obs rect { stroke-dasharray: 5 4; }
+.chain-svg .chain-name {
+  font-family: var(--serif); font-size: 19px; font-weight: 600; fill: var(--ink);
+}
+.chain-svg .chain-sub {
+  font-family: var(--sans); font-size: 12.5px; fill: var(--body);
+}
+.chain-svg .chain-link { stroke: var(--accent); stroke-width: 2; }
+.chain-svg .chain-link-dash { stroke-dasharray: 5 4; }
+.chain-svg .chain-arrowhead { fill: var(--accent); }
+
+/* Collapsible mobile navigation. The toggle is only rendered usable when JS
+   is available (html.js) and the viewport is narrow; without JS the nav
+   stays visible and wrapped, as before. */
+.nav-toggle {
+  display: none; font-family: var(--sans); font-size: 0.92rem; cursor: pointer;
+  background: none; border: 1px solid var(--line); border-radius: 6px;
+  color: var(--ink); padding: 0.35rem 0.75rem; margin-left: auto; align-items: center; gap: 0.4rem;
+}
+.nav-toggle:hover { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 900px) {
+  html.js .nav-toggle { display: inline-flex; }
+  html.js nav.main {
+    display: none; flex-basis: 100%; flex-direction: column; align-items: stretch;
+    gap: 0.15rem; margin-left: 0; padding: 0.5rem 0 0.75rem;
+  }
+  html.js nav.main.open { display: flex; }
+  html.js nav.main a { padding: 0.55rem 0.25rem; border-bottom: 1px solid var(--line); }
+  html.js nav.main .theme-toggle { align-self: flex-start; margin-top: 0.6rem; }
+}
+
+.small { font-size: 0.88rem; }
+.muted { color: var(--body); }
+.mt { margin-top: 1.5rem; }
+.hidden { display: none !important; }

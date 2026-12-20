@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Agorail Labs mark</title>
+  <desc id="desc">A letter A formed by two converging rails, crossed by twin track lines, with an amber switch point where a change is routed or held.</desc>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="#0a2242"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M150 404 L256 116 L362 404" stroke="#e8f2fd" stroke-width="38"/>
+    <path d="M118 356 C 210 316, 300 300, 398 306" stroke="#2e9be6" stroke-width="29"/>
+    <path d="M132 398 C 216 366, 296 352, 384 356" stroke="#2e9be6" stroke-width="29" opacity="0.55"/>
+  </g>
+  <circle cx="256" cy="300" r="19" fill="#ffb454"/>
+</svg>

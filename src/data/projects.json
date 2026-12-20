@@ -1,0 +1,292 @@
+{
+  "areas": [
+    {
+      "id": "authorization",
+      "label": "Agent authorization & auditability"
+    },
+    {
+      "id": "commerce",
+      "label": "Agentic commerce & payments"
+    },
+    {
+      "id": "reliability",
+      "label": "Execution reliability"
+    },
+    {
+      "id": "financial",
+      "label": "Financial correctness"
+    },
+    {
+      "id": "interop",
+      "label": "Protocol interoperability"
+    },
+    {
+      "id": "verification",
+      "label": "Reproducible verification"
+    }
+  ],
+  "projects": [
+    {
+      "areas": [
+        "authorization",
+        "reliability",
+        "verification"
+      ],
+      "citation": "No CITATION.cff in the repository — cite the repository URL with the commit or tag used.",
+      "dependencies": "Python 3.11+; pytest only (venv install).",
+      "description": "Reproducible experiments on whether an agent's stated authority is still fresh when it acts: Q1 mandate-provenance cases and B1 resumption and revocation checks. Simulated parties and records; not an implementation of the full agentproto draft.",
+      "featured": true,
+      "language": "Python",
+      "latestTag": "v0.3.0",
+      "licence": "Apache-2.0",
+      "maturity": "Experimental demonstration",
+      "name": "agentproto-freshness-demo",
+      "question": "Whether an agent's stated authority is still fresh when it acts. The demo models three candidate dialog-metadata requirements (CMN-13, CMN-14, B2-5) proposed in ietf-wg-agentproto issue #101 against a baseline from draft-ietf-agentproto-usecases-requirements-01.",
+      "quickstart": "python3 -m venv .venv\n.venv/bin/pip install pytest\n.venv/bin/python -m pytest        # 46 tests",
+      "repo": "https://github.com/agorail-labs/agentproto-freshness-demo"
+    },
+    {
+      "areas": [
+        "commerce",
+        "financial",
+        "verification"
+      ],
+      "citation": "CITATION.cff in the repository: “Destination Binding for Agent Payments — Simulated Fixture and Verifier”, Garg, v0.6.0. No DOI.",
+      "dependencies": "Python 3.11+; cryptography >= 43 (requirements.txt); real-records path requirements-real.txt; AP2 SDK vendored under vendor/.",
+      "description": "Does any record bind where an agent's payment goes? A reproducible test for account-to-account agent payments, built with AP2's own SDK and ISO 20022 bank messages. Keys, parties and accounts are simulated.",
+      "featured": true,
+      "language": "Python",
+      "latestTag": "v0.6.0",
+      "licence": "Apache-2.0",
+      "maturity": "Reproducible test (v0.6.0)",
+      "name": "destination-binding-verifier",
+      "question": "When a buying agent pays a supplier account-to-account, which records establish whether the payment went to the account the payer had authorised at execution time? Two histories share every field except destination; the verifier judges five findings over signed mandate, receipt, bank, approval and payee-check records.",
+      "quickstart": "python3 -m venv .venv\n.venv/bin/pip install -r requirements-real.txt\npython3 tools/demo.py",
+      "repo": "https://github.com/agorail-labs/destination-binding-verifier"
+    },
+    {
+      "areas": [
+        "authorization",
+        "verification",
+        "interop"
+      ],
+      "citation": "CITATION.cff in the repository (v0.1.0-rc3, 2026-12-13). Archived at Zenodo: DOI 10.5281/zenodo.25163087.",
+      "dependencies": "Python 3.11+; no other dependency (standard library only).",
+      "description": "An experimental profile, input formats and reference checker for Authorization Evidence Links.",
+      "doi": "10.5281/zenodo.25163087",
+      "featured": true,
+      "language": "Python",
+      "latestTag": "ael-checker-v0.1.0-rc3",
+      "licence": "Apache-2.0",
+      "maturity": "Experimental — not a standard",
+      "name": "authorization-evidence-links",
+      "question": "From evidence, decide which relationships between a grant, an authorization decision, an execution attempt, an authority-state observation and an independently recorded effect are established, contradicted, or not established.",
+      "quickstart": "ael-verify <case_directory> --out <result.json>",
+      "repo": "https://github.com/agorail-labs/authorization-evidence-links",
+      "maturityDetail": "Experimental. Not a standard. No protocol, standards body or vendor has adopted or endorsed it. The checker is an experimental reference implementation; it has not been exhaustively verified."
+    },
+    {
+      "areas": [
+        "commerce",
+        "financial",
+        "interop"
+      ],
+      "citation": "No CITATION.cff fetched in the repository — cite the repository or the PyPI package (invoice-registration-reference==0.1.1). Repository tag (v0.2.0) and PyPI version (0.1.1) are different version lines.",
+      "dependencies": "Python 3.11+.",
+      "description": "Reference implementation for verifying invoice registration evidence in UCP checkout and order flows.",
+      "featured": true,
+      "language": "Python",
+      "latestTag": "v0.2.0",
+      "licence": "Apache-2.0",
+      "maturity": "Reference implementation",
+      "name": "invoice-registration-reference",
+      "pypi": "0.1.1",
+      "question": "An independent UCP extension and offline Python verifier for a merchant collecting its own previously issued invoice: it carries the invoice and registration reference through Checkout and Order, and the verifier reports whether the registration matches the invoice, was active at payment capture, and whether the checkout business signed the reference. Capability io.github.agorail-labs.shopping.invoice_reference extends dev.ucp.shopping.checkout / order and requires UCP 2026-08-25+. The v0.1 profile covers India's GST e-invoice scheme, with the scope limits stated in the README. Demo evidence is simulated.",
+      "quickstart": "python -m pip install invoice-registration-reference==0.1.1\npython video/demo_verify.py",
+      "repo": "https://github.com/agorail-labs/invoice-registration-reference",
+      "maturityDetail": "Reference implementation (38 verifier tests + 36 schema-harness checks recorded in the README)"
+    },
+    {
+      "areas": [
+        "authorization",
+        "interop"
+      ],
+      "citation": "No CITATION.cff in the repository. The companion Internet-Draft (draft-garg-oauth-revocation-acknowledgement) is the citable object.",
+      "dependencies": "Python 3.11+; one runtime dependency (cryptography); pytest for tests.",
+      "description": "Demo: a signed, timestamped acknowledgement for OAuth token revocation (RFC 7009), returned to the party that revokes. Not a specification.",
+      "featured": true,
+      "language": "Python",
+      "latestTag": "v0.2.2",
+      "licence": "Apache-2.0",
+      "maturity": "Demonstration",
+      "name": "revocation-ack-demo",
+      "question": "Can an authorization server return a signed, timestamped acknowledgement stating only that a revocation request was received, by whom, and when? The acknowledgement deliberately does not claim the token existed, belonged to the caller, that revocation is complete, or that any resource server knows. Synthetic data and test keys only; not production code. The expanded test-vector export has 33 experimental cases and is explicitly not a conformance suite or evidence of interoperability.",
+      "quickstart": "python3 -m venv .venv && .venv/bin/pip install cryptography pytest\n.venv/bin/python -m pytest -q\n# Demo:\nPYTHONPATH=src .venv/bin/python -m revocation_ack demo --out /tmp/ack-demo",
+      "repo": "https://github.com/agorail-labs/revocation-ack-demo",
+      "maturityDetail": "Demonstration (companion to draft-garg-oauth-revocation-acknowledgement)"
+    },
+    {
+      "areas": [
+        "authorization",
+        "reliability"
+      ],
+      "citation": "CITATION.cff in the repository (“AER-1 Authorization Availability Demonstration”, Garg). The CFF version field (0.1.0) lags the repository tags — cite the tag, v0.3.0. References AER-1 as draft-zambo-aer1-26.",
+      "dependencies": "Python 3 standard library only; offline; no installation.",
+      "description": "A reproducible example distinguishing issuer-effective authorization from locally available authorization using synthetic AER-1 execution receipts.",
+      "featured": true,
+      "language": "Python",
+      "latestTag": "v0.3.0",
+      "licence": "MIT",
+      "maturity": "Reproducible demonstration",
+      "name": "aer1-authorization-availability-demo",
+      "question": "What authorization did the enforcing party actually hold at the instant of booking? Two histories share a byte-identical receipt and identical issuer history, differing only in when revision 2 became locally available; the issuer-effective finding does not move, the locally available finding does (and becomes INDETERMINATE when held-revisions evidence is removed).",
+      "quickstart": "python3 run_standalone.py\n# output is deterministic and matches expected_output.txt byte-for-byte\npython3 -m unittest discover -s tests -v",
+      "repo": "https://github.com/agorail-labs/aer1-authorization-availability-demo"
+    },
+    {
+      "areas": [
+        "commerce",
+        "authorization"
+      ],
+      "citation": null,
+      "dependencies": null,
+      "description": "Whether a UK standing payment consent could carry a checkable link to an agent's payment mandate: an illustrative case study using the AP2 SDK and the published UK Open Banking VRP schemas, with simulated parties.",
+      "featured": false,
+      "language": "Python",
+      "latestTag": "v0.3.2",
+      "licence": "Apache-2.0",
+      "maturity": "Illustrative case study",
+      "name": "agent-mandate-on-vrp",
+      "question": "Could a standing payment consent carry a checkable link to an agent's mandate?",
+      "quickstart": null,
+      "repo": "https://github.com/agorail-labs/agent-mandate-on-vrp"
+    },
+    {
+      "areas": [
+        "commerce",
+        "verification"
+      ],
+      "citation": null,
+      "dependencies": null,
+      "description": "Can a third party tell whether a buyer was shown a platform's conflict disclosure before confirming checkout? A simulated verifier over signed records.",
+      "featured": false,
+      "language": "Python",
+      "latestTag": "v0.1.6",
+      "licence": "Apache-2.0",
+      "maturity": "Simulated verifier",
+      "name": "conflict-disclosure-verifier",
+      "question": "Can a third party tell whether a buyer was shown a platform's conflict disclosure before confirming checkout?",
+      "quickstart": null,
+      "repo": "https://github.com/agorail-labs/conflict-disclosure-verifier"
+    },
+    {
+      "areas": [
+        "reliability",
+        "authorization"
+      ],
+      "citation": null,
+      "dependencies": null,
+      "description": "Experimental implementation of the execution record — what a buying agent records about one purchase — with a checker for what that record does and does not establish. Not a standard.",
+      "featured": false,
+      "language": "JavaScript",
+      "latestTag": "v0.1.0-experimental.9",
+      "licence": "Apache-2.0",
+      "maturity": "Experimental implementation. Not a standard.",
+      "name": "execution-record",
+      "question": "What does the record a buying agent keeps of one purchase establish — and what does it not establish?",
+      "quickstart": null,
+      "repo": "https://github.com/agorail-labs/execution-record"
+    },
+    {
+      "areas": [
+        "reliability",
+        "commerce"
+      ],
+      "citation": null,
+      "dependencies": null,
+      "description": "Experimental safety envelope for agent-initiated mutations to existing commercial state.",
+      "featured": false,
+      "language": "TypeScript",
+      "latestTag": "v0.3.0",
+      "licence": "Apache-2.0",
+      "maturity": "Experimental",
+      "name": "mutation-safety-envelope",
+      "question": "Is a proposed change to existing commercial state safe to dispatch — and what will it cost?",
+      "quickstart": null,
+      "repo": "https://github.com/agorail-labs/mutation-safety-envelope"
+    },
+    {
+      "areas": [
+        "authorization",
+        "interop"
+      ],
+      "citation": null,
+      "dependencies": null,
+      "description": "A second implementation of the Appendix A revocation-acknowledgement arrangement on node-oidc-provider.",
+      "featured": false,
+      "language": "JavaScript",
+      "latestTag": "v0.4.1",
+      "licence": "Apache-2.0",
+      "maturity": "Second implementation (demonstration companion)",
+      "name": "revocation-ack-oidc-provider",
+      "question": "A second, independent implementation of the revocation-acknowledgement arrangement (see revocation-ack-demo) on node-oidc-provider.",
+      "quickstart": null,
+      "repo": "https://github.com/agorail-labs/revocation-ack-oidc-provider"
+    },
+    {
+      "areas": [
+        "commerce",
+        "reliability"
+      ],
+      "citation": null,
+      "dependencies": null,
+      "description": "Experimental provider-neutral protocol for quoting and committing changes to existing subscriptions, with explicit guarantees and reconciliation.",
+      "featured": false,
+      "language": "TypeScript",
+      "latestTag": "spec-v0.6.2",
+      "licence": "Apache-2.0",
+      "maturity": "Experimental",
+      "name": "subscription-change-quote",
+      "question": "Provider-neutral quoting and committing of changes to existing subscriptions, with explicit guarantees and reconciliation.",
+      "quickstart": null,
+      "repo": "https://github.com/agorail-labs/subscription-change-quote"
+    },
+    {
+      "areas": [
+        "commerce",
+        "authorization"
+      ],
+      "citation": null,
+      "dependencies": null,
+      "description": "Can the records the UK Open Banking Standard defines show whether a standing payment consent was revoked before a payment? An executable case study on the publisher's own schema. Parties, keys and the bank are simulated.",
+      "featured": false,
+      "language": "Python",
+      "latestTag": "v0.1.6",
+      "licence": "Apache-2.0",
+      "maturity": "Executable case study",
+      "name": "uk-standing-consent-evidence",
+      "question": "Can UK Open Banking's own records show whether a standing consent was revoked before a payment?",
+      "quickstart": null,
+      "repo": "https://github.com/agorail-labs/uk-standing-consent-evidence"
+    },
+    {
+      "areas": [
+        "verification",
+        "financial"
+      ],
+      "citation": "CITATION.cff and CITATION.bib in the repository; per-note citation in each note's metadata. AGRN-0001 is archived at Zenodo: version DOI 10.5281/zenodo.25453798 (concept DOI 10.5281/zenodo.25453797).",
+      "dependencies": null,
+      "description": "Reproducible engineering research from Agorail Labs. Technical findings, experimental results and verification artifacts for reliable software and AI-enabled systems.",
+      "featured": false,
+      "language": "Markdown (research prose; replay tooling in Rust and Python)",
+      "latestTag": "v1.0.0",
+      "licence": "CC BY 4.0 (prose) / Apache-2.0 (code and fixtures)",
+      "maturity": "Published research (v1.0.0)",
+      "name": "research-notes",
+      "question": "The Agorail Research Notes (AGRN) publication repository: each note is self-contained, with fixtures, replay tooling and verification records. AGRN-0001 is the first note (v1.0.0, 20 December 2026), archived at Zenodo under DOI 10.5281/zenodo.25453798.",
+      "quickstart": null,
+      "repo": "https://github.com/agorail-labs/research-notes",
+      "doi": "10.5281/zenodo.25453798"
+    }
+  ]
+}

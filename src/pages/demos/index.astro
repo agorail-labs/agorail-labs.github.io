@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base
+  title="Interactive demonstrations"
+  description="Two lightweight browser demonstrations of verified, published Agorail Labs research: authorization evidence (simulated inputs) and payment identity preservation in a SEPA pain.002 parser (illustrative presentation of AGRN-0001's verified results)."
+>
+  <div class="wrap">
+    <section class="block">
+      <h1>Interactive demonstrations</h1>
+      <p class="measure">
+        Each demonstration presents verified published research in interactive form. Neither is
+        a live execution: the first uses simulated inputs to show how the Authorization
+        Evidence Links checker reasons, and the second is an illustrative visualization of
+        AGRN-0001's verified replay results on its published synthetic fixtures. Both are
+        labelled as such on their pages.
+      </p>
+    </section>
+    <section class="block" aria-label="Demonstrations">
+      <div class="entry">
+        <h2 class="entry-title"><a href="/demos/authorization-evidence">Demo A — What does this evidence establish?</a></h2>
+        <p class="measure">
+          One execution record and five kinds of evidence — a grant, a decision, an execution
+          record, an authority-state observation, and an independently recorded effect. Toggle
+          the evidence and watch the conclusions change between <em>established</em>,
+          <em>contradicted</em>, and <em>not established</em>.
+        </p>
+        <p class="meta-row"><span class="sim-tag">Simulated inputs — illustrative</span>
+          <span>Based on <a href="https://github.com/agorail-labs/authorization-evidence-links">Authorization Evidence Links</a></span></p>
+      </div>
+      <div class="entry">
+        <h2 class="entry-title"><a href="/demos/payment-identity">Demo B — Does the rejected payment keep its identity?</a></h2>
+        <p class="measure">
+          The synthetic fixtures published with AGRN-0001, shown under hupe1980/sepa 0.10.0
+          (before the fix) and 0.11.0 (with the maintainer's TransactionRefs fix): when the
+          <span class="mono">OrgnlUETR</span> is dropped at parse time, two different payment
+          reports become indistinguishable.
+        </p>
+        <p class="meta-row"><span class="sim-tag">Illustrative — verified published results, not a live parser run</span>
+          <span>Based on <a href="/notes/agrn-0001">AGRN-0001</a></span></p>
+      </div>
+    </section>
+  </div>
+</Base>

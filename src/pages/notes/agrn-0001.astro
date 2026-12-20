@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import DemoB from '../../components/DemoB.astro';
+import { getEntry, render } from 'astro:content';
+
+const entry = await getEntry('notes', 'agrn-0001');
+if (!entry) throw new Error('AGRN-0001 entry missing');
+const { Content } = await render(entry);
+const d = entry.data;
+const dateStr = d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const site = Astro.site ?? new URL('https://example.invalid');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: d.title,
+  name: d.title,
+  author: {
+    '@type': 'Person',
+    name: d.author,
+    affiliation: d.affiliation,
+    identifier: `https://orcid.org/${d.orcid}`,
+    url: 'https://github.com/arjun2075',
+  },
+  publisher: { '@type': 'Organization', name: 'Agorail Labs' },
+  datePublished: d.date.toISOString().slice(0, 10),
+  version: d.version,
+  inLanguage: 'en',
+  isPartOf: { '@type': 'Periodical', name: d.series },
+  identifier: [
+    d.id,
+    `https://doi.org/${d.doi}`,
+    ...(d.conceptDoi ? [`https://doi.org/${d.conceptDoi}`] : []),
+  ],
+  sameAs: [
+    `https://doi.org/${d.doi}`,
+    ...(d.conceptDoi ? [`https://doi.org/${d.conceptDoi}`] : []),
+    d.sourceUrl,
+  ],
+  url: new URL('/notes/agrn-0001', site).href,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+};
+---
+<Base
+  title={`${d.id} — ${d.title}`}
+  description={d.finding}
+  ogType="article"
+  jsonLd={jsonLd}
+  path="/notes/agrn-0001"
+>
+  <div class="wrap">
+    <article>
+      <header style="padding-top:2.5rem">
+        <p><span class="id-chip">{d.id}</span> <span class="kind">{d.kind} · {d.series}</span></p>
+        <h1 style="max-width:56rem">{d.title}</h1>
+        <p class="meta-row" style="font-size:1rem">
+          <span><strong>{d.author}</strong> — {d.affiliation}</span>
+          <span>ORCID: <a href={`https://orcid.org/${d.orcid}`}>{d.orcid}</a></span>
+          <span>Published {dateStr}</span>
+          <span>Version {d.version}</span>
+        </p>
+        <p class="meta-row">
+          <span><strong>DOI:</strong> <a href={`https://doi.org/${d.doi}`}>{d.doi}</a> (version DOI, Zenodo)</span>
+          {d.conceptDoi && <span><strong>Concept DOI:</strong> <a href={`https://doi.org/${d.conceptDoi}`}>{d.conceptDoi}</a> (all versions)</span>}
+          <span><strong>Licence:</strong> {d.licence}</span>
+          <span><strong>Subject software:</strong> {d.subject}</span>
+        </p>
+        <p class="meta-row">
+          <a class="btn" href={d.pdfUrl}>Download PDF</a>
+          <a class="btn" href={d.reproUrl}>Reproducibility package</a>
+          <a class="btn" href={d.sourceUrl}>Source in research-notes</a>
+        </p>
+        <div class="breakout"><DemoB /></div>
+      </header>
+      <div class="article-body">
+        <Content />
+      </div>
+      <section class="block" aria-labelledby="cite-h">
+        <h2 id="cite-h">Cite this note</h2>
+        <p class="measure">BibTeX (copyable):</p>
+        <pre><code id="bibtex">{d.bibtex}</code></pre>
+        <p><button type="button" class="btn" id="copy-bib">Copy BibTeX</button>
+          <span class="small muted" id="copy-status" role="status"></span></p>
+        <p class="small muted">
+          Upstream references: <a href="https://github.com/hupe1980/sepa/issues/1">hupe1980/sepa issue #1</a> ·
+          <a href="https://github.com/hupe1980/sepa/commit/49d6379a2c01efc1b9d0353ea949dfd101cc2cbc">fix commit 49d6379a</a> ·
+          <a href="https://github.com/hupe1980/sepa/releases">sepa releases</a>. The fix is the
+          upstream maintainer's; see the note's attribution section.
+        </p>
+      </section>
+    </article>
+  </div>
+  <script>
+    const btn = document.getElementById('copy-bib');
+    if (btn && navigator.clipboard) {
+      btn.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(document.getElementById('bibtex').textContent);
+        document.getElementById('copy-status').textContent = 'Copied.';
+      });
+    } else if (btn) {
+      btn.classList.add('hidden');
+    }
+  </script>
+</Base>

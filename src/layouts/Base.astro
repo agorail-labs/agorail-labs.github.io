@@ -1,0 +1,154 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: string;
+  jsonLd?: object | object[];
+  path?: string;
+}
+const { title, description, ogType = 'website', jsonLd, path } = Astro.props;
+const site = Astro.site ?? new URL('https://example.invalid');
+const canonical = new URL(path ?? Astro.url.pathname, site).href;
+const ogImage = new URL('/assets/agorail-mark.svg', site).href;
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  ['/', 'Home'],
+  ['/research', 'Research'],
+  ['/projects', 'Projects'],
+  ['/demos', 'Demos'],
+  ['/notes', 'Research Notes'],
+  ['/standards', 'Standards'],
+  ['/reproductions', 'Reproductions'],
+  ['/about', 'About'],
+  ['/contribute', 'Contribute'],
+] as const;
+const isCurrent = (href: string) =>
+  href === '/' ? current === '/' : current === href || current.startsWith(href + '/');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} — Agorail</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title="Agorail Research Notes" href="/feed.xml" />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content="Agorail" />
+  <meta property="og:title" content={`${title} — Agorail`} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary" />
+  <script is:inline>
+    document.documentElement.classList.add('js');
+    (function () {
+      try {
+        var t = new URLSearchParams(location.search).get('theme');
+        if (t !== 'dark' && t !== 'light') t = localStorage.getItem('agorail-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site">
+    <div class="bar">
+      <a class="wordmark" href="/" aria-label="Agorail — home">
+        <img src="/assets/agorail-mark.svg" alt="" width="34" height="34" />
+        <span class="wm-name">Agorail</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-icon" aria-hidden="true">☰</span> Menu
+      </button>
+      <nav class="main" id="main-nav" aria-label="Main">
+        {nav.map(([href, label]) => (
+          <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>
+        ))}
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light or dark mode">Theme</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <slot />
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <p><strong class="serif">Agorail</strong> — Where commerce meets payments.</p>
+          <p>Agorail Labs is its research and open-source engineering initiative, founded by
+            <a href="/about">Arjun Garg</a>, Founder and Lead Researcher.</p>
+          <p>GitHub: <a href="https://github.com/agorail-labs">github.com/agorail-labs</a> ·
+            ORCID: <a href="https://orcid.org/0009-0003-3474-0840">0009-0003-3474-0840</a></p>
+        </div>
+        <div>
+          <p><a href="/notes">Research Notes</a> · <a href="/projects">Projects</a> · <a href="/contribute">Contribute</a></p>
+          <p>Research prose is CC BY 4.0 and code is Apache-2.0 where a repository states so; see each repository's licence files.</p>
+          <p>No DOI has been assigned to any Agorail publication unless a page states one.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script is:inline>
+    (function () {
+      // Collapsible mobile navigation: the toggle button is only shown on
+      // narrow viewports (and only when JS is available). Escape closes the
+      // panel and returns focus to the button; choosing a link closes it.
+      var toggle = document.getElementById('nav-toggle');
+      var panel = document.getElementById('main-nav');
+      if (toggle && panel) {
+        var icon = toggle.querySelector('.nav-toggle-icon');
+        var setOpen = function (open) {
+          panel.classList.toggle('open', open);
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (icon) icon.textContent = open ? '✕' : '☰';
+        };
+        toggle.addEventListener('click', function () {
+          setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+        panel.addEventListener('click', function (e) {
+          if (e.target.closest('a')) setOpen(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            toggle.focus();
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (toggle.getAttribute('aria-expanded') === 'true' &&
+              !panel.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+        });
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 900) setOpen(false);
+        });
+      }
+    })();
+  </script>
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      function label() {
+        var t = document.documentElement.dataset.theme;
+        btn.textContent = t === 'dark' ? '☀ Light' : '☾ Dark';
+        btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      }
+      label();
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('agorail-theme', next); } catch (e) {}
+        label();
+      });
+    })();
+  </script>
+</body>
+</html>

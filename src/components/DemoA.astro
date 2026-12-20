@@ -1,0 +1,82 @@
+---
+// Demo A — Authorization evidence (Authorization Evidence Links semantics).
+// Simulated inputs; conclusions follow the AEL question: from the evidence
+// available, which relationships are established, contradicted, or not
+// established. Static default state (all evidence present, no conflict) is
+// rendered server-side so the panel is correct with JavaScript disabled.
+import EvidenceChain from './EvidenceChain.astro';
+const conclusions = [
+  { id: 'c-grant', text: 'A grant existed', verdict: 'established' },
+  { id: 'c-decision', text: 'The decision was made under the grant', verdict: 'established' },
+  { id: 'c-execution', text: 'The execution attempt followed the decision', verdict: 'established' },
+  { id: 'c-state', text: 'The state of authority at execution time is known', verdict: 'established' },
+  { id: 'c-effect', text: 'An effect occurred, recorded independently of the executor', verdict: 'established' },
+];
+---
+<div class="demo-panel" data-demo-a>
+  <div class="demo-head">
+    <span class="demo-title">Demo A — What does this evidence establish?</span>
+    <span class="sim-tag">Simulated inputs — illustrative</span>
+  </div>
+  <div class="demo-body">
+    <p class="small">
+      One execution record, examined the way the <a href="https://github.com/agorail-labs/authorization-evidence-links">Authorization Evidence Links</a> checker examines a case: relationships between a <strong>grant</strong>, an authorization <strong>decision</strong>, an <strong>execution</strong> attempt, an authority-state <strong>observation</strong> and an independently recorded <strong>effect</strong> are <em>established</em>, <em>contradicted</em>, or <em>not established</em> — from the evidence present, not from what the record asserts. Identical-looking execution records support different conclusions depending on which evidence is available. Toggle the evidence and watch the conclusions change.
+    </p>
+    <EvidenceChain />
+    <form>
+      <fieldset>
+        <legend>Evidence available to the checker</legend>
+        <label><input type="checkbox" data-ev="grant" checked /> Grant record — the authority that was given</label>
+        <label><input type="checkbox" data-ev="decision" checked /> Decision record — an authorization decision linked to the grant</label>
+        <label><input type="checkbox" data-ev="execution" checked /> Execution record — the attempt, linked to the decision</label>
+        <label><input type="checkbox" data-ev="observation" checked /> Authority-state observation — whether the authority still held at execution time</label>
+        <label><input type="checkbox" data-ev="effect" checked /> Independently recorded effect — recorded by a party other than the executor</label>
+        <label><input type="checkbox" data-ev="conflict" /> The decision exceeds the grant's scope (conflict)</label>
+      </fieldset>
+    </form>
+    <h2 class="serif demo-subhead">Conclusions from this evidence</h2>
+    <div class="table-scroll"><table class="results">
+      <thead><tr><th scope="col">Conclusion</th><th scope="col">Verdict</th></tr></thead>
+      <tbody>
+        {conclusions.map((c) => (
+          <tr>
+            <td>{c.text}</td>
+            <td><span class={`verdict ${c.verdict}`} id={c.id} role="status">
+              {c.verdict === 'established' ? 'ESTABLISHED' : c.verdict}
+            </span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table></div>
+    <p class="small muted">
+      “Not established” is not a negative finding — it means this evidence cannot carry the
+      conclusion. That distinction is the point of the checker: rc3 of the AEL checker scored
+      41/42 and 57/57 on its regression suites, and one sealed query (C06b) remains a mismatch in
+      every version, by adjudication. AEL is experimental and not a standard.
+    </p>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector('[data-demo-a]');
+  if (root) {
+    const boxes = root.querySelectorAll('input[data-ev]');
+    const get = (name) => root.querySelector(`input[data-ev="${name}"]`).checked;
+    const set = (id, verdict) => {
+      const el = document.getElementById(id);
+      el.textContent = verdict.toUpperCase().replace('NOTESTABLISHED', 'NOT ESTABLISHED');
+      el.className = 'verdict ' + verdict;
+    };
+    const update = () => {
+      const grant = get('grant'), decision = get('decision'), execution = get('execution');
+      const observation = get('observation'), effect = get('effect'), conflict = get('conflict');
+      set('c-grant', grant ? 'established' : 'notestablished');
+      set('c-decision', grant && decision ? (conflict ? 'contradicted' : 'established') : 'notestablished');
+      set('c-execution', decision && execution ? 'established' : 'notestablished');
+      set('c-state', observation ? 'established' : 'notestablished');
+      set('c-effect', effect ? 'established' : 'notestablished');
+    };
+    boxes.forEach((b) => b.addEventListener('change', update));
+    update();
+  }
+</script>
