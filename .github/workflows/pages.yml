@@ -34,7 +34,7 @@ jobs:
         env:
           # Production origin for the org Pages site. For a custom domain,
           # change this one value (and add public/CNAME) — nothing else.
-          PUBLIC_SITE_URL: https://agorail-labs.github.io
+          PUBLIC_SITE_URL: https://agorail.org
         run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
