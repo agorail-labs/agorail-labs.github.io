@@ -125,6 +125,32 @@ export const items: ResearchItem[] = [
     ],
   },
   {
+    slug: 'revocation-acknowledgement-implementation-experience',
+    group: 'Authorization and consent',
+    title: 'Revocation acknowledgement: grant-named verification — implementation experience',
+    standfirst: 'Implementation experience with draft-garg-oauth-revocation-acknowledgement-04: the reference verifier originally covered token-named revocation requests only; grant-named verification support was added after external interoperability testing exposed the gap.',
+    illustration: 'consent',
+    problem: 'A token-named revocation request presents a token; a grant-named request presents a single-grant selector instead. A verifier that requires the token field rejects grant-named receipts — not because they are malformed, but because it has no grant-named form.',
+    why: 'Interoperability testing against an independent implementation is how a gap like this surfaces: the receipts verified cryptographically and their target digests matched, yet the acknowledgement verifier rejected them for a missing token field.',
+    examined: 'The revocation-ack-demo reference verifier (by Arjun Garg). A separate function, verify_grant_acknowledgement, was added at commit 636cbbe, using a typed, issuer-scoped digest of the selector as presented (target_type and target_digest). The existing token verifier was left unchanged and remains token-specific.',
+    found: [
+      'After the correction, external interoperability testing reported both grant-named receipts accepted by the new verifier, tamper controls (changed selector identifier, nonce, audience or issuer) rejected, and the token verifier still rejecting the grant-named receipts, as expected.',
+      'The correction was accompanied by 37 new tests; the full suite at the correction commit is 92 tests.',
+      'A scoped implementation-experience record (grant-named verification support and the external interop result, naming no third party) is published in the repository at the pinned commit below.',
+    ],
+    limitations: [
+      'The external prototype exercised an existing revocation route on a non-shipping test branch, with proof validation and revocation operations stubbed. It demonstrates the receipt logic and the verifier correction, not a deployment.',
+      'Response timing was not measured in the external experiment.',
+      'Revision -04 is an individual Internet-Draft (posted 20 December 2026, submission 174565), not a working-group document.',
+    ],
+    tech: [
+      { label: 'Scoped implementation-experience record — pinned commit', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/5f27477734ce85c7cc79d8afdefcedd60cf4d12a' },
+      { label: 'Verifier correction — commit 636cbbe', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/636cbbe92c37a1c8c4ba662847a921c7b37b38be' },
+      { label: 'draft-garg-oauth-revocation-acknowledgement-04 (individual Internet-Draft, expires 23 June 2027)', href: 'https://datatracker.ietf.org/doc/draft-garg-oauth-revocation-acknowledgement/' },
+      { label: 'Citation: Garg, A. (2026). “Grant-named verification support — implementation note”. Agorail Labs.', href: 'https://github.com/agorail-labs/revocation-ack-demo/blob/5f27477734ce85c7cc79d8afdefcedd60cf4d12a/docs/grant-named-verification.md' },
+    ],
+  },
+  {
     slug: 'guardaid-cancellation-evidence',
     group: 'Authorization and consent',
     title: 'GUARDAID cancellation-evidence interoperability tests',
@@ -137,15 +163,18 @@ export const items: ResearchItem[] = [
       'Frozen verdicts, on the sources available (draft-martinez-guardaid-00 and the GUARDAID authors’ answers of 21 December 2026; no v0.3 draft text exists): of the 17 property cases, GUARDAID’s mechanism satisfies 12, partially satisfies 1 (GA-03), does not satisfy 2 (GA-04, GA-08), and 2 are not specified in v0.3 (GA-15, GA-16).',
       'The author’s run of all 20 cases against the local reference model passes 20 of 20. That run is evidence about the model, not about GUARDAID itself.',
       'The GUARDAID authors requested the test cases on 21 December 2026 and committed to run them against GUARDAID v0.3 and send the results. Their independent run is the result that matters, and it is theirs to report.',
+      'Six-property evidence matrix (guardaid-interop-v0.3, pinned commit 47e9314): against the six evidence properties proposed on the OAuth list by Thomas Madaras and taken up by Chris Hopley, GUARDAID is assessed as Supported for evidence that authority was originally granted, Supported for evidence that a specific action was authorized, Supported for evidence that cancellation was requested, Partially supported for evidence that cancellation was received and accepted, Unsupported for evidence that cancellation became effective at the enforcement boundary (a stated limit of the design), and Partially supported for evidence that previously issued authorization cannot subsequently be exercised contrary to the applicable cancellation semantics.',
+      'Two new cases, GA-18 and GA-19, were frozen before implementation and pass in the reference-model run (22 of 22 cases). All implementation results in the matrix are from Arjun Garg’s reference model only — GUARDAID has not run this package.',
+      'On 21 December 2026 the GUARDAID authors announced they have added a six-property table to their forthcoming draft — their table, built on Thomas Madaras’s framework as proposed by Chris Hopley, not on this evaluation.',
     ],
     limitations: [
       'No GUARDAID v0.3 specification text exists yet; the package rests on the v0.2 draft text (draft-martinez-guardaid-00) plus the authors’ written answers, and says so in the package.',
       'The verdicts are the frozen expectations of the test author applied to those sources — not a conformance result, and not the GUARDAID authors’ own assessment.',
     ],
     tech: [
-      { label: 'GUARDAID interoperability package guardaid-interop-v0.3.0 — pinned commit, with reconciliation note', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/d3110b3044bd192c5da5051a9d580cbccff724bb' },
+      { label: 'GUARDAID six-property evidence matrix (guardaid-interop-v0.3) — pinned commit 47e9314', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/47e9314f7d2f7b36e86ba8be96628c77e6e025c0' },
       { label: 'draft-garg-oauth-revocation-acknowledgement-04 (individual Internet-Draft, expires 23 June 2027)', href: 'https://datatracker.ietf.org/doc/draft-garg-oauth-revocation-acknowledgement/' },
-      { label: 'Citation: Garg, A. (2026). “GUARDAID cancellation-evidence interoperability tests (guardaid-interop-v0.3.0)”. Agorail Labs.', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/d3110b3044bd192c5da5051a9d580cbccff724bb' },
+      { label: 'Citation: Garg, A. (2026). “GUARDAID six-property evidence matrix and interoperability tests (guardaid-interop-v0.3)”. Agorail Labs.', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/47e9314f7d2f7b36e86ba8be96628c77e6e025c0' },
     ],
   },
   {
@@ -248,6 +277,8 @@ export const items: ResearchItem[] = [
       'At the corrected pinned commit, 18 freshness-specific tests pass, and the repository’s 46 pre-existing tests pass unchanged.',
       'An independent reviewer, Guigui Wang, reproduced the demo at the pre-correction commit — 46 tests passing, as he reported — and identified the overlap between the unverifiable and unresolvable_record definitions. The corrected taxonomy in the posted revision -03, and in these examples, is the result of that review.',
       'Neither unverifiable nor unresolvable_record establishes denial, staleness, authorization validity or an application decision; the separation is enforced in the evaluator, not only stated in the text.',
+      'Revision -03 was posted on the IETF Datatracker on 21 December 2026 (submission 174610).',
+      'Independent reproduction record (published in the repository): independent review and replayable vectors (l3-rollback-evidence-v0.1, CC0 1.0) contributed by Guigui Wang (Correctover); review methodology = replay-before-read (fixed vectors, byte-level pinning, clean-clone re-run of the published examples and test suite). Guigui Wang re-ran the corrected suite in a clean clone at commit 22f0bb41 and reported 18 of 18 freshness-specific tests passing.',
     ],
     limitations: [
       'Revision -03 is an individual Internet-Draft, posted 21 December 2026. It is not adopted by the agentproto working group, and the examples are executable models, not an implementation of the working group’s architecture.',
@@ -256,6 +287,7 @@ export const items: ResearchItem[] = [
     tech: [
       { label: 'draft-garg-agentproto-authorization-freshness-03 (individual Internet-Draft, expires 24 June 2027)', href: 'https://datatracker.ietf.org/doc/draft-garg-agentproto-authorization-freshness/' },
       { label: 'freshness03 executable examples — pinned commit', href: 'https://github.com/agorail-labs/agentproto-freshness-demo/commit/22f0bb41a3013e15d76d1e770231fa76f6c7df25' },
+      { label: 'Independent reproduction record — pinned commit', href: 'https://github.com/agorail-labs/agentproto-freshness-demo/commit/71bde9476d47aa933d85d61ea87ac5fa457ae3a6' },
       { label: 'Citation: Garg, A. (2026). “AgentProto authorization freshness verification examples (freshness03)”. Agorail Labs.', href: 'https://github.com/agorail-labs/agentproto-freshness-demo/commit/22f0bb41a3013e15d76d1e770231fa76f6c7df25' },
     ],
   },
