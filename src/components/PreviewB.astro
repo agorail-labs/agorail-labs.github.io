@@ -1,0 +1,70 @@
+---
+// Homepage payment-identity preview (Direction B precision + Direction C navy console).
+// Exact V2.1 published AGRN-0001 minimal pair comparison preserved unchanged.
+const A = '3f6b8f2e…2c3d';
+const B = 'a1b2c3d4…4c5d';
+---
+<div class="preview" data-preview-b>
+  <div class="preview-header">
+    <h3>Payment identity</h3>
+    <span class="console-tag">Published results</span>
+  </div>
+  <p class="preview-sub">
+    Two bank reports differ only in one reference. See what an application
+    receives from each, before and after the parser correction.
+  </p>
+  <div class="seg" role="group" aria-label="Parser version, before or after the correction">
+    <button type="button" data-pv-ver="before" aria-pressed="true">Before the correction</button>
+    <button type="button" data-pv-ver="after" aria-pressed="false">After the correction</button>
+  </div>
+  <div class="pv-rows">
+    <div class="pv-row">
+      <div><span class="doc">report_alpha · OrgnlUETR</span><span class="val">{A}</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div><span class="doc">parsed · refs.uetr</span><span class="pv-parsed val gone">— dropped at parse; not exposed</span></div>
+    </div>
+    <div class="pv-row">
+      <div><span class="doc">report_beta · OrgnlUETR</span><span class="val">{B}</span></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div><span class="doc">parsed · refs.uetr</span><span class="pv-parsed val gone">— dropped at parse; not exposed</span></div>
+    </div>
+  </div>
+  <p class="pv-note" role="status">The two reports parse to identical results. With the reference gone, the application may no longer be able to identify the rejected payment from the parsed report alone.</p>
+  <p class="qualifier">Illustrative comparison using published test results.</p>
+  <p class="open-link"><a class="btn btn-light" href="/demos/payment-identity/">Open the full demonstration</a></p>
+</div>
+<script>
+  const pvB = document.querySelector('[data-preview-b]');
+  if (pvB) {
+    const vals = pvB.querySelectorAll('.pv-parsed');
+    const note = pvB.querySelector('.pv-note');
+    const states = {
+      before: {
+        parsed: ['— dropped at parse; not exposed', '— dropped at parse; not exposed'],
+        gone: true,
+        note: 'The two reports parse to identical results. With the reference gone, the application may no longer be able to identify the rejected payment from the parsed report alone.',
+      },
+      after: {
+        parsed: ['3f6b8f2e…2c3d', 'a1b2c3d4…4c5d'],
+        gone: false,
+        note: 'Each report keeps its reference as refs.uetr. The two parsed reports now differ, and the rejected payment can be matched to the invoice its reference names.',
+      },
+    };
+    const apply = (key) => {
+      const s = states[key];
+      vals.forEach((el, i) => {
+        el.textContent = s.parsed[i];
+        el.classList.toggle('gone', s.gone);
+      });
+      note.textContent = s.note;
+      pvB.querySelectorAll('[data-pv-ver]').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.pvVer === key)));
+    };
+    pvB.querySelectorAll('[data-pv-ver]').forEach((b) =>
+      b.addEventListener('click', () => apply(b.dataset.pvVer)));
+    apply('before');
+  }
+</script>
+<noscript>
+  <p class="small">Before the correction, neither report’s reference survives parsing; after it, each report keeps its own. The full comparison is in the demonstration.</p>
+</noscript>

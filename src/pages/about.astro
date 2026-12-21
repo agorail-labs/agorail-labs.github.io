@@ -1,69 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
-const jsonLd = {
+const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Arjun Garg',
-  jobTitle: 'Founder and Lead Researcher, Agorail Labs',
-  url: 'https://github.com/arjun2075',
+  url: 'https://agorail.org/about/',
   identifier: 'https://orcid.org/0009-0003-3474-0840',
-  knowsAbout: [
-    'Agent authorization and auditability',
-    'Agentic commerce and payments',
-    'Execution reliability',
-    'Financial correctness',
-    'Protocol interoperability',
-    'Reproducible verification',
-  ],
+  sameAs: ['https://github.com/arjun2075', 'https://www.linkedin.com/in/arjun-garg-5b331923/'],
 };
 ---
-<Base
-  title="About"
-  description="Arjun Garg is the founder and lead researcher of Agorail Labs, the research and open-source engineering initiative within Agorail, working on the reliability, authorization and auditability of AI agent systems."
-  jsonLd={jsonLd}
->
-  <div class="wrap">
-    <section class="block">
-      <h1>About</h1>
-      <div class="measure">
-        <p>
-          <strong>Arjun Garg</strong> is the Founder and Lead Researcher of Agorail Labs, the
-          independent research and open-source engineering initiative he founded within
-          Agorail — an independent research and engineering platform exploring how commerce
-          and payments work today, and how AI agents are transforming them. Agorail Labs works
-          on a practical
-          problem: when an AI agent buys, pays, cancels or changes something, what record would let
-          a third party check what actually happened — and what the agent was authorized to do?
-        </p>
-        <p>
-          The work is deliberately small-claims research. Each project takes one such question,
-          builds the smallest thing that can answer it, and publishes the code, the fixtures and
-          the limits. Findings are stated with their qualifications attached; independent
-          reproductions are welcomed, credited to their authors, and linked with their
-          disagreements intact.
-        </p>
-        <h2>Research interests</h2>
-        <ul>
-          <li>Agent authorization and auditability</li>
-          <li>Agentic commerce and payments</li>
-          <li>Execution reliability</li>
-          <li>Financial correctness</li>
-          <li>Protocol interoperability</li>
-          <li>Reproducible verification</li>
-        </ul>
-        <h2>Identity</h2>
-        <p>
-          GitHub: <a href="https://github.com/arjun2075">@arjun2075</a><br />
-          ORCID: <a href="https://orcid.org/0009-0003-3474-0840">0009-0003-3474-0840</a><br />
-          Organization: <a href="https://github.com/agorail-labs">github.com/agorail-labs</a>
-        </p>
-        <p>
-          Standards contributions listed on this site are Arjun Garg's personal contributions.
-          Agorail Labs is not affiliated with, and is not endorsed by, any standards body or
-          project listed. Work by other contributors is attributed to its individual authors in
-          the repository where it appears.
-        </p>
-      </div>
-    </section>
-  </div>
+<Base title="About" description="What Agorail is, why commerce and payments belong together, and the role of Agorail Labs and its founder." current="About" jsonLd={personLd}>
+  <section class="block">
+    <div class="wrap read">
+      <h1>About Agorail</h1>
+      <h2 style="font-family:var(--font-serif)">What is Agorail?</h2>
+      <p>Agorail is an independent platform dedicated to understanding commerce and payment systems, how they interact, and how they are evolving in an increasingly automated and agentic world. The name joins its two subjects: the <em>agora</em> — the marketplace, where buyers and merchants meet — and the <em>rail</em> — the payment infrastructure through which money moves.</p>
+      <h2 style="font-family:var(--font-serif)">Why commerce and payments belong together</h2>
+      <p>Neither side explains itself alone. A checkout is a commerce event and a payment event at once. A cancellation is an order state and a money question at once: was the payment captured, is a refund owed, has it settled? Fulfilment, refunds and reconciliation all live on the seam between the order record and the payment record — and most failures live there too, in the gap between what each side believes happened. Agorail studies that seam: traditionally, in modern infrastructure, and now with software agents acting on both sides of it.</p>
+      <h2 style="font-family:var(--font-serif)">Why agentic systems matter</h2>
+      <p>Commerce and payments were built for people operating software. Increasingly, software operates itself: agents discover products, place orders, take payments and change subscriptions on someone’s behalf. That shift moves responsibility into records — mandates, consents, authorizations, execution logs — and makes the quality of those records a practical engineering question, not a theoretical one. Agentic systems are one evolution within Agorail’s subjects, not the whole of them: the platform is written for engineers working on conventional commerce and payment systems as much as for those building with agents.</p>
+      <h2 style="font-family:var(--font-serif)">Agorail Labs</h2>
+      <p>Agorail Labs is the research and open-source engineering initiative within Agorail. It does the investigations, builds the experimental implementations, and publishes the fixtures and records the rest of the platform draws on. Its formal publication series is the <a href="/notes/">Agorail Research Notes</a>; its working rule is that a claim should ship with the means to check it.</p>
+      <h2 style="font-family:var(--font-serif)">Founder</h2>
+      <p>Agorail was founded by Arjun Garg, who is also founder and lead researcher of Agorail Labs.</p>
+      <p>Arjun Garg is a Senior Staff Engineer with 15+ years of experience building distributed systems and financial-services platforms. He works on agentic commerce infrastructure — production agentic AI, evaluation and guardrails, and reliability — and contributes to open standards and open-source work across payments and agent protocols, including UCP, AP2, A2A, MCP, and WIMSE. His writing on AI and engineering has appeared in LeadDev, InfoQ, VentureBeat, and Forbes Technology Council.</p>
+      <p class="small"><a href="https://github.com/arjun2075" rel="noopener">GitHub — arjun2075</a> · <a href="https://orcid.org/0009-0003-3474-0840" rel="noopener">ORCID 0009-0003-3474-0840</a></p>
+      <h2 style="font-family:var(--font-serif)">Participate</h2>
+      <p>The contribution mechanisms genuinely available today are the projects’ own: reproduce a result and report it, report a finding with a minimal case, or contribute code and documentation through a project’s GitHub issues. <a href="/contribute/">How to contribute</a> has the details. Editorial submissions are not open yet; they will be invited here when the editorial process exists.</p>
+    </div>
+  </section>
 </Base>

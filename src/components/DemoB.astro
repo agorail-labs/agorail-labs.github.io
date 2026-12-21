@@ -1,10 +1,6 @@
 ---
-// Demo B — Payment identity preservation (AGRN-0001).
-// Data below is taken from the published synthetic fixtures in
-// agorail-labs/research-notes v1.0.0 (fixtures/min_pair_alpha.xml,
-// fixtures/min_pair_beta.xml, corpus66/perm0.xml) and from the note's
-// verified replay results. This is an illustrative visualization of
-// verified published results — NOT a live parser execution.
+// Payment identity demo — V2.3 Direction B precision + Direction C navy console header.
+// Exact V2.1 fixture values, parser outcomes, corpus table, and qualifiers preserved.
 const U = {
   a: '3f6b8f2e-7c4a-4d1b-9e2a-5c8d0a1b2c3d',
   b: 'a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d',
@@ -16,69 +12,89 @@ const U = {
 ---
 <div class="demo-panel" data-demo-b>
   <div class="demo-head">
-    <span class="demo-title">Demo B — Does the rejected payment keep its identity?</span>
+    <span class="demo-title">Payment identity — the published fixtures and results</span>
     <span class="sim-tag">Illustrative — verified published results, not a live parser run</span>
   </div>
   <div class="demo-body">
-    <p class="small">
-      From <a href="/notes/agrn-0001">AGRN-0001</a>: the synthetic fixtures below are the actual
-      inputs published in <span class="mono">agorail-labs/research-notes</span> v1.0.0. Choose a
-      fixture set and a parser version; the parsed output and reconciliation outcome shown are
-      the note's verified results for those inputs.
+    <p>
+      <strong>The scenario.</strong> Two payments went to a supplier; one was rejected. The
+      bank’s report names the rejected payment by its original reference
+      (<span class="mono">OrgnlUETR</span>, highlighted). Choose a report set and a version of
+      the hupe1980/sepa parser, and see what your application would actually receive — and
+      whether the rejected payment can still be matched to its invoice.
     </p>
-    <form>
+    <form id="demoBForm">
       <fieldset>
-        <legend>Fixture set (synthetic, published)</legend>
-        <label><input type="radio" name="ds" value="pair" checked />
-          Minimal pair — two reports differing only in <span class="mono">OrgnlUETR</span> (<span class="mono">min_pair_alpha.xml</span> / <span class="mono">min_pair_beta.xml</span>)</label>
-        <label><input type="radio" name="ds" value="perm" />
-          Permutation representative — four transactions, four statuses
-          (<span class="mono">corpus66/perm0.xml</span>)</label>
+        <legend>Report set (synthetic, as published)</legend>
+        <label><input type="radio" name="ds" value="pair" checked /> <span>Minimal pair — two reports differing only in <span class="mono">OrgnlUETR</span></span></label>
+        <label><input type="radio" name="ds" value="perm" /> <span>Permutation representative — four transactions, four statuses</span></label>
       </fieldset>
       <fieldset>
         <legend>Parser version (hupe1980/sepa)</legend>
-        <label><input type="radio" name="ver" value="0.10.0" checked /> 0.10.0 — before the fix</label>
-        <label><input type="radio" name="ver" value="0.11.0" /> 0.11.0 — with the maintainer's TransactionRefs fix</label>
+        <label><input type="radio" name="ver" value="0.10.0" checked /> <span>0.10.0 — before the fix</span></label>
+        <label><input type="radio" name="ver" value="0.11.0" /> <span>0.11.0 — with the maintainer’s TransactionRefs fix</span></label>
       </fieldset>
+      <p><button type="button" class="btn btn-quiet" id="demoBReset">Reset — minimal pair, version 0.10.0</button></p>
     </form>
 
-    <h2 class="serif demo-subhead">Input (as published)</h2>
-    <div id="db-input"></div>
-    <h2 class="serif demo-subhead">Parsed result</h2>
-    <div id="db-parsed"></div>
-    <h2 class="serif demo-subhead">Reconciliation outcome</h2>
-    <p id="db-outcome" role="status"></p>
+    <h2 class="demo-subhead">The report, as the bank sent it</h2>
+    <div id="db-input">
+      <div class="table-scroll"><table class="results">
+        <thead><tr><th scope="col">Document</th><th scope="col">OrgnlUETR in the report</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">report_alpha</td><td class="mono"><span class="hl">{U.a}</span></td><td class="mono">RJCT</td></tr>
+          <tr><td class="mono">report_beta</td><td class="mono"><span class="hl">{U.b}</span></td><td class="mono">RJCT</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <h2 class="demo-subhead">What your application receives</h2>
+    <div id="db-parsed">
+      <div class="table-scroll"><table class="results">
+        <thead><tr><th scope="col">Document</th><th scope="col">UETR after parsing</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">report_alpha</td><td class="mono">— dropped at parse; not exposed</td><td class="mono">RJCT</td></tr>
+          <tr><td class="mono">report_beta</td><td class="mono">— dropped at parse; not exposed</td><td class="mono">RJCT</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <h2 class="demo-subhead">Reconciliation outcome</h2>
+    <p id="db-outcome" class="outcome-box" role="status">Ambiguous. The two reports parse to identical results and no UETR is exposed: from the parsed report alone, the rejected payment cannot be routed to the correct invoice. Any roster-based routing must be wrong in one of the two worlds.</p>
 
-    <details>
-      <summary class="small">The differing line in the minimal pair (verbatim from the fixtures)</summary>
+    <details class="tech">
+      <summary>Technical details — fixtures, corpus results and limits</summary>
+      <p class="small">
+        The differing line in the minimal pair, verbatim from the published fixtures
+        (<span class="mono">min_pair_alpha.xml</span> / <span class="mono">min_pair_beta.xml</span>):
+      </p>
       <pre><code>alpha: &lt;TxInfAndSts&gt;&lt;OrgnlUETR&gt;{U.a}&lt;/OrgnlUETR&gt;&lt;TxSts&gt;RJCT&lt;/TxSts&gt;&lt;/TxInfAndSts&gt;
 beta:  &lt;TxInfAndSts&gt;&lt;OrgnlUETR&gt;{U.b}&lt;/OrgnlUETR&gt;&lt;TxSts&gt;RJCT&lt;/TxSts&gt;&lt;/TxInfAndSts&gt;</code></pre>
+      <div class="table-scroll"><table class="results">
+        <caption class="small muted" style="text-align:left; padding:.5rem 0">
+          Full-corpus results (AGRN-0001 §4): fresh three-version replay, 2026-12-20 — 66-document
+          corpus, 313 OrgnlUETR occurrences, 100 distinct values, 342 transaction rows.
+        </caption>
+        <thead>
+          <tr><th scope="col">Version</th><th scope="col" class="num">Preserved</th><th scope="col" class="num">Association correct</th><th scope="col" class="num">Distinct parsed docs (of 66)</th><th scope="col" class="num">24-permutation set distinct</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">0.10.0</td><td class="num">0/313</td><td class="num">0/313</td><td class="num">27</td><td class="num">1</td></tr>
+          <tr><td class="num">0.11.0</td><td class="num">313/313</td><td class="num">313/313</td><td class="num">63</td><td class="num">24</td></tr>
+          <tr><td class="num">0.12.0</td><td class="num">313/313</td><td class="num">313/313</td><td class="num">63</td><td class="num">24</td></tr>
+        </tbody>
+      </table></div>
+      <p class="limits-footnote">
+        Limits: the remaining 0.11.0/0.12.0 “collisions” are byte-identical duplicate inputs
+        (none1–none4.xml), not parser collisions. Negative control: documents with no
+        references gain no UETR in any version. The UETR-only row shape is schema-permitted,
+        not observed bank practice — see the note’s limitations. No banking incident is
+        depicted or implied; every document here is synthetic.
+      </p>
     </details>
-
-    <h2 class="serif demo-subhead">Full-corpus results (static, from AGRN-0001 §4)</h2>
-    <div class="table-scroll"><table class="results">
-      <caption>Fresh three-version replay, 2026-12-20 — original 66-document corpus: 313 OrgnlUETR occurrences, 100 distinct values, 342 transaction rows.</caption>
-      <thead>
-        <tr><th scope="col">Version</th><th scope="col" class="num">Preserved</th><th scope="col" class="num">Association correct</th><th scope="col" class="num">Distinct parsed docs (of 66)</th><th scope="col" class="num">24-permutation set distinct</th></tr>
-      </thead>
-      <tbody>
-        <tr><td class="num">0.10.0</td><td class="num">0/313</td><td class="num">0/313</td><td class="num">27</td><td class="num">1</td></tr>
-        <tr><td class="num">0.11.0</td><td class="num">313/313</td><td class="num">313/313</td><td class="num">63</td><td class="num">24</td></tr>
-        <tr><td class="num">0.12.0</td><td class="num">313/313</td><td class="num">313/313</td><td class="num">63</td><td class="num">24</td></tr>
-      </tbody>
-    </table></div>
-    <p class="limits-footnote">
-      Limits: the remaining 0.11.0/0.12.0 “collisions” are byte-identical duplicate inputs
-      (none1–none4.xml), not parser collisions. Negative control: documents with no references
-      gain no UETR in any version. The UETR-only row shape is schema-permitted, not observed bank
-      practice — see the note's limitations.
-    </p>
   </div>
 </div>
-
 <script define:vars={{ U }}>
-  const root = document.querySelector('[data-demo-b]');
-  if (root) {
+  const rootB = document.querySelector('[data-demo-b]');
+  if (rootB) {
     const sets = {
       pair: {
         rows: [
@@ -104,29 +120,34 @@ beta:  &lt;TxInfAndSts&gt;&lt;OrgnlUETR&gt;{U.b}&lt;/OrgnlUETR&gt;&lt;TxSts&gt;R
       },
     };
     const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    const table = (rows, version) => {
-      const fixed = version !== '0.10.0';
-      let h = '<div class="table-scroll"><table class="results"><thead><tr><th scope="col">Document</th><th scope="col">OrgnlUETR in input</th><th scope="col">Status</th></tr></thead><tbody>';
-      for (const r of rows) h += `<tr><td class="mono">${esc(r.doc)}</td><td class="mono">${esc(r.uetr)}</td><td class="mono">${esc(r.sts)}</td></tr>`;
+    const inputTable = (rows) => {
+      let h = '<div class="table-scroll"><table class="results"><thead><tr><th scope="col">Document</th><th scope="col">OrgnlUETR in the report</th><th scope="col">Status</th></tr></thead><tbody>';
+      for (const r of rows) h += `<tr><td class="mono">${esc(r.doc)}</td><td class="mono"><span class="hl">${esc(r.uetr)}</span></td><td class="mono">${esc(r.sts)}</td></tr>`;
       return h + '</tbody></table></div>';
     };
-    const parsed = (rows, version) => {
+    const parsedTable = (rows, version) => {
       const fixed = version !== '0.10.0';
       let h = '<div class="table-scroll"><table class="results"><thead><tr><th scope="col">Document</th><th scope="col">' + (fixed ? 'refs.uetr after parsing' : 'UETR after parsing') + '</th><th scope="col">Status</th></tr></thead><tbody>';
-      for (const r of rows) h += `<tr><td class="mono">${esc(r.doc)}</td><td class="mono">${fixed ? esc(r.uetr) : '— dropped at parse; not exposed'}</td><td class="mono">${esc(r.sts)}</td></tr>`;
+      for (const r of rows) h += `<tr><td class="mono">${esc(r.doc)}</td><td class="mono">${fixed ? '<span class="hl">' + esc(r.uetr) + '</span>' : '— dropped at parse; not exposed'}</td><td class="mono">${esc(r.sts)}</td></tr>`;
       return h + '</tbody></table></div>';
     };
     const update = () => {
-      const ds = root.querySelector('input[name="ds"]:checked').value;
-      const ver = root.querySelector('input[name="ver"]:checked').value;
-      root.querySelector('#db-input').innerHTML = table(sets[ds].rows, ver);
-      root.querySelector('#db-parsed').innerHTML = parsed(sets[ds].rows, ver);
-      root.querySelector('#db-outcome').textContent = sets[ds].outcomes[ver];
+      const ds = rootB.querySelector('input[name="ds"]:checked').value;
+      const ver = rootB.querySelector('input[name="ver"]:checked').value;
+      rootB.querySelector('#db-input').innerHTML = inputTable(sets[ds].rows);
+      rootB.querySelector('#db-parsed').innerHTML = parsedTable(sets[ds].rows, ver);
+      rootB.querySelector('#db-outcome').textContent = sets[ds].outcomes[ver];
     };
-    root.querySelectorAll('input[name="ds"], input[name="ver"]').forEach((el) => el.addEventListener('change', update));
+    rootB.querySelectorAll('input[name="ds"], input[name="ver"]').forEach((el) => el.addEventListener('change', update));
+    const reset = document.getElementById('demoBReset');
+    if (reset) reset.addEventListener('click', () => {
+      rootB.querySelector('input[name="ds"][value="pair"]').checked = true;
+      rootB.querySelector('input[name="ver"][value="0.10.0"]').checked = true;
+      update();
+    });
     update();
   }
 </script>
 <noscript>
-  <p class="small">With JavaScript disabled, the static full-corpus table above carries the verified results; the minimal pair parses identically under 0.10.0 and distinctly under 0.11.0, as reported in AGRN-0001.</p>
+  <p class="small">With JavaScript disabled: under parser 0.10.0 the minimal pair parses identically and no UETR is exposed; under 0.11.0 each report keeps its UETR. The full verified corpus results are in the technical details above.</p>
 </noscript>

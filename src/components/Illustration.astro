@@ -1,0 +1,431 @@
+---
+// Agorail V2.3 Illustration Component
+// Serves:
+// 1. Direction A original architectural editorial artwork via responsive <picture>
+//    (optimized WebP + progressive JPEG fallback, explicit dimensions, lazy loading below fold).
+// 2. Preserved V2.1 technical schematic diagrams when mode="diagram" is passed
+//    inside individual research presentation pages (/research/[slug]/).
+// 3. Coordinated miniature geometric motifs (motif-*) for domain and Labs cards.
+
+interface Props {
+  name: string;
+  caption?: string;
+  variant?: 'full' | 'thumb';
+  mode?: 'artwork' | 'diagram';
+  showCaption?: boolean;
+}
+
+const {
+  name,
+  caption,
+  variant = 'full',
+  mode = 'artwork',
+  showCaption = true,
+} = Astro.props;
+
+const artworkMeta: Record<string, {
+  base: string;
+  alt: string;
+  caption: string;
+  wFull: number;
+  hFull: number;
+  wThumb: number;
+  hThumb: number;
+  isHero?: boolean;
+}> = {
+  hero: {
+    base: 'hero-bridge',
+    alt: 'Architectural editorial illustration of a marketplace colonnade and ledger pavilion connected across a bridge to cerulean payment rails, meeting at a warm amber convergence node.',
+    caption: 'Where marketplace activity meets payment infrastructure.',
+    wFull: 1200,
+    hFull: 675,
+    wThumb: 640,
+    hThumb: 360,
+    isHero: true,
+  },
+  'payment-identity': {
+    base: 'research-payment-identity',
+    alt: 'Editorial architectural illustration of two identical payment status documents separated by a glowing amber unique end-to-end transaction reference.',
+    caption: 'If the reference survives parsing, the rejected payment can be matched to its invoice.',
+    wFull: 1080,
+    hFull: 608,
+    wThumb: 640,
+    hThumb: 360,
+  },
+  authorization: {
+    base: 'research-authorization-evidence',
+    alt: 'Editorial architectural illustration of five ledger columns representing grant, decision, execution, authority-state observation, and independent effect, with a highlighted gap at observation.',
+    caption: 'Remove one record and some conclusions stop being provable — even though the action still happened.',
+    wFull: 1080,
+    hFull: 608,
+    wThumb: 640,
+    hThumb: 360,
+  },
+  destination: {
+    base: 'research-destination-binding',
+    alt: 'Editorial architectural illustration of a signed mandate document and a bank payment rail connected through an amber verification checkpoint.',
+    caption: 'Does any record bind the destination the payer authorized to the destination that was paid?',
+    wFull: 1080,
+    hFull: 608,
+    wThumb: 640,
+    hThumb: 360,
+  },
+  consent: {
+    base: 'research-standing-consent',
+    alt: 'Editorial architectural illustration of a timeline connecting standing consent, a revocation request, and a signed timestamped acknowledgment receipt.',
+    caption: 'Receipt of a revocation is one fact. Its effect is another. The records should say which is which.',
+    wFull: 1080,
+    hFull: 608,
+    wThumb: 640,
+    hThumb: 360,
+  },
+  mandates: {
+    base: 'research-agent-mandates',
+    alt: 'Editorial architectural illustration of a standing consent ledger and an agent mandate folio linked by bidirectional cerulean verification rails.',
+    caption: 'A standing consent and an agent’s mandate, each carrying a checkable reference to the other.',
+    wFull: 1080,
+    hFull: 608,
+    wThumb: 640,
+    hThumb: 360,
+  },
+  execution: {
+    base: 'research-execution-records',
+    alt: 'Editorial architectural illustration of four sequential purchase steps converging into a unified execution record dossier.',
+    caption: 'Every step of one purchase leaves a record. A checker can say what the combined record proves — and what it does not.',
+    wFull: 1080,
+    hFull: 608,
+    wThumb: 640,
+    hThumb: 360,
+  },
+  freshness: {
+    base: 'research-authorization-freshness',
+    alt: 'Editorial architectural illustration of a timeline where authority is granted, changed mid-flight at an amber checkpoint, and evaluated when an agent executes.',
+    caption: 'Authority can change between the instruction and the moment the agent acts. The records must show which state held at execution time.',
+    wFull: 1080,
+    hFull: 608,
+    wThumb: 640,
+    hThumb: 360,
+  },
+  disclosure: {
+    base: 'research-conflict-disclosure',
+    alt: 'Editorial architectural illustration showing a conflict disclosure ledger presented prior to a checkout confirmation along an ordered timeline.',
+    caption: 'A disclosure protects a buyer only if the records can show it was shown before the confirmation it is claimed to have informed.',
+    wFull: 1080,
+    hFull: 608,
+    wThumb: 640,
+    hThumb: 360,
+  },
+  subscriptions: {
+    base: 'research-subscriptions-mutation',
+    alt: 'Editorial architectural illustration of a subscription state machine moving from current plan through a quoted change gate to a reconciled resulting state.',
+    caption: 'Quoting a change, committing it, and reconciling what actually happened are three separate acts.',
+    wFull: 1080,
+    hFull: 608,
+    wThumb: 640,
+    hThumb: 360,
+  },
+};
+
+const decorative = name.startsWith('motif-');
+const art = artworkMeta[name];
+const cap = caption ?? art?.caption;
+const isHero = art?.isHero ?? false;
+---
+{decorative ? (
+<svg class="motif-art" width="48" height="48" viewBox="0 0 52 52" aria-hidden="true" focusable="false">
+  {name === 'motif-commerce' && (<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 22 L26 10 L42 22" stroke="var(--art-navy)" stroke-width="2.2"/>
+    <path d="M14 22 v18 h24 V22" stroke="var(--art-navy)" stroke-width="2.2"/>
+    <path d="M22 40 V30 h8 v10" stroke="var(--art-blue)" stroke-width="2.2"/>
+    <path d="M10 22 a5.3 5.3 0 0 0 10.7 0 a5.3 5.3 0 0 0 10.6 0 a5.3 5.3 0 0 0 10.7 0" stroke="var(--art-amber)" stroke-width="2.2" fill="var(--art-fill)"/>
+  </g>)}
+  {name === 'motif-payments' && (<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7" y="12" width="24" height="30" rx="3" fill="var(--art-fill)" stroke="var(--art-teal)" stroke-width="2.2"/>
+    <path d="M13 21 h12 M13 28 h12 M13 35 h7" stroke="var(--art-navy)" stroke-width="2.2"/>
+    <path d="M33 27 h8 m0 0 l-4 -4 m4 4 l-4 4" stroke="var(--art-amber)" stroke-width="2.2"/>
+    <path d="M37 40 l3.5 3.5 L46 37" stroke="var(--art-teal)" stroke-width="2.2"/>
+  </g>)}
+  {name === 'motif-agentic-commerce' && (<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="16" cy="14" r="5" stroke="var(--art-navy)" stroke-width="2.2"/>
+    <path d="M8 30 c0-5 4-8 8-8 s8 3 8 8" stroke="var(--art-navy)" stroke-width="2.2"/>
+    <path d="M24 34 h18 l-2.5 9 h-13" stroke="var(--art-blue)" stroke-width="2.2"/>
+    <path d="M20 26 l4 8" stroke="var(--art-blue)" stroke-width="2.2"/>
+    <circle cx="29" cy="46" r="2.2" fill="var(--art-blue)"/>
+    <circle cx="39" cy="46" r="2.2" fill="var(--art-blue)"/>
+    <circle cx="42" cy="12" r="4" fill="var(--art-amber)"/>
+  </g>)}
+  {name === 'motif-agentic-payments' && (<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="10" y="8" width="24" height="32" rx="3" fill="var(--art-fill)" stroke="var(--art-navy)" stroke-width="2.2"/>
+    <path d="M16 17 h12 M16 24 h12 M16 31 h7" stroke="var(--art-blue)" stroke-width="2.2"/>
+    <circle cx="38" cy="36" r="7" fill="var(--art-paper)" stroke="var(--art-teal)" stroke-width="2.2"/>
+    <path d="M34.5 36 l2.5 2.5 L41 34" stroke="var(--art-teal)" stroke-width="2.2"/>
+  </g>)}
+  {name === 'motif-invoice' && (<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="11" y="7" width="26" height="34" rx="3" fill="var(--art-fill)" stroke="var(--art-navy)" stroke-width="2.2"/>
+    <path d="M17 16 h14 M17 23 h14 M17 30 h8" stroke="var(--art-blue)" stroke-width="2.2"/>
+    <circle cx="37" cy="38" r="8" fill="var(--art-paper)" stroke="var(--art-amber)" stroke-width="2.2"/>
+    <path d="M33.5 38 l2.5 2.5 L40.5 35.5" stroke="var(--art-amber)" stroke-width="2.2"/>
+  </g>)}
+  {name === 'motif-destination' && (<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 40 C 18 40, 16 18, 27 16" stroke="var(--art-blue)" stroke-width="2.2" stroke-dasharray="1 6"/>
+    <circle cx="8" cy="40" r="3.5" fill="var(--art-blue)"/>
+    <path d="M38 44 c-6-5.5-9-9.8-9-14 a9 9 0 1 1 18 0 c0 4.2-3 8.5-9 14Z" fill="var(--art-fill)" stroke="var(--art-teal)" stroke-width="2.2"/>
+    <circle cx="38" cy="30" r="3.4" fill="var(--art-amber)"/>
+  </g>)}
+  {name === 'motif-revocation' && (<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 6 h24 v34 l-4-3 -4 3 -4-3 -4 3 -4-3 -4 3 Z" fill="var(--art-fill)" stroke="var(--art-navy)" stroke-width="2.2"/>
+    <path d="M33 17 a8 8 0 1 1-2.3 6.5" stroke="var(--art-amber)" stroke-width="2.2"/>
+    <path d="M31 12 v5.5 h5.5" stroke="var(--art-amber)" stroke-width="2.2"/>
+  </g>)}
+  {name === 'motif-evidence' && (<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="14" width="17" height="13" rx="3" fill="var(--art-fill)" stroke="var(--art-blue)" stroke-width="2.2"/>
+    <rect x="29" y="25" width="17" height="13" rx="3" fill="var(--art-fill)" stroke="var(--art-teal)" stroke-width="2.2"/>
+    <path d="M20 27 l12 8 M32 25 L20 17" stroke="var(--art-amber)" stroke-width="2.2" stroke-dasharray="3 4"/>
+    <path d="M11 20.5 h6 M35 31.5 h6" stroke="var(--art-navy)" stroke-width="2.2"/>
+  </g>)}
+</svg>
+) : mode === 'artwork' && art ? (
+<figure class="illus">
+  <div class="art-frame">
+    {isHero ? (
+      <picture>
+        <source
+          type="image/webp"
+          srcset={`/assets/artwork/${art.base}-640w.webp 640w, /assets/artwork/${art.base}-1200w.webp 1200w`}
+          sizes="(max-width: 768px) 94vw, 580px"
+        />
+        <source
+          type="image/jpeg"
+          srcset={`/assets/artwork/${art.base}-640w.jpg 640w, /assets/artwork/${art.base}-1200w.jpg 1200w`}
+          sizes="(max-width: 768px) 94vw, 580px"
+        />
+        <img
+          src={`/assets/artwork/${art.base}-1200w.jpg`}
+          alt={art.alt}
+          width={art.wFull}
+          height={art.hFull}
+          fetchpriority="high"
+          decoding="sync"
+        />
+      </picture>
+    ) : variant === 'thumb' ? (
+      <picture>
+        <source
+          type="image/webp"
+          srcset={`/assets/artwork/${art.base}-640w.webp 640w`}
+          sizes="(max-width: 768px) 94vw, 520px"
+        />
+        <img
+          src={`/assets/artwork/${art.base}-640w.jpg`}
+          alt={art.alt}
+          width={art.wThumb}
+          height={art.hThumb}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    ) : (
+      <picture>
+        <source
+          type="image/webp"
+          srcset={`/assets/artwork/${art.base}-640w.webp 640w, /assets/artwork/${art.base}-1080w.webp 1080w`}
+          sizes="(max-width: 768px) 94vw, 820px"
+        />
+        <source
+          type="image/jpeg"
+          srcset={`/assets/artwork/${art.base}-640w.jpg 640w, /assets/artwork/${art.base}-1080w.jpg 1080w`}
+          sizes="(max-width: 768px) 94vw, 820px"
+        />
+        <img
+          src={`/assets/artwork/${art.base}-1080w.jpg`}
+          alt={art.alt}
+          width={art.wFull}
+          height={art.hFull}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    )}
+  </div>
+  {showCaption && cap && <figcaption>{cap}</figcaption>}
+</figure>
+) : (
+<figure class="diagram-figure">
+  <div class="diagram-label">Technical schematic</div>
+  {name === 'payment-identity' && (
+  <svg viewBox="0 0 520 220" role="img" aria-labelledby="piT">
+    <title id="piT">A payment report and the reference that identifies the rejected payment</title>
+    <rect x="16" y="24" width="200" height="150" rx="6" fill="var(--art-paper)" stroke="var(--art-navy)" stroke-width="2"/>
+    <text x="34" y="52" font-size="13" fill="var(--art-label)">Status report</text>
+    <line x1="34" y1="76" x2="198" y2="76" stroke="var(--art-label)" stroke-width="2"/>
+    <rect x="30" y="92" width="172" height="26" rx="4" fill="color-mix(in srgb, var(--art-amber) 25%, transparent)"/>
+    <text x="40" y="110" font-size="12.5" font-family="var(--font-mono)" fill="var(--text)">OrgnlUETR  3f6b…2c3d</text>
+    <line x1="34" y1="136" x2="170" y2="136" stroke="var(--art-label)" stroke-width="2"/>
+    <line x1="34" y1="154" x2="150" y2="154" stroke="var(--art-label)" stroke-width="2"/>
+    <path d="M216 99 H300" stroke="var(--art-blue)" stroke-width="2.5"/>
+    <path d="M292 90 l10 9 l-10 9" fill="none" stroke="var(--art-blue)" stroke-width="2.5"/>
+    <rect x="304" y="24" width="200" height="150" rx="6" fill="var(--art-paper)" stroke="var(--art-blue)" stroke-width="2"/>
+    <text x="322" y="52" font-size="13" fill="var(--art-label)">Parsed by your application</text>
+    <line x1="322" y1="76" x2="486" y2="76" stroke="var(--art-label)" stroke-width="2"/>
+    <rect x="318" y="92" width="172" height="26" rx="4" fill="color-mix(in srgb, var(--art-amber) 25%, transparent)"/>
+    <text x="328" y="110" font-size="12.5" font-family="var(--font-mono)" fill="var(--text)">refs.uetr  3f6b…2c3d</text>
+    <line x1="322" y1="136" x2="458" y2="136" stroke="var(--art-label)" stroke-width="2"/>
+  </svg>
+  )}
+  {name === 'authorization' && (
+  <svg viewBox="0 0 520 220" role="img" aria-labelledby="auT">
+    <title id="auT">Five kinds of evidence an investigator can check</title>
+    <text x="260" y="34" text-anchor="middle" font-size="13" fill="var(--art-label)">Each record either supports a conclusion, contradicts it, or cannot carry it.</text>
+    {['Grant','Decision','Execution','Observation','Effect'].map((label, i) => (
+      <g>
+        <rect x={16 + i * 100} y="64" width="86" height="64" rx="6" fill="var(--art-paper)" stroke={i === 3 ? 'var(--art-amber)' : 'var(--art-navy)'} stroke-width="2"/>
+        <text x={59 + i * 100} y="101" text-anchor="middle" font-size="12.5" fill="var(--text)">{label}</text>
+        {i < 4 && <line x1={102 + i * 100} y1="96" x2={114 + i * 100} y2="96" stroke="var(--art-blue)" stroke-width="2.5"/>}
+      </g>
+    ))}
+    <line x1="360" y1="134" x2="360" y2="158" stroke="var(--art-amber)" stroke-width="2" stroke-dasharray="3 3"/>
+    <circle cx="360" cy="172" r="6" fill="var(--art-amber)"/>
+    <text x="360" y="196" text-anchor="middle" font-size="12.5" fill="var(--art-label)">without it, not established</text>
+  </svg>
+  )}
+  {name === 'destination' && (
+  <svg viewBox="0 0 520 200" role="img" aria-labelledby="deT">
+    <title id="deT">A mandate, a payment, and the account it was authorized to reach</title>
+    <rect x="16" y="48" width="140" height="96" rx="6" fill="var(--art-paper)" stroke="var(--art-navy)" stroke-width="2"/>
+    <text x="86" y="88" text-anchor="middle" font-size="13" fill="var(--text)">Signed mandate</text>
+    <text x="86" y="110" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--art-label)">payee: acct …4471</text>
+    <path d="M156 96 C 230 96, 260 96, 330 96" fill="none" stroke="var(--art-blue)" stroke-width="2.5"/>
+    <rect x="334" y="48" width="170" height="96" rx="6" fill="var(--art-paper)" stroke="var(--art-teal)" stroke-width="2"/>
+    <text x="419" y="88" text-anchor="middle" font-size="13" fill="var(--text)">Payment executed</text>
+    <text x="419" y="110" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--art-label)">to acct …4471</text>
+    <circle cx="245" cy="96" r="7" fill="var(--art-amber)"/>
+  </svg>
+  )}
+  {name === 'consent' && (
+  <svg viewBox="0 0 520 220" role="img" aria-labelledby="coT">
+    <title id="coT">Consent given, consent revoked, and the acknowledgment that proves receipt</title>
+    <line x1="30" y1="108" x2="490" y2="108" stroke="var(--art-navy)" stroke-width="3"/>
+    <circle cx="110" cy="108" r="8" fill="var(--art-teal)"/>
+    <text x="110" y="80" text-anchor="middle" font-size="13" fill="var(--text)">Consent given</text>
+    <circle cx="270" cy="108" r="8" fill="var(--art-amber)"/>
+    <text x="270" y="80" text-anchor="middle" font-size="13" fill="var(--text)">Revocation requested</text>
+    <circle cx="420" cy="108" r="8" fill="var(--art-blue)"/>
+    <text x="420" y="80" text-anchor="middle" font-size="13" fill="var(--text)">Payment taken</text>
+    <rect x="196" y="138" width="150" height="52" rx="6" fill="var(--art-paper)" stroke="var(--art-amber)" stroke-width="2"/>
+    <path d="M214 164 l10 10 l20 -22" fill="none" stroke="var(--art-teal)" stroke-width="3"/>
+    <text x="252" y="160" font-size="12" fill="var(--text)">Signed receipt</text>
+    <text x="252" y="178" font-size="12" fill="var(--art-label)">received, and when</text>
+  </svg>
+  )}
+  {name === 'mandates' && (
+  <svg viewBox="0 0 520 230" role="img" aria-labelledby="maT">
+    <title id="maT">A standing consent and an agent mandate, linked in both directions</title>
+    <rect x="16" y="38" width="176" height="104" rx="6" fill="var(--art-paper)" stroke="var(--art-teal)" stroke-width="2"/>
+    <text x="104" y="66" text-anchor="middle" font-size="13" fill="var(--text)">Standing consent</text>
+    <text x="104" y="86" text-anchor="middle" font-size="12" fill="var(--art-label)">variable recurring payment</text>
+    <path d="M36 116 a10 10 0 1 1 4 8" fill="none" stroke="var(--art-teal)" stroke-width="2.5"/>
+    <path d="M40 102 v6 h-6" fill="none" stroke="var(--art-teal)" stroke-width="2.5"/>
+    <text x="58" y="122" font-size="12" fill="var(--art-label)">recurs until revoked</text>
+    <rect x="328" y="38" width="176" height="104" rx="6" fill="var(--art-paper)" stroke="var(--art-navy)" stroke-width="2"/>
+    <text x="416" y="66" text-anchor="middle" font-size="13" fill="var(--text)">Agent mandate</text>
+    <text x="416" y="86" text-anchor="middle" font-size="12" fill="var(--art-label)">delegated authority</text>
+    <path d="M352 112 h56 M352 126 h40" stroke="var(--art-label)" stroke-width="2"/>
+    <path d="M196 72 C 240 60, 280 60, 324 72" fill="none" stroke="var(--art-blue)" stroke-width="2.5"/>
+    <path d="M318 64 l8 7 l-10 3" fill="none" stroke="var(--art-blue)" stroke-width="2.5"/>
+    <path d="M324 110 C 280 122, 240 122, 196 110" fill="none" stroke="var(--art-blue)" stroke-width="2.5"/>
+    <path d="M202 118 l-8 -7 l10 -3" fill="none" stroke="var(--art-blue)" stroke-width="2.5"/>
+    <circle cx="260" cy="91" r="8" fill="var(--art-amber)"/>
+    <path d="M120 190 l7 7 l13 -15" fill="none" stroke="var(--art-teal)" stroke-width="2.5"/>
+    <text x="148" y="198" font-size="12.5" fill="var(--text)">consent → mandate</text>
+    <path d="M316 190 l7 7 l13 -15" fill="none" stroke="var(--art-teal)" stroke-width="2.5"/>
+    <text x="344" y="198" font-size="12.5" fill="var(--text)">mandate → consent</text>
+  </svg>
+  )}
+  {name === 'execution' && (
+  <svg viewBox="0 0 520 220" role="img" aria-labelledby="exT">
+    <title id="exT">One purchase, four steps, and the record they leave behind</title>
+    {['Order','Authorization','Execution','Effect'].map((label, i) => (
+      <g>
+        <circle cx={56 + i * 92} cy="46" r="9" fill={i === 2 ? 'var(--art-amber)' : 'var(--art-blue)'}/>
+        <text x={56 + i * 92} y="78" text-anchor="middle" font-size="12.5" fill="var(--text)">{label}</text>
+        <rect x={20 + i * 92} y="96" width="72" height="46" rx="5" fill="var(--art-paper)" stroke="var(--art-navy)" stroke-width="1.8"/>
+        <path d={`M32 ${112} h48 M32 ${126} h34`} stroke="var(--art-label)" stroke-width="2"/>
+        {i < 3 && <line x1={65 + i * 92} y1="46" x2={138 + i * 92} y2="46" stroke="var(--art-blue)" stroke-width="2.5"/>}
+      </g>
+    ))}
+    <rect x="392" y="30" width="112" height="150" rx="6" fill="var(--art-fill)" stroke="var(--art-navy)" stroke-width="2"/>
+    <text x="448" y="54" text-anchor="middle" font-size="12.5" fill="var(--text)">Execution record</text>
+    <path d="M406 78 h84 M406 96 h84 M406 114 h60" stroke="var(--art-label)" stroke-width="2"/>
+    <path d="M406 142 l8 8 l15 -17" fill="none" stroke="var(--art-teal)" stroke-width="2.5"/>
+    <text x="436" y="150" font-size="11.5" fill="var(--text)">establishes</text>
+    <path d="M408 166 h14 M415 159 v14" stroke="var(--art-amber)" stroke-width="2.5"/>
+    <text x="436" y="174" font-size="11.5" fill="var(--text)">leaves open</text>
+    <path d="M332 119 C 356 119, 366 112, 388 106" fill="none" stroke="var(--art-blue)" stroke-width="2.5"/>
+  </svg>
+  )}
+  {name === 'freshness' && (
+  <svg viewBox="0 0 520 230" role="img" aria-labelledby="frT">
+    <title id="frT">Authority granted, authority changed, and an agent acting later</title>
+    <line x1="30" y1="122" x2="490" y2="122" stroke="var(--art-navy)" stroke-width="3"/>
+    <rect x="30" y="46" width="118" height="52" rx="6" fill="var(--art-paper)" stroke="var(--art-teal)" stroke-width="2"/>
+    <text x="89" y="68" text-anchor="middle" font-size="12.5" fill="var(--text)">Authority granted</text>
+    <text x="89" y="86" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="var(--art-label)">t0</text>
+    <circle cx="89" cy="122" r="7" fill="var(--art-teal)"/>
+    <circle cx="262" cy="122" r="8" fill="var(--art-amber)"/>
+    <path d="M254 56 v40 M246 64 l8 -8 l8 8" stroke="var(--art-amber)" stroke-width="2.5" fill="none"/>
+    <text x="262" y="46" text-anchor="middle" font-size="12.5" fill="var(--text)">Authority revoked</text>
+    <text x="262" y="152" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="var(--art-label)">t1 — the world changes</text>
+    <rect x="382" y="46" width="118" height="52" rx="6" fill="var(--art-paper)" stroke="var(--art-blue)" stroke-width="2"/>
+    <text x="441" y="68" text-anchor="middle" font-size="12.5" fill="var(--text)">Agent executes</text>
+    <text x="441" y="86" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="var(--art-label)">t2</text>
+    <circle cx="441" cy="122" r="7" fill="var(--art-blue)"/>
+    <path d="M441 142 C 380 190, 180 190, 110 146" fill="none" stroke="var(--art-amber)" stroke-width="2.5" stroke-dasharray="4 4"/>
+    <text x="276" y="216" text-anchor="middle" font-size="13" fill="var(--art-label)">Can the records show which state of authority held at t2?</text>
+  </svg>
+  )}
+  {name === 'disclosure' && (
+  <svg viewBox="0 0 520 230" role="img" aria-labelledby="diT">
+    <title id="diT">A disclosure shown to a buyer, then a confirmation — in that order</title>
+    <rect x="16" y="42" width="168" height="104" rx="6" fill="var(--art-paper)" stroke="var(--art-navy)" stroke-width="2"/>
+    <text x="100" y="68" text-anchor="middle" font-size="13" fill="var(--text)">Conflict disclosure</text>
+    <path d="M36 90 c10 -12 24 -18 38 -18 c14 0 28 6 38 18 c-10 12 -24 18 -38 18 c-14 0 -28 -6 -38 -18Z" fill="none" stroke="var(--art-blue)" stroke-width="2"/>
+    <circle cx="74" cy="90" r="7" fill="var(--art-blue)"/>
+    <text x="128" y="95" font-size="12" fill="var(--art-label)">shown to buyer</text>
+    <text x="100" y="132" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--art-label)">10:02</text>
+    <path d="M188 94 H300" stroke="var(--art-blue)" stroke-width="2.5"/>
+    <path d="M292 85 l10 9 l-10 9" fill="none" stroke="var(--art-blue)" stroke-width="2.5"/>
+    <rect x="304" y="42" width="168" height="104" rx="6" fill="var(--art-paper)" stroke="var(--art-teal)" stroke-width="2"/>
+    <text x="388" y="68" text-anchor="middle" font-size="13" fill="var(--text)">Checkout confirmation</text>
+    <path d="M330 112 l12 12 l24 -28" fill="none" stroke="var(--art-teal)" stroke-width="3"/>
+    <path d="M380 102 h70 M380 122 h52" stroke="var(--art-label)" stroke-width="2"/>
+    <text x="388" y="132" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--art-label)">10:05</text>
+    <rect x="110" y="176" width="300" height="38" rx="19" fill="var(--art-fill)" stroke="var(--art-teal)" stroke-width="2"/>
+    <path d="M136 195 l8 8 l15 -17" fill="none" stroke="var(--art-teal)" stroke-width="2.5"/>
+    <text x="168" y="200" font-size="12.5" fill="var(--text)">order established from the records alone</text>
+  </svg>
+  )}
+  {name === 'subscriptions' && (
+  <svg viewBox="0 0 520 220" role="img" aria-labelledby="suT">
+    <title id="suT">A subscription change: current state, a quoted change, and the resulting state</title>
+    <rect x="12" y="48" width="140" height="96" rx="6" fill="var(--art-paper)" stroke="var(--art-navy)" stroke-width="2"/>
+    <text x="82" y="76" text-anchor="middle" font-size="12.5" fill="var(--text)">Current state</text>
+    <text x="82" y="98" text-anchor="middle" font-size="12" fill="var(--art-label)">Plan A · monthly</text>
+    <text x="82" y="118" text-anchor="middle" font-size="12" fill="var(--art-label)">someone relies on this</text>
+    <path d="M156 96 H196" stroke="var(--art-blue)" stroke-width="2.5"/>
+    <path d="M188 87 l10 9 l-10 9" fill="none" stroke="var(--art-blue)" stroke-width="2.5"/>
+    <rect x="200" y="48" width="140" height="96" rx="6" fill="var(--art-paper)" stroke="var(--art-amber)" stroke-width="2"/>
+    <text x="270" y="76" text-anchor="middle" font-size="12.5" fill="var(--text)">Proposed change</text>
+    <text x="270" y="98" text-anchor="middle" font-size="12" fill="var(--art-label)">quoted before dispatch</text>
+    <path d="M270 108 l14 6 v10 c0 10 -6 16 -14 20 c-8 -4 -14 -10 -14 -20 v-10 Z" fill="var(--art-fill)" stroke="var(--art-amber)" stroke-width="2"/>
+    <path d="M263 122 l5 5 l10 -11" fill="none" stroke="var(--art-teal)" stroke-width="2.5"/>
+    <path d="M344 96 H384" stroke="var(--art-blue)" stroke-width="2.5"/>
+    <path d="M376 87 l10 9 l-10 9" fill="none" stroke="var(--art-blue)" stroke-width="2.5"/>
+    <rect x="388" y="48" width="120" height="96" rx="6" fill="var(--art-paper)" stroke="var(--art-teal)" stroke-width="2"/>
+    <text x="448" y="76" text-anchor="middle" font-size="12.5" fill="var(--text)">Resulting state</text>
+    <text x="448" y="98" text-anchor="middle" font-size="12" fill="var(--art-label)">Plan B · monthly</text>
+    <text x="448" y="118" text-anchor="middle" font-size="12" fill="var(--art-label)">reconciled after</text>
+  </svg>
+  )}
+  {cap && <figcaption>{cap}</figcaption>}
+</figure>
+)}

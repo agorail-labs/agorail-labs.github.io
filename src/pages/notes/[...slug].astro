@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((n) => ({ params: { slug: n.id }, props: { note: n } }));
+}
+const { note } = Astro.props;
+const { Content } = await render(note);
+const d = note.data;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Report',
+  name: d.title,
+  author: { '@type': 'Person', name: d.author, identifier: `https://orcid.org/${d.orcid}` },
+  publisher: { '@type': 'Organization', name: 'Agorail Labs' },
+  datePublished: d.date.toISOString().slice(0, 10),
+  version: d.version,
+  identifier: `https://doi.org/${d.doi}`,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+};
+---
+<Base title={d.title} description={d.finding} current="Research" jsonLd={jsonLd} ogType="article">
+  <section class="block">
+    <div class="wrap">
+      <p class="crumb"><a href="/notes/">Agorail Research Notes</a> · {d.id}</p>
+      <div class="read">
+        <h1>{d.title}</h1>
+        <div class="note-meta">
+          <dl>
+            <dt>Author</dt><dd>{d.author} ({d.affiliation}) · ORCID <a href={`https://orcid.org/${d.orcid}`}>{d.orcid}</a></dd>
+            <dt>Published</dt><dd>{d.date.toISOString().slice(0, 10)} · Version {d.version} · {d.kind}</dd>
+            <dt>DOI</dt><dd><a href={`https://doi.org/${d.doi}`}>{d.doi}</a> · Concept DOI <a href={`https://doi.org/${d.conceptDoi}`}>{d.conceptDoi}</a></dd>
+            <dt>Subject</dt><dd>{d.subject}</dd>
+            <dt>License</dt><dd>{d.licence}</dd>
+            <dt>Downloads</dt><dd><a href={d.pdfUrl} rel="noopener">PDF</a> · <a href={d.reproUrl} rel="noopener">Reproducibility package</a> · <a href={d.sourceUrl} rel="noopener">Source</a></dd>
+          </dl>
+        </div>
+        <p class="small muted">This is the formal publication, presented with its exact published title and text. An accessible presentation of the same research is at <a href="/research/payment-identity/">When a payment report loses its reference</a>. This note is not peer-reviewed.</p>
+        <article class="note-body"><Content /></article>
+        <p class="small muted">BibTeX citation metadata is included in the note itself, in its Citation metadata section above.</p>
+      </div>
+    </div>
+  </section>
+</Base>

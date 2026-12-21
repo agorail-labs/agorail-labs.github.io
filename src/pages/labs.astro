@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/projects.json';
+
+const names = {
+  'invoice-registration-reference': 'Invoice Registration Reference',
+  'destination-binding-verifier': 'Destination Binding Verifier',
+  'revocation-ack-demo': 'Revocation Acknowledgement — demonstration',
+  'revocation-ack-oidc-provider': 'Revocation Acknowledgement — second implementation',
+  'authorization-evidence-links': 'Authorization Evidence Links',
+  'agentproto-freshness-demo': 'Authorization Freshness Demo',
+  'aer1-authorization-availability-demo': 'Authorization Availability Demo (AER-1)',
+  'agent-mandate-on-vrp': 'Agent Mandate on VRP',
+  'conflict-disclosure-verifier': 'Conflict Disclosure Verifier',
+  'execution-record': 'Execution Record',
+  'mutation-safety-envelope': 'Mutation Safety Envelope',
+  'subscription-change-quote': 'Subscription Change Quote',
+  'uk-standing-consent-evidence': 'UK Standing Consent Evidence',
+  'research-notes': 'Agorail Research Notes',
+};
+const byName = Object.fromEntries(data.projects.map((p) => [p.name, p]));
+const featured = ['invoice-registration-reference', 'destination-binding-verifier', 'revocation-ack-demo', 'authorization-evidence-links'];
+const researchImpl = ['agentproto-freshness-demo', 'aer1-authorization-availability-demo', 'execution-record', 'research-notes'];
+const more = data.projects.filter((p) => ![...featured, ...researchImpl, 'revocation-ack-oidc-provider'].includes(p.name));
+const human = (n) => names[n] ?? n;
+---
+<Base title="Agorail Labs" description="Open-source implementations, interactive experiments and reproducible examples across commerce and payments." current="Labs">
+  <section class="block" style="padding-bottom:2rem">
+    <div class="wrap">
+      <h1>Agorail Labs</h1>
+      <p class="lede">Explore open-source implementations, interactive experiments and reproducible examples across commerce and payments.</p>
+      <p class="read">Agorail Labs is the research and open-source engineering initiative within Agorail. Everything here is published with its fixtures and its limits: the smallest thing that answers the question, the means to check it, and the boundaries of the claim — in the same place as the result.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="section-title">Interactive experiments</h2>
+      <div class="demo-grid">
+        <div class="demo-card">
+          <h3>Payment identity</h3>
+          <p>Whether a rejected payment keeps the reference that identifies it, before and after a real parser fix.</p>
+          <p><a class="arrow-link" href="/demos/payment-identity/">Open the demo</a></p>
+        </div>
+        <div class="demo-card">
+          <h3>Authorization evidence</h3>
+          <p>Which conclusions a set of authorization records establishes, contradicts, or cannot carry.</p>
+          <p><a class="arrow-link" href="/demos/authorization-evidence/">Open the demo</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="section-title">Featured developer projects</h2>
+      {featured.map((n) => { const p = byName[n]; return (
+        <article class="project" id={n}>
+          <h3>{human(n)}</h3>
+          <p class="q">{p.question}</p>
+          <p class="read">{p.description}</p>
+          <div class="meta-row">
+            <span class="status-pill">{p.maturity}</span>
+            <span>{p.language}</span>
+            <span>{p.licence}</span>
+            {p.latestTag && <span>{p.latestTag}</span>}
+          </div>
+          <details class="tech">
+            <summary>Use it — dependencies, quickstart, citation</summary>
+            {p.dependencies && <p class="small"><strong>Dependencies:</strong> {p.dependencies}</p>}
+            {p.quickstart && <pre><code>{p.quickstart}</code></pre>}
+            {p.citation && <p class="small"><strong>Citation:</strong> {p.citation}</p>}
+            {p.maturityDetail && <p class="small"><strong>Maturity, precisely:</strong> {p.maturityDetail}</p>}
+            <p class="small"><a href={p.repo} rel="noopener">Repository on GitHub</a></p>
+          </details>
+          {n === 'revocation-ack-demo' && (
+            <p class="small muted">A second, independent implementation of the same arrangement exists on node-oidc-provider: <a href={byName['revocation-ack-oidc-provider'].repo} rel="noopener">{human('revocation-ack-oidc-provider')}</a> ({byName['revocation-ack-oidc-provider'].latestTag}). The citable object is the companion Internet-Draft — see <a href="/standards/">Standards work</a>.</p>
+          )}
+        </article>
+      ); })}
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="section-title">Research implementations</h2>
+      <ul class="research-list">
+        {researchImpl.map((n) => { const p = byName[n]; return (
+          <li>
+            <div><h3>{human(n)}</h3><p>{p.description}</p></div>
+            <a class="arrow-link" href={p.repo} rel="noopener">Repository</a>
+          </li>
+        ); })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="section-title">More projects</h2>
+      <ul class="research-list">
+        {more.map((p) => (
+          <li>
+            <div><h3>{human(p.name)}</h3><p>{p.question}</p>
+              <div class="meta-row"><span class="status-pill">{p.maturity}</span><span>{p.language}</span><span>{p.licence}</span></div>
+            </div>
+            <a class="arrow-link" href={p.repo} rel="noopener">Repository</a>
+          </li>
+        ))}
+      </ul>
+      <h2 class="section-title" style="margin-top:3rem">Standards-related work</h2>
+      <p class="read">Some Labs work accompanies proposals in open standards communities — an Internet-Draft on revocation acknowledgments, a payments case study on evaluating changing authorization, and contributions in protocol projects. It is presented by the problems it addresses, with precise statuses, on the <a href="/standards/">Standards work</a> page.</p>
+      <h2 class="section-title" style="margin-top:3rem">Contribute</h2>
+      <p class="read">The most useful contribution here is a reproduction: run a project against its committed expected outcomes and report what happened — including where your run disagrees. <a href="/contribute/">How to contribute</a> explains the report format, issue channels and citation practice.</p>
+    </div>
+  </section>
+</Base>

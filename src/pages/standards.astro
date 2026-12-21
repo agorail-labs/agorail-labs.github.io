@@ -2,45 +2,40 @@
 import Base from '../layouts/Base.astro';
 import data from '../data/standards.json';
 ---
-<Base
-  title="Standards contributions"
-  description="Standards contributions by Arjun Garg personally — individual Internet-Drafts and open proposals — each with its current, dated status. None is an adopted standard."
->
-  <div class="wrap">
-    <section class="block">
-      <h1>Standards contributions</h1>
-      <p class="measure">
-        All entries below are by <strong>Arjun Garg personally</strong>. Agorail Labs is not
-        affiliated with, and is not endorsed by, any standards body or project listed. Statuses use
-        a controlled vocabulary — <em>Personal proposal</em>, <em>Published Internet-Draft
-        (individual, not adopted)</em>, <em>Open proposal</em>, <em>Merged contribution</em> — and
-        each status was verified individually against its primary source on 20 December 2026.
-        Nothing listed here is an adopted standard.
-      </p>
-    </section>
-    <section class="block" aria-label="Standards entries">
-      {data.entries.map((e) => (
-        <div class="entry">
-          <p>
-            <span class={`chip ${e.statusClass === 'draft' ? 'status-draft' : ''}`}>{e.status}</span>
-          </p>
-          <h2 class="entry-title">{e.title}</h2>
-          <p class="kind">{e.label}</p>
-          <p class="measure">{e.summary}</p>
-          <p class="meta-row">
-            {e.links.map(([label, href]) => <span><a href={href}>{label}</a></span>)}
-          </p>
-        </div>
-      ))}
-      <div class="limitations">
-        <span class="lim-label">Reading these statuses</span>
-        <p class="measure">
-          An individual Internet-Draft is an individual submission, not a working-group document
-          and not an RFC. An open proposal is submitted and under discussion; it may change or
-          close without being merged. Where a proposal's status matters, check the linked primary
-          source — it, not this page, is current.
-        </p>
+<Base title="Standards work" description="Proposals and contributions in open standards communities, presented by the problems they address, with precise statuses." current="Research">
+  <section class="block">
+    <div class="wrap">
+      <p class="crumb"><a href="/research/">Research</a> · Standards</p>
+      <h1>Standards work</h1>
+      <p class="lede read">Some questions only settle when independent implementations and specifications agree on what a record means. These are contributions to that process — presented by the problems they address.</p>
+      <div class="read">
+        <h2 style="font-family:var(--font-serif)">Proving a revocation was received</h2>
+        <p>When a party revokes a token, nothing signed comes back. An individual Internet-Draft proposes a small acknowledgment — received, by whom, when — with two companion implementations. Status, precisely: published Internet-Draft (individual submission, not adopted).</p>
+        <h2 style="font-family:var(--font-serif)">Evaluating authorization that changes over time</h2>
+        <p>Authorization can be issued, revised and revoked while systems act on it. A second individual Internet-Draft presents simulated executable cases separating issuer-asserted effect, locally available revisions and the evaluation event. Status: published Internet-Draft (individual, not adopted); it defines no protocol.</p>
+        <h2 style="font-family:var(--font-serif)">Recording authorization decisions in agent telemetry</h2>
+        <p>OpenTelemetry’s GenAI semantic conventions record what an agent did; a proposal adds the authorization decision behind the action. Status: open proposal, waiting on reviewers — submitted and under discussion, not adopted by OpenTelemetry.</p>
+        <h2 style="font-family:var(--font-serif)">Commerce protocol proposals</h2>
+        <p>In the Universal Commerce Protocol: a payment-failure retry hint and an order cancellation extension. In AP2: a report that checkout mandate binding is not enforced, and a proposal for deterministic selective disclosure. Status: open proposals — none is merged.</p>
+        <h2 style="font-family:var(--font-serif)">Dialog metadata for agent protocols</h2>
+        <p>Three candidate requirements on what agent dialogs should record about authority, proposed in an issue in the IETF agentproto working-group repository and modelled experimentally in the Labs. Status: personal proposal in an issue — not merged.</p>
       </div>
-    </section>
-  </div>
+      <details class="tech" open>
+        <summary>Technical record — identifiers, links and dated statuses</summary>
+        <ul class="research-list">
+          {data.entries.map((e) => (
+            <li>
+              <div>
+                <h3 style="font-family:var(--font-mono); font-size:1rem">{e.title}</h3>
+                <p>{e.summary}</p>
+                <p class="small">{e.links.map(([label, href], i) => (<>{i > 0 && ' · '}<a href={href} rel="noopener">{label}</a></>))}</p>
+              </div>
+              <span class="status-pill">{e.status}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="small muted">{data.note}</p>
+      </details>
+    </div>
+  </section>
 </Base>

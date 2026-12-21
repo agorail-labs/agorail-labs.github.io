@@ -1,4 +1,0 @@
-# Dependencies and build output — rebuilt by the Pages workflow, never committed.
-node_modules/
-dist/
-.astro/

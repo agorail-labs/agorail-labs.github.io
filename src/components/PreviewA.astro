@@ -1,0 +1,58 @@
+---
+// Homepage authorization-evidence preview (Direction B precision + Direction C navy console).
+// Exact V2.1 evaluation rules preserved unchanged.
+const conclusions = [
+  { id: 'pa-grant', text: 'A grant existed' },
+  { id: 'pa-decision', text: 'The decision was made under the grant' },
+  { id: 'pa-execution', text: 'The execution followed the decision' },
+  { id: 'pa-state', text: 'The state of authority at execution time is known' },
+  { id: 'pa-effect', text: 'An effect occurred, recorded independently' },
+];
+---
+<div class="preview" data-preview-a>
+  <div class="preview-header">
+    <h3>Authorization evidence</h3>
+    <span class="console-tag">Simulated records</span>
+  </div>
+  <p class="preview-sub">
+    An investigator gets only these records. Remove one, or add a conflict,
+    and watch which conclusions the records can still carry.
+  </p>
+  <form class="pv-checks">
+    <label><input type="checkbox" data-ev="grant" checked /> <span><strong>Grant record</strong> — the authority that was given</span></label>
+    <label><input type="checkbox" data-ev="decision" checked /> <span><strong>Decision record</strong> — linked to the grant</span></label>
+    <label><input type="checkbox" data-ev="execution" checked /> <span><strong>Execution record</strong> — linked to the decision</span></label>
+    <label><input type="checkbox" data-ev="observation" checked /> <span><strong>Authority-state observation</strong> — whether authority still held</span></label>
+    <label><input type="checkbox" data-ev="effect" checked /> <span><strong>Independently recorded effect</strong></span></label>
+    <label><input type="checkbox" data-ev="conflict" /> <span><strong>Conflict</strong> — the decision exceeds the grant’s scope</span></label>
+  </form>
+  <ul class="pv-conclusions">
+    {conclusions.map((c) => (
+      <li><span>{c.text}</span><span class="verdict established" id={c.id} role="status">ESTABLISHED</span></li>
+    ))}
+  </ul>
+  <p class="qualifier">Simulated records, evaluated with the same rules as the full demonstration. “Not established” means this evidence cannot carry the conclusion — not that the opposite is true.</p>
+  <p class="open-link"><a class="btn btn-light" href="/demos/authorization-evidence/">Open the full demonstration</a></p>
+</div>
+<script>
+  const pvA = document.querySelector('[data-preview-a]');
+  if (pvA) {
+    const get = (n) => pvA.querySelector(`input[data-ev="${n}"]`).checked;
+    const set = (id, v) => {
+      const el = document.getElementById(id);
+      el.textContent = v === 'notestablished' ? 'NOT ESTABLISHED' : v.toUpperCase();
+      el.className = 'verdict ' + v;
+    };
+    const update = () => {
+      const grant = get('grant'), decision = get('decision'), execution = get('execution');
+      const observation = get('observation'), effect = get('effect'), conflict = get('conflict');
+      set('pa-grant', grant ? 'established' : 'notestablished');
+      set('pa-decision', grant && decision ? (conflict ? 'contradicted' : 'established') : 'notestablished');
+      set('pa-execution', decision && execution ? 'established' : 'notestablished');
+      set('pa-state', observation ? 'established' : 'notestablished');
+      set('pa-effect', effect ? 'established' : 'notestablished');
+    };
+    pvA.querySelectorAll('input[data-ev]').forEach((b) => b.addEventListener('change', update));
+    update();
+  }
+</script>

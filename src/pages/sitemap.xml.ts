@@ -1,25 +1,22 @@
-import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { items } from '../data/research-items';
 
-export const GET: APIRoute = async ({ site }) => {
-  const base = site ?? new URL('https://example.invalid');
+// Sitemap: indexable pages only. Insights/Guides are noindex until substantive
+// content exists (mandate §18) and are excluded here; /projects/ is a redirect.
+const staticPaths = [
+  '/', '/research/', '/labs/', '/about/', '/contribute/',
+  '/notes/', '/standards/', '/reproductions/',
+  '/demos/', '/demos/authorization-evidence/', '/demos/payment-identity/',
+];
+export async function GET(context) {
   const notes = await getCollection('notes');
-  const routes = [
-    '/',
-    '/research',
-    '/projects',
-    '/demos',
-    '/demos/authorization-evidence',
-    '/demos/payment-identity',
-    '/notes',
-    '/standards',
-    '/reproductions',
-    '/about',
-    '/contribute',
-    ...notes.map((n) => `/notes/${n.id}`),
+  const paths = [
+    ...staticPaths,
+    ...items.map((i) => `/research/${i.slug}/`),
+    ...notes.map((n) => `/notes/${n.id}/`),
   ];
-  const urls = routes
-    .map((r) => `  <url><loc>${new URL(r, base).href}</loc></url>`)
+  const urls = paths
+    .map((p) => `  <url><loc>${new URL(p, context.site).href}</loc></url>`)
     .join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -27,4 +24,4 @@ ${urls}
 </urlset>
 `;
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
-};
+}

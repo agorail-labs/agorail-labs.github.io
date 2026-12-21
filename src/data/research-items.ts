@@ -1,0 +1,229 @@
+// Accessible research presentations (mandate §7.2). Every statement is drawn
+// from the verified V1 programme data (research.json / projects.json) and the
+// published AGRN-0001 note. Statuses use the §4.3 terminology precisely.
+export interface ResearchItem {
+  slug: string;
+  group: 'Commerce and checkout' | 'Payments and reconciliation' | 'Authorization and consent' | 'Agentic systems';
+  title: string;
+  standfirst: string;
+  illustration: string;
+  problem: string;
+  why: string;
+  examined: string;
+  found: string[];
+  tryIt?: { label: string; href: string; note: string };
+  limitations: string[];
+  tech: { label: string; href: string }[];
+}
+
+export const groups = [
+  'Commerce and checkout',
+  'Payments and reconciliation',
+  'Authorization and consent',
+  'Agentic systems',
+] as const;
+
+export const items: ResearchItem[] = [
+  {
+    slug: 'payment-identity',
+    group: 'Payments and reconciliation',
+    title: 'When a payment report loses its reference',
+    standfirst: 'A payment failed. Which invoice is still unpaid? If the reference that identifies the rejected payment disappears while the bank’s report is being read, the application may no longer be able to identify the rejected payment from the parsed report alone.',
+    illustration: 'payment-identity',
+    problem: 'A business sends two payments to a supplier. One is accepted; the other is rejected. The bank’s status report (a SEPA pain.002 message) contains the reference — the original UETR — that identifies the rejected payment. Somewhere between receiving that report and processing it in the application, the reference can disappear.',
+    why: 'Rejection handling is where payment automation meets accounting: a rejected instruction has to be matched back to the obligation it was meant to settle before anyone re-issues, refunds or writes it off. A parser that drops a distinguishing field produces no error. It produces two records that look the same, and downstream matching falls back to position or amount — which nothing sanctions.',
+    examined: 'A minimal pair: two schema-valid pain.002 reports that differ only in the OrgnlUETR field, tested against the released hupe1980/sepa parser (Rust), plus a preserved 66-document corpus, a 24-permutation control, a roster-swap control and an independently written reproducer. The work was reported upstream as hupe1980/sepa issue #1.',
+    found: [
+      'In hupe1980/sepa 0.10.0, the two reports in the minimal pair parsed identically: no UETR was exposed, so the rejected payment could not be routed to the correct invoice from the parsed report alone.',
+      'Across the 66-document corpus (313 OrgnlUETR occurrences, 100 distinct values), 0.10.0 preserved 0 of 313.',
+      'The library maintainer implemented a broader design, TransactionRefs, in release 0.11.0. Replaying the corpus against 0.11.0 and 0.12.0 preserved 313 of 313, with correct per-transaction association.',
+      'Attribution: the finding, the minimal-pair construction and the regression checks are Agorail Labs work; the fix is the upstream maintainer’s design and implementation.',
+    ],
+    tryIt: { label: 'Try the payment identity demo', href: '/demos/payment-identity/', note: 'Switch parser versions and watch the rejected payment gain or lose its identity. The results shown are the published, verified results for the published fixtures — illustrative, not a live parser run.' },
+    limitations: [
+      'The report shape at the center of this work is schema-permitted, not observed bank practice. No production incident, incorrect payment, financial loss or prevalence is claimed.',
+      'All documents are synthetic. The claim is about what a parser must preserve, demonstrated on synthetic inputs.',
+    ],
+    tech: [
+      { label: 'Formal research note AGRN-0001 (exact published text)', href: '/notes/agrn-0001/' },
+      { label: 'research-notes repository — fixtures, corpus and replay harness', href: 'https://github.com/agorail-labs/research-notes' },
+      { label: 'Upstream issue hupe1980/sepa #1', href: 'https://github.com/hupe1980/sepa/issues/1' },
+      { label: 'Version DOI 10.5281/zenodo.25453798', href: 'https://doi.org/10.5281/zenodo.25453798' },
+    ],
+  },
+  {
+    slug: 'authorization-evidence',
+    group: 'Authorization and consent',
+    title: 'Was the agent authorized to act?',
+    standfirst: 'Logs can show that approval was granted and that an action was executed. What do those records actually prove? This work separates the two — and shows how removing a single piece of evidence changes what an investigator can establish.',
+    illustration: 'authorization',
+    problem: 'An agent completes a purchase. The customer later disputes it. The records show an approval and an execution — but do they show that the execution was the one the approval covered, and that the authority still held when it happened? An action occurring, and records establishing the authority behind it, are different things.',
+    why: 'Systems that let agents act need audit trails a third party can check, not only logs the agent’s own operator keeps. Knowing which conclusions a set of records cannot support is as operationally important as knowing which it can.',
+    examined: 'Authorization Evidence Links (AEL): an experimental profile, input formats and a reference checker that judge relationships between five kinds of record — a grant, an authorization decision, an execution attempt, an authority-state observation and an independently recorded effect — as established, contradicted, or not established, from the evidence present rather than from what any record asserts.',
+    found: [
+      'Identical-looking execution records support different conclusions depending on which evidence is available; removing the authority-state observation makes the state of authority at execution time unprovable, even though the action still happened.',
+      'Checker evaluation, as published in its README: release candidate 1 scored 40/42 on a blind suite; rc2 scored 41/42 on regression plus 52/57 on a second blind suite; rc3 scored 41/42 and 57/57 on regression. One sealed query (C06b) remains a mismatch in every version, by adjudication. Blind and regression figures are different kinds of measurement and are not combined.',
+    ],
+    tryIt: { label: 'Try the authorization evidence demo', href: '/demos/authorization-evidence/', note: 'Toggle the evidence available to the checker and watch conclusions appear, disappear, or be contradicted.' },
+    limitations: [
+      'AEL is experimental and not a standard. No protocol, standards body or vendor has adopted or endorsed it, and the checker has not been exhaustively verified — its README says so, and so do we.',
+      'Parties, keys and records in these studies are simulated.',
+    ],
+    tech: [
+      { label: 'authorization-evidence-links repository', href: 'https://github.com/agorail-labs/authorization-evidence-links' },
+      { label: 'Archived release — DOI 10.5281/zenodo.25163087', href: 'https://doi.org/10.5281/zenodo.25163087' },
+    ],
+  },
+  {
+    slug: 'destination-binding',
+    group: 'Payments and reconciliation',
+    title: 'Can you verify where an agent sent a payment?',
+    standfirst: 'An agent pays a supplier account-to-account. The mandate says which account. The payment went somewhere. Does any record bind the two together?',
+    illustration: 'destination',
+    problem: 'Agent payment flows assemble records from several parties: a signed mandate, a receipt, bank messages, an approval, a payee check. Whether those records, taken together, establish that the payment went to the account the payer authorized at execution time is a checkable property — and it can fail silently when one link is missing.',
+    why: 'If no record binds destination to authorisation, a payment to the wrong account is indistinguishable, in the records, from a payment to the right one. The failure surfaces later, as a dispute nobody can settle from evidence.',
+    examined: 'The Destination Binding Verifier: a reproducible test built with AP2’s own SDK and ISO 20022 bank messages. Two histories share every field except destination; the verifier judges five findings over the signed mandate, receipt, bank, approval and payee-check records. The investigation uses simulated records throughout.',
+    found: [
+      'The verifier separates what each record establishes on its own from what the set establishes together, and shows which findings change when the destination link is absent.',
+      'The repository distinguishes a vendored real-records path (AP2 SDK, ISO 20022, EPC verification-of-payee format) from its earlier simulated fixture; no live claim rests on the fixture.',
+    ],
+    limitations: [
+      'Keys, parties and accounts are simulated. This is a test of record-keeping properties, not a report of a real payment going astray.',
+      'Scope limits stated in the repository apply as written.',
+    ],
+    tech: [
+      { label: 'destination-binding-verifier repository', href: 'https://github.com/agorail-labs/destination-binding-verifier' },
+      { label: 'Citation: “Destination Binding for Agent Payments — Simulated Fixture and Verifier”, v0.6.0', href: 'https://github.com/agorail-labs/destination-binding-verifier' },
+    ],
+  },
+  {
+    slug: 'standing-consent-revocation',
+    group: 'Authorization and consent',
+    title: 'You revoked access. Can you prove it?',
+    standfirst: 'When you disconnect an application, you expect its access to end. If an action occurs shortly afterwards, can you establish when your revocation request was received — and when it took effect? Those are different questions, and they require different evidence.',
+    illustration: 'consent',
+    problem: 'Revocation is usually a fire-and-forget request: the party revoking keeps no signed proof of when the request arrived. And “received” is not “effective”: a standing consent may be revoked on paper while a payment taken under it is already in flight.',
+    why: 'Disputes about revoked access turn on timestamps nobody can prove. A receipt that states only what it can honestly state — that a request was received, by whom, and when — gives the revoking party evidence without pretending to settle the separate question of effect.',
+    examined: 'Three connected pieces of work: a signed, timestamped acknowledgment for OAuth token revocation (RFC 7009), specified in an individual Internet-Draft with two implementations; an executable case study asking whether UK Open Banking’s own records can show a standing consent was revoked before a payment; and a payments case study separating issuer-effective authorization from locally available authorization.',
+    found: [
+      'The revocation acknowledgment’s claim is deliberately small: it states only that a revocation request was received, by whom, and when — not that the token existed, belonged to the caller, that revocation is complete, or that any resource server knows.',
+      'In the authorization-availability demonstration, two histories share a byte-identical receipt and identical issuer history; the issuer-effective finding does not move, the locally available finding does, and it becomes INDETERMINATE when held-revisions evidence is removed.',
+      'An independent run of the availability composition example, by the AER-1 draft’s author, reproduced 25 fixture files byte-identically and reported 49 of 49 tests passing, with every per-claim verdict HOLDS and zero disagreements.',
+    ],
+    limitations: [
+      'Both Internet-Drafts in this area are individual submissions, not working-group documents, and are not adopted.',
+      'Parties, keys and the bank are simulated in the case studies.',
+    ],
+    tech: [
+      { label: 'draft-garg-oauth-revocation-acknowledgement-04 (individual Internet-Draft, expires 23 June 2027)', href: 'https://datatracker.ietf.org/doc/draft-garg-oauth-revocation-acknowledgement/' },
+      { label: 'draft-garg-audit-authorization-in-force-02 (individual Internet-Draft, expires 19 June 2027)', href: 'https://datatracker.ietf.org/doc/draft-garg-audit-authorization-in-force/' },
+      { label: 'revocation-ack-demo', href: 'https://github.com/agorail-labs/revocation-ack-demo' },
+      { label: 'revocation-ack-oidc-provider — second implementation', href: 'https://github.com/agorail-labs/revocation-ack-oidc-provider' },
+      { label: 'uk-standing-consent-evidence', href: 'https://github.com/agorail-labs/uk-standing-consent-evidence' },
+      { label: 'aer1-authorization-availability-demo', href: 'https://github.com/agorail-labs/aer1-authorization-availability-demo' },
+      { label: 'Independent run report (Zambo, 16 December 2026)', href: 'https://rambozambodotdev.gitlab.io/aer1-hub/garg-composition-run.html' },
+    ],
+  },
+  {
+    slug: 'agent-mandates',
+    group: 'Agentic systems',
+    title: 'Can a standing consent carry the agent’s mandate?',
+    standfirst: 'A customer gives a standing payment consent. An agent acts under a mandate. If the two records cannot be checked against each other, each is only half the story.',
+    illustration: 'mandates',
+    problem: 'UK variable recurring payments rest on a standing consent a customer grants to a payment initiator. Agent payments rest on a mandate. Whether a standing consent could carry a checkable link to the agent’s mandate — so either record can be verified against the other — is a concrete design question with a checkable answer.',
+    why: 'When consent and mandate drift apart, payments can be taken under a consent the customer believes says one thing and a mandate that says another. A checkable link turns that drift into something software can detect.',
+    examined: 'An illustrative case study using the AP2 SDK and the published UK Open Banking VRP schemas, with simulated parties: the consent is constructed to carry a mandate reference, and the pair is checked in both directions.',
+    found: [
+      'The case study shows the construction working on the published schemas, and states precisely which checks the link supports and which it does not.',
+    ],
+    limitations: [
+      'An illustrative case study, not a deployed scheme. Parties are simulated; nothing here is a UK Open Banking proposal or endorsement.',
+    ],
+    tech: [
+      { label: 'agent-mandate-on-vrp repository', href: 'https://github.com/agorail-labs/agent-mandate-on-vrp' },
+    ],
+  },
+  {
+    slug: 'execution-records',
+    group: 'Agentic systems',
+    title: 'What does the record of one purchase establish?',
+    standfirst: 'A buying agent keeps a record of a purchase: what was ordered, under what authority, with what outcome. A checker can say what that record proves — and, just as usefully, what it does not.',
+    illustration: 'execution',
+    problem: 'Execution records are usually written by the system whose behavior they would later be used to judge. Without a checker that separates assertion from evidence, a complete-looking record can carry conclusions it cannot support.',
+    why: 'When something goes wrong with an agent purchase, the record is what everyone reaches for. Knowing its limits in advance — while systems are being designed — is worth more than discovering them in a dispute.',
+    examined: 'An experimental implementation of the execution record — what a buying agent records about one purchase — together with a checker for what that record does and does not establish.',
+    found: [
+      'The checker distinguishes conclusions the record establishes from conclusions it leaves open, on the record’s own contents.',
+    ],
+    limitations: [
+      'Experimental implementation. Not a standard, and not presented as one.',
+      'Simulated parties and records.',
+    ],
+    tech: [
+      { label: 'execution-record repository', href: 'https://github.com/agorail-labs/execution-record' },
+    ],
+  },
+  {
+    slug: 'authorization-freshness',
+    group: 'Agentic systems',
+    title: 'Is the agent’s authority still fresh when it acts?',
+    standfirst: 'An agent acts on authority granted earlier. Between instruction and execution, the world changes. Can the records distinguish fresh authority from stale authority?',
+    illustration: 'freshness',
+    problem: 'Agents act on state that changes between instruction and execution. If the dialog records cannot show whether the stated authority was still in force at the moment of action, routine drift becomes silent error.',
+    why: 'Freshness is the difference between an agent doing what it was told and an agent doing what it was told last week. Systems that cannot tell the two apart cannot be audited when it matters.',
+    examined: 'Reproducible experiments on mandate provenance and resumption: Q1 provenance cases and B1 resumption and revocation checks, modelling three candidate dialog-metadata requirements (CMN-13, CMN-14, B2-5) proposed in an issue in the IETF agentproto working-group repository, against a baseline from the agentproto use-cases draft.',
+    found: [
+      'The Q1 cases were independently reproduced (issue #1 of the demo repository): all four cases, plus a previously untested branch exercised in both directions.',
+      'The reproduction raised an open question about bank_trace scope — whether it should show only what the gateway sent, or also the authority’s reply, which was the deciding input in each pair. That question remains open.',
+    ],
+    limitations: [
+      'Simulated parties and records throughout. The demo is not an implementation of the full agentproto draft.',
+      'Requirements CMN-13, CMN-14 and B2-5 are proposed in an issue — not merged or adopted.',
+    ],
+    tech: [
+      { label: 'agentproto-freshness-demo repository', href: 'https://github.com/agorail-labs/agentproto-freshness-demo' },
+      { label: 'Independent reproduction — issue #1 (Poke-nushi)', href: 'https://github.com/agorail-labs/agentproto-freshness-demo/issues/1' },
+      { label: 'ietf-wg-agentproto issue #101', href: 'https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/101' },
+    ],
+  },
+  {
+    slug: 'conflict-disclosure',
+    group: 'Commerce and checkout',
+    title: 'Was the buyer shown the disclosure before checkout?',
+    standfirst: 'A platform shows a buyer a conflict disclosure, then the buyer confirms. Later, the question is simple: can a third party tell whether the disclosure was shown before the confirmation — from the records alone?',
+    illustration: 'disclosure',
+    problem: 'Disclosures protect buyers only if their timing can be shown. A confirmation record and a disclosure record that cannot be ordered against each other prove very little.',
+    why: '“We showed it” is an assertion. A verifier over signed records turns it into a checkable property — or shows that the records, as kept, cannot carry the claim.',
+    examined: 'A simulated verifier over signed records: given the disclosure record, the confirmation and their signatures, it judges whether the disclosure preceded the confirmation it is claimed to have informed.',
+    found: [
+      'The verifier separates disclosures the records establish as shown-in-time from those they cannot establish, on synthetic cases.',
+    ],
+    limitations: [
+      'A simulated verifier over synthetic records. No real platform, buyer or disclosure is involved.',
+    ],
+    tech: [
+      { label: 'conflict-disclosure-verifier repository', href: 'https://github.com/agorail-labs/conflict-disclosure-verifier' },
+    ],
+  },
+  {
+    slug: 'subscriptions-mutation-safety',
+    group: 'Commerce and checkout',
+    title: 'What happens when an agent changes an existing subscription?',
+    standfirst: 'Changing a subscription is a mutation of commercial state someone already relies on. Before an agent dispatches such a change, two questions matter: what will it cost, and can its effect be reconciled afterwards?',
+    illustration: 'subscriptions',
+    problem: 'An order is a new fact; a subscription change rewrites an existing one. Quoting the change, committing it, and reconciling what actually happened are three separate acts, and confusing them produces billing disputes that no single record can settle.',
+    why: 'Agents will increasingly initiate changes to existing commercial state, not only new purchases. The guarantees around those changes — what was quoted, what was committed, what reconciles — decide whether automation is safe to allow.',
+    examined: 'Two experimental pieces of work: a provider-neutral protocol for quoting and committing changes to existing subscriptions, with explicit guarantees and reconciliation; and a safety envelope that evaluates a proposed change to existing commercial state before dispatch.',
+    found: [
+      'The subscription-change work separates quote, commit and reconciliation into distinct, checkable steps with stated guarantees.',
+      'The mutation-safety work evaluates a proposed change before dispatch, rather than auditing it afterwards.',
+    ],
+    limitations: [
+      'Experimental work throughout. For both packages the verified status is narrow: checksum evidence covers the published package manifests (tamper-evidence), and live mutations are prohibited — test-site, pilot and production use are not approved. Nothing here should be read as a deployment recommendation.',
+    ],
+    tech: [
+      { label: 'subscription-change-quote repository', href: 'https://github.com/agorail-labs/subscription-change-quote' },
+      { label: 'mutation-safety-envelope repository', href: 'https://github.com/agorail-labs/mutation-safety-envelope' },
+    ],
+  },
+];

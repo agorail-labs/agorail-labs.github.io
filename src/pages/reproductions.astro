@@ -2,28 +2,27 @@
 import Base from '../layouts/Base.astro';
 import data from '../data/reproductions.json';
 ---
-<Base
-  title="Independent reproductions and references"
-  description="Verified external records: independent reproductions, incorporations and credits of specific Agorail Labs contributions — quoted as their authors stated them, with disagreements and open questions preserved."
->
-  <div class="wrap">
-    <section class="block">
-      <h1>Independent reproductions and references</h1>
-      <p class="measure">{data.intro}</p>
-    </section>
-    <section class="block" aria-label="Reproduction records">
-      {data.entries.map((e) => (
-        <div class="entry" id={e.id}>
-          <h2 class="entry-title">{e.title}</h2>
-          <p class="meta-row"><span>{e.who}</span></p>
-          <p class="measure">{e.body}</p>
-          {e.quote && <blockquote class="credit">“{e.quote}”</blockquote>}
-          <p class="small"><strong>Framing:</strong> {e.framing}</p>
-          <p class="meta-row">
-            {e.links.map(([label, href]) => <span><a href={href}>{label}</a></span>)}
-          </p>
-        </div>
-      ))}
-    </section>
-  </div>
+<Base title="Reproductions" description="Independent work by other people that reproduced, incorporated, or credited specific Agorail Labs contributions — recorded exactly as reported." current="Research">
+  <section class="block">
+    <div class="wrap">
+      <p class="crumb"><a href="/research/">Research</a> · Record</p>
+      <h1>Reproductions and references</h1>
+      <p class="lede read">{data.intro}</p>
+      <p class="read small muted">This page is part of the research record. It is deliberately not a summary of recognition: an independently reproduced experiment does not establish adoption, and a person mentioning a repository does not establish organizational endorsement. Each entry below says exactly what its record says, including open questions.</p>
+      <ul class="research-list">
+        {data.entries.map((e) => (
+          <li>
+            <div>
+              <h3>{e.title}</h3>
+              <p class="small muted">{e.who}</p>
+              <p>{e.body}</p>
+              {e.quote && <blockquote style="margin:1rem 0; padding-left:1rem; border-left:3px solid var(--amber)"><p>“{e.quote}”</p></blockquote>}
+              <p class="small"><em>{e.framing}</em></p>
+              <p class="small">{e.links.map(([label, href], i) => (<>{i > 0 && ' · '}<a href={href} rel="noopener">{label}</a></>))}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 </Base>

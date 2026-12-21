@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import Illustration from '../../components/Illustration.astro';
+import { items } from '../../data/research-items';
+
+export function getStaticPaths() {
+  return items.map((item, idx) => ({
+    params: { slug: item.slug },
+    props: {
+      item,
+      prev: idx > 0 ? items[idx - 1] : null,
+      next: idx < items.length - 1 ? items[idx + 1] : null,
+    },
+  }));
+}
+const { item, prev, next } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: item.title,
+  description: item.standfirst,
+  author: { '@type': 'Person', name: 'Arjun Garg' },
+  publisher: { '@type': 'Organization', name: 'Agorail Labs' },
+};
+---
+<Base title={item.title} description={item.standfirst} current="Research" jsonLd={jsonLd} ogType="article">
+  <section class="block">
+    <div class="wrap">
+      <p class="crumb"><a href="/research/">Research</a> · {item.group}</p>
+      <div class="read">
+        <h1>{item.title}</h1>
+        <p class="lede">{item.standfirst}</p>
+      </div>
+      <div class="item-art">
+        <Illustration name={item.illustration} mode="artwork" />
+      </div>
+      <article class="read research-item">
+        <h2>The problem</h2>
+        <p>{item.problem}</p>
+        <h2>Why it matters</h2>
+        <p>{item.why}</p>
+        <h2>What we examined</h2>
+        <p>{item.examined}</p>
+        <Illustration name={item.illustration} mode="diagram" />
+        <h2>What we found</h2>
+        {item.found.map((f) => <p>{f}</p>)}
+        {item.tryIt && (
+          <div class="try-callout">
+            <h2>Try it yourself</h2>
+            <p>{item.tryIt.note}</p>
+            <p style="margin-bottom:0"><a class="btn btn-primary" href={item.tryIt.href}>{item.tryIt.label}</a></p>
+          </div>
+        )}
+        <h2>Limitations</h2>
+        {item.limitations.map((l) => <p>{l}</p>)}
+        <details class="tech">
+          <summary>Technical details, sources and citations</summary>
+          <ul>
+            {item.tech.map((t) => (
+              <li><a href={t.href} rel={t.href.startsWith('http') ? 'noopener' : undefined}>{t.label}</a></li>
+            ))}
+          </ul>
+          <p class="small muted">
+            Statuses on this page use precise terms — proposed, submitted, under discussion,
+            independently reproduced, referenced, incorporated, implemented, merged,
+            released, adopted, peer-reviewed — and are not interchangeable. Where a status
+            is time-sensitive it was verified against the source listed, as of December 2026.
+          </p>
+        </details>
+        <nav class="research-nav" aria-label="Other investigations">
+          {prev ? <a class="arrow-link" href={`/research/${prev.slug}/`}>Previous: {prev.title}</a> : <a class="arrow-link" href="/research/">All research</a>}
+          {next && <a class="arrow-link" href={`/research/${next.slug}/`}>Next: {next.title}</a>}
+        </nav>
+      </article>
+    </div>
+  </section>
+</Base>

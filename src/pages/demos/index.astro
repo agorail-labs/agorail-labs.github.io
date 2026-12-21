@@ -1,44 +1,26 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base
-  title="Interactive demonstrations"
-  description="Two lightweight browser demonstrations of verified, published Agorail Labs research: authorization evidence (simulated inputs) and payment identity preservation in a SEPA pain.002 parser (illustrative presentation of AGRN-0001's verified results)."
->
-  <div class="wrap">
-    <section class="block">
-      <h1>Interactive demonstrations</h1>
-      <p class="measure">
-        Each demonstration presents verified published research in interactive form. Neither is
-        a live execution: the first uses simulated inputs to show how the Authorization
-        Evidence Links checker reasons, and the second is an illustrative visualization of
-        AGRN-0001's verified replay results on its published synthetic fixtures. Both are
-        labelled as such on their pages.
-      </p>
-    </section>
-    <section class="block" aria-label="Demonstrations">
-      <div class="entry">
-        <h2 class="entry-title"><a href="/demos/authorization-evidence">Demo A — What does this evidence establish?</a></h2>
-        <p class="measure">
-          One execution record and five kinds of evidence — a grant, a decision, an execution
-          record, an authority-state observation, and an independently recorded effect. Toggle
-          the evidence and watch the conclusions change between <em>established</em>,
-          <em>contradicted</em>, and <em>not established</em>.
-        </p>
-        <p class="meta-row"><span class="sim-tag">Simulated inputs — illustrative</span>
-          <span>Based on <a href="https://github.com/agorail-labs/authorization-evidence-links">Authorization Evidence Links</a></span></p>
+<Base title="Interactive demos" description="Two interactive demonstrations built from published Agorail Labs research: payment identity and authorization evidence." current="">
+  <section class="block">
+    <div class="wrap">
+      <h1>Try it yourself</h1>
+      <p class="lede">Two interactive demonstrations, each built from published research. Change the inputs; watch the conclusions change.</p>
+      <div class="demo-grid">
+        <div class="demo-card">
+          <p class="kicker">Payments</p>
+          <h3>Does the rejected payment keep its identity?</h3>
+          <p>Two bank reports differ only in one reference field. Parse them before and after a real parser fix, and see whether the rejected payment can still be matched to its invoice.</p>
+          <p><a class="btn btn-light" href="/demos/payment-identity/">Open the payment identity demo</a></p>
+        </div>
+        <div class="demo-card">
+          <p class="kicker">Authorization</p>
+          <h3>What does this evidence establish?</h3>
+          <p>One execution, five kinds of evidence. Remove a record, or add a conflict, and see which conclusions an investigator can still establish.</p>
+          <p><a class="btn btn-light" href="/demos/authorization-evidence/">Open the authorization evidence demo</a></p>
+        </div>
       </div>
-      <div class="entry">
-        <h2 class="entry-title"><a href="/demos/payment-identity">Demo B — Does the rejected payment keep its identity?</a></h2>
-        <p class="measure">
-          The synthetic fixtures published with AGRN-0001, shown under hupe1980/sepa 0.10.0
-          (before the fix) and 0.11.0 (with the maintainer's TransactionRefs fix): when the
-          <span class="mono">OrgnlUETR</span> is dropped at parse time, two different payment
-          reports become indistinguishable.
-        </p>
-        <p class="meta-row"><span class="sim-tag">Illustrative — verified published results, not a live parser run</span>
-          <span>Based on <a href="/notes/agrn-0001">AGRN-0001</a></span></p>
-      </div>
-    </section>
-  </div>
+      <p class="small muted" style="margin-top:2rem">Both demonstrations use simulated, synthetic inputs. Where a demo presents results, they are the published, verified results for the published fixtures — labelled as such on the panel, never presented as a live run against production software.</p>
+    </div>
+  </section>
 </Base>

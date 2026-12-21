@@ -1,171 +1,207 @@
 ---
 import Base from '../layouts/Base.astro';
-import projectsData from '../data/projects.json';
-import reproData from '../data/reproductions.json';
+import Illustration from '../components/Illustration.astro';
+import PreviewA from '../components/PreviewA.astro';
+import PreviewB from '../components/PreviewB.astro';
 
-const featured = projectsData.projects.filter((p) => p.featured);
-const orgJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Agorail',
-  alternateName: 'Agorail Labs',
-  url: 'https://github.com/agorail-labs',
-  slogan: 'Where commerce meets payments.',
-  founder: {
-    '@type': 'Person',
-    name: 'Arjun Garg',
-    url: 'https://github.com/arjun2075',
-    identifier: 'https://orcid.org/0009-0003-3474-0840',
+const labsCards = [
+  {
+    use: 'Verify an invoice registration',
+    proj: 'Invoice Registration Reference',
+    motif: 'motif-invoice',
+    text: 'Check that an invoice registration matches the invoice, was active at payment capture, and was signed by the checkout business.',
+    action: 'Explore the verifier',
+    href: '/labs/#invoice-registration-reference',
   },
-};
+  {
+    use: 'Check a payment destination',
+    proj: 'Destination Binding Verifier',
+    motif: 'motif-destination',
+    text: 'Test whether the records of an agent payment bind the destination the payer authorized to the destination that was actually paid.',
+    action: 'View the implementation',
+    href: 'https://github.com/agorail-labs/destination-binding-verifier',
+  },
+  {
+    use: 'Examine a revocation acknowledgment',
+    proj: 'Revocation Acknowledgement',
+    motif: 'motif-revocation',
+    text: 'A signed, timestamped acknowledgment for a revocation request — stating only that it was received, by whom, and when.',
+    action: 'Inspect the examples',
+    href: '/labs/#revocation-ack-demo',
+  },
+  {
+    use: 'Inspect authorization evidence',
+    proj: 'Authorization Evidence Links',
+    motif: 'motif-evidence',
+    text: 'Judge which relationships between a grant, a decision, an execution and an effect a set of records establishes — and which it cannot.',
+    action: 'Read the technical documentation',
+    href: 'https://github.com/agorail-labs/authorization-evidence-links',
+  },
+];
+
+const topics = [
+  { name: 'Commerce', motif: 'motif-commerce', text: 'Checkout, orders, pricing, subscriptions, invoicing, fulfillment and the systems that connect buyers and merchants.', href: '/research/#commerce-and-checkout', link: 'Commerce research' },
+  { name: 'Payments', motif: 'motif-payments', text: 'Authorization, settlement, reconciliation, refunds, payment instructions and the infrastructure behind money movement.', href: '/research/#payments-and-reconciliation', link: 'Payments research' },
+  { name: 'Agentic commerce', motif: 'motif-agentic-commerce', text: 'How AI agents discover products, make purchasing decisions, manage orders and interact with merchants.', href: '/research/#agentic-systems', link: 'Agentic systems research' },
+  { name: 'Agentic payments', motif: 'motif-agentic-payments', text: 'How delegated authority, mandates, consent and payment execution work when software acts on behalf of people.', href: '/research/#authorization-and-consent', link: 'Authorization research' },
+];
 ---
 <Base
-  title="Where commerce meets payments"
-  description="An independent research and engineering platform exploring how commerce and payments work today, and how AI agents are transforming them."
-  jsonLd={orgJsonLd}
+  title="Agorail"
+  description="Explore how commerce and payment systems work, how they interact, and how AI agents are changing the way we buy, sell and move money."
+  current=""
+  preloadHero={true}
 >
-  <div class="wrap">
-    <div class="hero">
-      <div class="hero-grid">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1><span class="line">Where commerce</span> <span class="line">meets payments.</span></h1>
+        <p class="lede">
+          Explore how commerce and payment systems work, how they interact, and how AI
+          agents are changing the way we buy, sell and move money.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/research/">Explore research</a>
+          <a class="btn btn-quiet" href="/labs/">Visit Agorail Labs</a>
+        </div>
+      </div>
+      <Illustration name="hero" />
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="featured-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Research</p>
+        <h2 class="section-title" id="featured-h">Featured research</h2>
+      </div>
+      <article class="feature-lead">
         <div>
-          <h1 class="tagline">Where commerce meets payments.</h1>
-          <p class="lede">
-            An independent research and engineering platform exploring how commerce and
-            payments work today, and how AI agents are transforming them.
-          </p>
+          <p class="kicker">Payments · Reconciliation</p>
+          <h3>When a payment report loses its reference</h3>
           <p>
-            Commerce runs on payment infrastructure — authorization, clearing, settlement,
-            refunds and reconciliation — and AI agents are beginning to act inside those
-            flows: buying, paying, cancelling and changing orders. Agorail Labs, the research
-            and open-source engineering initiative within Agorail founded by Arjun Garg,
-            studies that intersection. When an agent acts in a commercial flow, what record
-            would let a third party check what actually happened — and what the agent was
-            authorized to do? Each project takes one such question, builds the smallest thing
-            that can answer it, and publishes the code, the fixtures and the limits.
+            A payment failed. Which invoice is still unpaid? A bank status report carries a
+            reference that identifies the rejected payment — but in the SEPA parsing library
+            examined here, that reference disappeared while the report was being read, so
+            two different rejected payments produced identical records. We reproduced the
+            problem on synthetic reports, reported it upstream, and checked the maintainer’s
+            correction against the original corpus.
           </p>
-          <p>
-            Research areas: <a href="/research#authorization">agent authorization &amp; auditability</a> ·
-            <a href="/research#commerce">agentic commerce &amp; payments</a> ·
-            <a href="/research#reliability">execution reliability</a> ·
-            <a href="/research#financial">financial correctness</a> ·
-            <a href="/research#interop">protocol interoperability</a> ·
-            <a href="/research#verification">reproducible verification</a>
-          </p>
-        </div>
-        <aside class="founder-card" aria-labelledby="founder-h">
-          <h2 id="founder-h">Arjun Garg</h2>
-          <p><strong>Founder and Lead Researcher</strong>, Agorail Labs — the research and
-            open-source engineering initiative within Agorail; independent research, not a
-            company and not affiliated with any employer.</p>
-          <p class="meta-row">
-            <span><a href="https://github.com/arjun2075">github.com/arjun2075</a></span>
-            <span><a href="https://orcid.org/0009-0003-3474-0840">ORCID 0009-0003-3474-0840</a></span>
-          </p>
-          <div class="cta-row">
-            <a class="btn" href="/notes/agrn-0001">Read AGRN-0001</a>
-            <a class="btn" href="/projects">Browse projects</a>
-            <a class="btn" href="https://github.com/agorail-labs">GitHub organization</a>
+          <div class="links">
+            <a class="btn btn-primary" href="/research/payment-identity/">Read the research</a>
+            <a class="arrow-link" href="/demos/payment-identity/">Try the demonstration</a>
           </div>
-        </aside>
-      </div>
-    </div>
-  </div>
-
-  <section class="block band" aria-labelledby="featured-research">
-    <div class="wrap">
-      <h2 id="featured-research">Featured research — AGRN-0001</h2>
-      <div class="entry">
-        <p><span class="id-chip">AGRN-0001</span> <span class="kind">Upstream engineering case study · Research Notes</span></p>
-        <h3><a href="/notes/agrn-0001">When the Report Cannot Say Which Invoice Was Rejected: OrgnlUETR Preservation in a SEPA pain.002 Parser</a></h3>
-        <p>
-          In hupe1980/sepa 0.10.0, two schema-valid pain.002 reports differing only in
-          <span class="mono">OrgnlUETR</span> parsed identically: across the preserved 66-document
-          corpus the parser preserved 0/313 UETRs. After the upstream maintainer's fix, 0.11.0
-          and 0.12.0 each preserved 313/313 with correct per-transaction association.
-        </p>
-        <p class="meta-row"><span>Arjun Garg · 20 December 2026 · v1.0.0</span>
-          <span>DOI <a href="https://doi.org/10.5281/zenodo.25453798">10.5281/zenodo.25453798</a> (version DOI, Zenodo)</span>
-          <span><a href="/notes/agrn-0001">Read the note</a></span>
-          <span><a href="https://github.com/agorail-labs/research-notes/releases/download/v1.0.0/AGRN-0001.pdf">PDF</a></span>
-          <span><a href="/notes">All research notes</a></span>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" aria-labelledby="repro-strip">
-    <div class="wrap">
-      <h2 id="repro-strip">Independent reproductions and references</h2>
-      <p class="measure">
-        Independent work by other people that reproduced, incorporated, or credited specific
-        contributions. None of it is an adoption of an Agorail Labs repository as a tool, and
-        none of it is an endorsement; the linked records say exactly what each record says.
-      </p>
-      {reproData.entries.map((e) => (
-        <div class="entry">
-          <h3><a href={`/reproductions#${e.id}`}>{e.title}</a></h3>
-          <p class="meta-row"><span>{e.who}</span></p>
         </div>
-      ))}
-      <p class="mt"><a href="/reproductions">All reproduction records, with sources and framing</a></p>
+        <div class="art"><Illustration name="payment-identity" showCaption={false} /></div>
+      </article>
+      <div class="feature-pair">
+        <article class="feature">
+          <div class="art"><Illustration name="authorization" variant="thumb" showCaption={false} /></div>
+          <p class="kicker">Authorization · Consent</p>
+          <h3>Was the agent authorized to act?</h3>
+          <p>
+            Logs can show that approval was granted and that an action was executed. What do
+            those records actually prove? This work separates an action occurring from
+            records establishing the authority behind it — and shows how removing a single
+            piece of evidence changes what an investigator can establish.
+          </p>
+          <div class="links">
+            <a class="arrow-link" href="/research/authorization-evidence/">Read the research</a>
+            <a class="arrow-link" href="/demos/authorization-evidence/">Try the demonstration</a>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="art"><Illustration name="destination" variant="thumb" showCaption={false} /></div>
+          <p class="kicker">Payments · Agent payments</p>
+          <h3>Can you verify where an agent sent a payment?</h3>
+          <p>
+            A mandate names the account a payment may go to. The payment goes somewhere.
+            Using AP2’s own SDK and ISO 20022 bank messages, this investigation asks whether
+            any record binds the two together. The investigation uses simulated records.
+          </p>
+          <div class="links">
+            <a class="arrow-link" href="/research/destination-binding/">Read the research</a>
+            <a class="arrow-link" href="/labs/#destination-binding-verifier">See the verifier</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="block band" aria-labelledby="featured-tools">
+  <section class="block" aria-labelledby="explore-h">
     <div class="wrap">
-      <h2 id="featured-tools">Featured developer tools</h2>
-      <div class="grid-cards">
-        {featured.map((p) => (
-          <article class="proj">
-            <h3><a href={p.repo}>{p.name}</a></h3>
-            <p>{p.description}</p>
-            <p class="foot">
-              <span class="chip">{p.maturity}</span>
-              <span class="mono">{p.latestTag}</span>
-              <a href={`/projects#${p.name}`}>Quick-start &amp; details</a>
-            </p>
+      <div class="section-head">
+        <h2 class="section-title" id="explore-h">Explore commerce and payments</h2>
+      </div>
+      <div class="topic-grid">
+        {topics.map((t) => (
+          <div class="topic">
+            <div class="motif"><Illustration name={t.motif} /></div>
+            <h3>{t.name}</h3>
+            <p>{t.text}</p>
+            <p><a class="arrow-link" href={t.href}>{t.link}</a></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="try" aria-labelledby="try-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title" id="try-h">Try it yourself</h2>
+        <p class="lede">Explore what changes when a payment reference disappears or an authorization record is missing.</p>
+      </div>
+      <div class="try-grid">
+        <PreviewB />
+        <PreviewA />
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="labs-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title" id="labs-h">Agorail Labs</h2>
+        <p class="lede">
+          Open-source research and engineering exploring how commerce and payment systems
+          behave in practice. Explore experimental implementations, examine reproducible
+          examples, inspect test fixtures, contribute improvements, or report independent results.
+        </p>
+      </div>
+      <div class="labs-grid">
+        {labsCards.map((c) => (
+          <article class="lab-card">
+            <div class="motif"><Illustration name={c.motif} /></div>
+            <div>
+              <h3>{c.use}</h3>
+              <p class="proj">{c.proj}</p>
+              <p>{c.text}</p>
+              <a class="arrow-link" href={c.href} rel={c.href.startsWith('http') ? 'noopener' : undefined}>{c.action}</a>
+            </div>
           </article>
         ))}
       </div>
-      <p class="mt">All fourteen public projects, searchable and filterable, are in the
-        <a href="/projects">Projects directory</a>.</p>
+      <p style="margin-top:1.75rem"><a class="btn btn-primary" href="/labs/">Explore the Labs</a></p>
     </div>
   </section>
 
-  <section class="block" aria-labelledby="demos">
+  <section class="block" aria-labelledby="future-h">
     <div class="wrap">
-      <h2 id="demos">Interactive demonstrations</h2>
-      <p class="measure">
-        Two lightweight demonstrations of verified published research. Both are labelled for
-        what they are — simulated or illustrative presentations, not live executions — and
-        each has a dedicated page with the full demonstration and its technical background.
-      </p>
-      <div class="teaser-grid">
-        <article class="teaser">
-          <h3><a href="/demos/authorization-evidence">What does this evidence establish?</a></h3>
-          <p>
-            One execution record, five kinds of evidence. Toggle which evidence is available
-            and watch which conclusions about the agent's authority are established,
-            contradicted, or not established.
-          </p>
-          <p class="foot"><span class="sim-tag">Simulated inputs — illustrative</span>
-            <a href="/demos/authorization-evidence">Open the demonstration</a></p>
-        </article>
-        <article class="teaser">
-          <h3><a href="/demos/payment-identity">Does the rejected payment keep its identity?</a></h3>
-          <p>
-            AGRN-0001's published synthetic fixtures under two parser versions: when the
-            <span class="mono">OrgnlUETR</span> identifier is dropped at parse time, a rejected
-            payment can no longer be routed to the invoice it belongs to.
-          </p>
-          <p class="foot"><span class="sim-tag">Illustrative — verified published results</span>
-            <a href="/demos/payment-identity">Open the demonstration</a></p>
-        </article>
+      <div class="future-grid">
+        <div class="future">
+          <h3 id="future-h">Insights</h3>
+          <p>Perspectives on developments shaping commerce, payments and AI agents.</p>
+          <p class="coming">Editorial pieces coming soon.</p>
+          <p><a class="arrow-link" href="/insights/">About Insights</a></p>
+        </div>
+        <div class="future">
+          <h3>Guides</h3>
+          <p>Practical explanations and implementation guidance for developers building commerce and payment systems.</p>
+          <p class="coming">Technical guides coming soon.</p>
+          <p><a class="arrow-link" href="/guides/">About Guides</a></p>
+        </div>
       </div>
-      <p class="mt">
-        <a class="btn" href="/contribute">How to contribute a reproduction</a>
-        <a class="btn" href="https://github.com/agorail-labs">Agorail Labs on GitHub</a>
-      </p>
     </div>
   </section>
 </Base>

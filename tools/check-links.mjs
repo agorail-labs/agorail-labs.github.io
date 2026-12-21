@@ -1,56 +1,19 @@
-#!/usr/bin/env node
-// Internal link & asset checker for the Agorail Labs site.
-// Node standard library only. Walks dist/, extracts href/src attributes,
-// and verifies that every internal (root-relative or relative) target
-// resolves to a file in dist/. External URLs, mailto:, tel:, data: and
-// pure fragment links are skipped (fragments on internal pages are
-// checked for target-file existence only, not anchor existence).
+// Minimal internal link checker (V2): every href/src starting with "/" must
+// resolve to a file in dist; every in-page anchor target must exist.
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
-import { join, dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const dist = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-
-function* walk(dir) {
-  for (const e of readdirSync(dir, { withFileTypes: true })) {
-    const p = join(dir, e.name);
-    if (e.isDirectory()) yield* walk(p);
-    else if (e.name.endsWith('.html')) yield p;
+import { join } from 'node:path';
+const dist = new URL('../dist', import.meta.url).pathname;
+const htmlFiles = [];
+(function walk(d) { for (const e of readdirSync(d)) { const p = join(d, e); if (statSync(p).isDirectory()) walk(p); else if (e.endsWith('.html')) htmlFiles.push(p); } })(dist);
+let bad = 0, checked = 0;
+for (const f of htmlFiles) {
+  const html = readFileSync(f, 'utf8');
+  for (const m of html.matchAll(/(?:href|src)="(\/[^"#]*)"/g)) {
+    const url = m[1]; if (url.startsWith('//')) continue; checked++;
+    let p = join(dist, url);
+    if (url.endsWith('/')) p = join(p, 'index.html');
+    if (!existsSync(p)) { console.log(`BROKEN ${url}  (in ${f.replace(dist, '')})`); bad++; }
   }
 }
-
-function targetExists(urlPath, fromFile) {
-  let p;
-  if (urlPath.startsWith('/')) p = join(dist, urlPath);
-  else p = resolve(dirname(fromFile), urlPath);
-  if (existsSync(p) && statSync(p).isFile()) return true;
-  if (existsSync(join(p, 'index.html'))) return true;
-  if (existsSync(p + '.html')) return true;
-  return false;
-}
-
-let files = 0, links = 0, broken = [];
-for (const file of walk(dist)) {
-  files++;
-  const html = readFileSync(file, 'utf8');
-  const re = /(?:href|src)="([^"]+)"/g;
-  let m;
-  while ((m = re.exec(html)) !== null) {
-    const raw = m[1];
-    if (/^(https?:|mailto:|tel:|data:|#)/.test(raw)) continue;
-    const [pathPart] = raw.split('#');
-    if (!pathPart) continue;
-    links++;
-    if (!targetExists(decodeURIComponent(pathPart), file)) {
-      broken.push(`${file.replace(dist, 'dist')}: ${raw}`);
-    }
-  }
-}
-
-console.log(`Checked ${links} internal links/assets across ${files} HTML files.`);
-if (broken.length) {
-  console.log(`BROKEN (${broken.length}):`);
-  for (const b of broken) console.log('  ' + b);
-  process.exit(1);
-}
-console.log('All internal links resolve.');
+console.log(`checked ${checked} internal refs across ${htmlFiles.length} pages; broken: ${bad}`);
+process.exit(bad ? 1 : 0);

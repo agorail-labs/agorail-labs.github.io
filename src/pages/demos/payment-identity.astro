@@ -2,77 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import DemoB from '../../components/DemoB.astro';
 ---
-<Base
-  title="Demo B — Does the rejected payment keep its identity?"
-  description="Interactive demonstration of AGRN-0001: the published synthetic pain.002 fixtures under hupe1980/sepa 0.10.0 and 0.11.0, showing how dropping OrgnlUETR at parse time destroys payment identity. Illustrative visualization of verified published results — not a live parser run."
->
-  <div class="wrap">
-    <section class="block">
+<Base title="Payment identity demo" description="Interactive demonstration from AGRN-0001: whether a rejected payment keeps the reference that identifies it, before and after a parser fix." current="">
+  <section class="block">
+    <div class="wrap">
+      <p class="crumb"><a href="/demos/">Interactive demos</a> · Payments</p>
       <h1>Does the rejected payment keep its identity?</h1>
-      <p class="measure">
-        A pain.002 payment-status report tells a payer which of their payments was rejected.
-        Each transaction in the report can carry an <span class="mono">OrgnlUETR</span> — the
-        end-to-end identifier of the original payment. If a parser drops that field, the
-        parsed report no longer says <em>which</em> payment was rejected. This is
-        <a href="/notes/agrn-0001">AGRN-0001</a>'s finding, demonstrated on the note's own
-        published synthetic fixtures.
-      </p>
-      <div class="breakout">
-        <DemoB />
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="how-verified">
-      <h2 id="how-verified">How the underlying result was verified</h2>
-      <div class="measure">
-        <p>
-          The demonstration displays the note's verified results; it does not run a parser in
-          your browser. The results come from a preserved three-version replay (20 December
-          2026) of the original 66-document synthetic corpus — 313
-          <span class="mono">OrgnlUETR</span> occurrences, 100 distinct values, 342 transaction
-          rows — against hupe1980/sepa 0.10.0, 0.11.0 and 0.12.0, with per-transaction
-          association checked, not just aggregate counts. Version 0.10.0 preserved 0/313
-          identifiers; 0.11.0 and 0.12.0 each preserved 313/313. The eight-fixture minimal
-          reproducer set is preserved separately from the corpus, and the replay is
-          distinguished in the note from the earlier historically reported run.
-        </p>
-        <p>
-          Negative controls behaved as required: documents with no references gained no UETR
-          in any version, and the only remaining “collisions” under the fixed versions are
-          byte-identical duplicate input files — identical inputs, not parser collisions.
-        </p>
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="demob-root">
-      <h2 id="demob-root">Root cause, resolution, and attribution</h2>
-      <div class="measure">
-        <p>
-          In 0.10.0 the pain.002 <span class="mono">TransactionStatus</span> type simply had no
-          field for <span class="mono">OrgnlUETR</span>, so the value was discarded during
-          parsing. The resolution is the upstream maintainer's: hupe1980's broader shared
-          <span class="mono">TransactionRefs</span> design, released in 0.11.0, with a permanent
-          regression test. Arjun Garg's contribution was the discovery, the experimental
-          demonstration, the upstream report
-          (<a href="https://github.com/hupe1980/sepa/issues/1">hupe1980/sepa issue #1</a>) and
-          the regression validation across versions.
-        </p>
-        <div class="limitations">
-          <span class="lim-label">Limits</span>
-          <p>
-            The corpus is synthetic. The UETR-only row shape used in the minimal pair is
-            schema-permitted, not observed bank practice, and the note claims no production
-            incidents or financial losses — it shows what a parser's output can and cannot
-            support. See the note's limitations section for the full list.
-          </p>
-        </div>
-        <p>
-          Read the note: <a href="/notes/agrn-0001">AGRN-0001</a> ·
-          Source and fixtures: <a href="https://github.com/agorail-labs/research-notes">github.com/agorail-labs/research-notes</a> ·
-          PDF and reproducibility package: <a href="https://github.com/agorail-labs/research-notes/releases/tag/v1.0.0">v1.0.0 release</a> ·
-          DOI <a href="https://doi.org/10.5281/zenodo.25453798">10.5281/zenodo.25453798</a>
-        </p>
-      </div>
-    </section>
-  </div>
+      <p class="lede read">A bank report names the rejected payment by a reference. If that reference is dropped while the report is parsed, the application loses a reference that could otherwise help identify the rejected payment. This demonstration uses the actual synthetic fixtures published with the research.</p>
+      <div style="max-width:64rem"><DemoB /></div>
+      <p style="margin-top:2rem"><a class="arrow-link" href="/research/payment-identity/">Read the research behind this demo</a> &nbsp;·&nbsp; <a class="arrow-link" href="/notes/agrn-0001/">The formal note, AGRN-0001</a></p>
+    </div>
+  </section>
 </Base>

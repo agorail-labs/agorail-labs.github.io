@@ -1,64 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
 import data from '../data/projects.json';
-const withIssues = data.projects.filter((p) => p.name !== '.github');
+const projects = data.projects;
 ---
-<Base
-  title="Contribute"
-  description="How to contribute to Agorail Labs: reproduce an experiment and report it, report findings, propose integrations, and contribute code or documentation through the projects' GitHub issue channels."
->
-  <div class="wrap">
-    <section class="block">
+<Base title="Contribute" description="How to contribute to Agorail Labs: reproduce an experiment and report it, report findings, and contribute code or documentation through the projects' GitHub issue channels." current="Labs">
+  <section class="block">
+    <div class="wrap read">
+      <p class="crumb"><a href="/labs/">Agorail Labs</a> · Participate</p>
       <h1>Contribute</h1>
-      <div class="measure">
-        <h2>Reproduce a result and report it</h2>
-        <p>
-          Reproductions are the most useful contribution here — including runs that disagree with
-          a project's stated expectations. Where a repository commits its expected outcomes, run
-          it, compare, and open a reproduction report in that repository.
-        </p>
-        <p>A useful reproduction report states:</p>
-        <ul>
-          <li>the repository and the exact commit or tag you used;</li>
-          <li>your environment (operating system, language/runtime versions);</li>
-          <li>the exact command you ran;</li>
-          <li>where your output differed from the committed expected outcome — or that it matched.</li>
-        </ul>
-        <p>
-          The research-notes repository's editorial policy applies the same discipline to notes:
-          claims are checked against artifacts, corrections are recorded rather than silently
-          overwritten, and attribution splits (who discovered, who implemented) are preserved.
-          See <a href="https://github.com/agorail-labs/research-notes/blob/main/EDITORIAL_POLICY.md">EDITORIAL_POLICY.md</a> in
-          research-notes.
-        </p>
-        <h2>Report a finding</h2>
-        <p>
-          If a project's fixtures, checker or stated expectations look wrong, open an issue in
-          that repository with the smallest case that shows it. Minimal pairs and negative
-          controls are the house style: a two-document case that separates two conclusions is
-          worth more than a long argument.
-        </p>
-        <h2>Propose an integration or a change</h2>
-        <p>
-          For code and documentation, see the repository's CONTRIBUTING file where one exists, or
-          open an issue describing the change first. External implementation reports and
-          independent run reports are welcomed, and are linked from the project they concern with
-          the author's permission.
-        </p>
-        <h2>Issue channels</h2>
-        <p>Each project's own GitHub issues are the channel — there is no separate tracker:</p>
-        <ul>
-          {withIssues.map((p) => (
-            <li><a href={`${p.repo}/issues`}>{p.name} — issues</a></li>
-          ))}
-        </ul>
-        <h2>Citing this work</h2>
-        <p>
-          Where a repository has a CITATION.cff, use GitHub's “Cite this repository” button. Where
-          a DOI exists, cite the DOI. Otherwise cite the repository URL with the commit or tag you
-          used.
-        </p>
-      </div>
-    </section>
-  </div>
+      <h2 style="font-family:var(--font-serif)">Reproduce a result and report it</h2>
+      <p>Reproductions are the most useful contribution here — including runs that disagree with a project’s stated expectations. Where a repository commits its expected outcomes, run it, compare, and open a reproduction report in that repository.</p>
+      <p>A useful reproduction report states:</p>
+      <ul>
+        <li>the repository and the exact commit or tag you used;</li>
+        <li>your environment (operating system, language/runtime versions);</li>
+        <li>the exact command you ran;</li>
+        <li>where your output differed from the committed expected outcome — or that it matched.</li>
+      </ul>
+      <p>The research-notes repository’s editorial policy applies the same discipline to notes: claims are checked against artifacts, corrections are recorded rather than silently overwritten, and attribution splits (who discovered, who implemented) are preserved. See <a href="https://github.com/agorail-labs/research-notes/blob/main/EDITORIAL_POLICY.md" rel="noopener">EDITORIAL_POLICY.md</a> in research-notes.</p>
+      <h2 style="font-family:var(--font-serif)">Report a finding</h2>
+      <p>If a project’s fixtures, checker or stated expectations look wrong, open an issue in that repository with the smallest case that shows it. Minimal pairs and negative controls are the house style: a two-document case that separates two conclusions is worth more than a long argument.</p>
+      <h2 style="font-family:var(--font-serif)">Propose an integration or a change</h2>
+      <p>For code and documentation, see the repository’s CONTRIBUTING file where one exists, or open an issue describing the change first. External implementation reports and independent run reports are welcomed, and are linked from the project they concern with the author’s permission.</p>
+      <h2 style="font-family:var(--font-serif)">Issue channels</h2>
+      <p>Each project’s own GitHub issues are the channel — there is no separate tracker:</p>
+      <ul>
+        {projects.map((p) => (<li><a href={`${p.repo}/issues`} rel="noopener">{p.name} — issues</a></li>))}
+      </ul>
+      <h2 style="font-family:var(--font-serif)">Citing this work</h2>
+      <p>Where a repository has a CITATION.cff, use GitHub’s “Cite this repository” button. Where a DOI exists, cite the DOI. Otherwise cite the repository URL with the commit or tag you used.</p>
+    </div>
+  </section>
 </Base>

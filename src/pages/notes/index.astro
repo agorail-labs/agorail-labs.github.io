@@ -1,46 +1,28 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-const notes = (await getCollection('notes')).sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime()
-);
-const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const notes = (await getCollection('notes')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
-<Base
-  title="Research Notes"
-  description="Agorail Research Notes (AGRN): self-contained, reproducible technical research notes from Agorail Labs. Each note ships with the fixtures and tooling its claims depend on."
->
-  <div class="wrap">
-    <section class="block">
+<Base title="Agorail Research Notes" description="The formal research publication series of Agorail Labs: self-contained notes with fixtures, replay tooling and verification records." current="Research">
+  <section class="block">
+    <div class="wrap">
+      <p class="crumb"><a href="/research/">Research</a> · Formal publications</p>
       <h1>Agorail Research Notes</h1>
-      <p class="measure">
-        Agorail Research Notes (AGRN) is a series of independently useful, reproducible technical
-        research notes — positive results, negative results, and upstream engineering case studies.
-        Every note is self-contained: its claims can be checked from the artifacts in the
-        <a href="https://github.com/agorail-labs/research-notes">research-notes repository</a> alone.
-        Notes are published through that repository; this page is the reading copy.
-      </p>
-      <p class="measure small muted">
-        Subscribe: <a href="/feed.xml">RSS feed</a>. No DOI has been assigned to any note unless
-        the note's page states one.
-      </p>
-    </section>
-    <section class="block" aria-label="Notes">
-      {notes.map((n) => (
-        <div class="entry">
-          <p><span class="id-chip">{n.data.id}</span> <span class="kind">{n.data.kind}</span></p>
-          <h2 class="entry-title"><a href={`/notes/${n.id}`}>{n.data.title}</a></h2>
-          <p>{n.data.finding}</p>
-          <p class="meta-row">
-            <span>{n.data.author}</span>
-            <span>{fmt(n.data.date)}</span>
-            <span>Version {n.data.version}</span>
-            {n.data.doi && n.data.doi !== 'none' && <span>DOI <a href={`https://doi.org/${n.data.doi}`}>{n.data.doi}</a></span>}
-            <span><a href={n.data.pdfUrl}>PDF</a></span>
-            <span><a href={n.data.reproUrl}>Reproducibility package</a></span>
-          </p>
-        </div>
-      ))}
-    </section>
-  </div>
+      <p class="lede">The formal research publication series of Agorail Labs.</p>
+      <p class="read">Each note is self-contained: the finding, the fixtures it rests on, the replay tooling and the verification record, published together. Accessible presentations of the same work — written for a first-time reader — are on the <a href="/research/">Research</a> pages; the notes themselves are the formal record and keep their exact published titles.</p>
+      <ul class="research-list">
+        {notes.map((n) => (
+          <li>
+            <div>
+              <h3><a href={`/notes/${n.id}/`}>{n.data.title}</a></h3>
+              <p>{n.data.finding}</p>
+              <p class="small muted">{n.data.id} · v{n.data.version} · {n.data.date.toISOString().slice(0, 10)} · {n.data.author}, {n.data.affiliation} · DOI <a href={`https://doi.org/${n.data.doi}`}>{n.data.doi}</a></p>
+            </div>
+            <a class="arrow-link" href={`/notes/${n.id}/`}>Read the note</a>
+          </li>
+        ))}
+      </ul>
+      <p class="small muted">A published DOI does not establish peer review; these notes are not peer-reviewed. Series ISSN: none assigned. Citation information is on each note’s page.</p>
+    </div>
+  </section>
 </Base>

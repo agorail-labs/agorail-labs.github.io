@@ -1,117 +1,18 @@
 ---
-import Base from '../layouts/Base.astro';
-import data from '../data/projects.json';
-const featured = data.projects.filter((p) => p.featured);
-const rest = data.projects.filter((p) => !p.featured);
-const areaLabel = Object.fromEntries(data.areas.map((a) => [a.id, a.label]));
+// Static redirect: /projects/ -> /labs/ (URL migration map, V2-03).
+// GitHub Pages has no server redirects; this is the static-host-compatible form.
 ---
-<Base
-  title="Projects"
-  description="A searchable, filterable directory of Agorail Labs' public projects, with each repository's own maturity framing, quick-start instructions and citation information."
->
-  <div class="wrap">
-    <section class="block">
-      <h1>Projects</h1>
-      <p class="measure">
-        All fourteen public repositories in the agorail-labs organization. Maturity labels use each
-        repository's own framing — “Experimental” and “Not a standard” are the projects' words for
-        themselves, kept deliberately. Search and filter run entirely in your browser; with
-        JavaScript disabled, the full directory still lists below.
-      </p>
-      <div class="toolbar" role="search">
-        <input type="search" id="proj-search" placeholder="Search projects…" aria-label="Search projects" />
-        {data.areas.map((a) => (
-          <button type="button" class="filter-btn" data-area={a.id} aria-pressed="false">{a.label}</button>
-        ))}
-        <button type="button" class="filter-btn" id="filter-clear" aria-pressed="false">All areas</button>
-      </div>
-      <p class="small muted" id="proj-count" role="status"></p>
-    </section>
-
-    <section class="block" aria-labelledby="featured-h">
-      <h2 id="featured-h">Featured projects</h2>
-      {featured.map((p) => (
-        <article class="entry" id={p.name} data-project data-name={p.name} data-areas={p.areas.join(' ')}
-                 data-text={`${p.name} ${p.description} ${p.question ?? ''} ${p.language}`.toLowerCase()}>
-          <h3><a href={p.repo}>{p.name}</a> <span class="mono small muted">{p.latestTag}</span></h3>
-          <p>{p.description}</p>
-          {p.question && <p><strong>Research question / use case.</strong> {p.question}</p>}
-          <p class="meta-row">
-            <span class="chip">{p.maturity}</span>
-            <span>{p.language}</span>
-            {p.licence && <span>{p.licence}</span>}
-            {p.pypi && <span>PyPI {p.pypi}</span>}
-            {p.doi && <span>DOI <a href={`https://doi.org/${p.doi}`}>{p.doi}</a></span>}
-          </p>
-          {p.maturityDetail && <p class="small"><strong>Status, in the repository's own words:</strong> {p.maturityDetail}</p>}
-          {p.dependencies && <p class="small"><strong>Dependencies:</strong> {p.dependencies}</p>}
-          {p.quickstart && (<><p class="small"><strong>Quick start</strong> (verbatim from the repository README):</p><pre><code>{p.quickstart}</code></pre></>)}
-          {p.citation && <p class="small"><strong>Citation:</strong> {p.citation}</p>}
-          <p class="small"><a href={p.repo}>Repository</a> · <a href={`${p.repo}/issues`}>Issues</a></p>
-        </article>
-      ))}
-    </section>
-
-    <section class="block" aria-labelledby="all-h">
-      <h2 id="all-h">All other public projects</h2>
-      <div class="grid-cards">
-        {rest.map((p) => (
-          <article class="proj" id={p.name} data-project data-name={p.name} data-areas={p.areas.join(' ')}
-                   data-text={`${p.name} ${p.description} ${p.question ?? ''} ${p.language}`.toLowerCase()}>
-            <h3><a href={p.repo}>{p.name}</a></h3>
-            <p>{p.description}</p>
-            <p class="foot">
-              <span class="chip">{p.maturity}</span>
-              <span>{p.language}</span>
-              {p.latestTag && <span class="mono">{p.latestTag}</span>}
-              {p.licence && <span>{p.licence}</span>}
-            </p>
-            <p class="foot">
-              <span class="small">{p.areas.map((a) => areaLabel[a]).join(' · ')}</span>
-            </p>
-          </article>
-        ))}
-      </div>
-      <p class="small muted mt">
-        Popularity counts (stars, forks) are not displayed: they are not evidence about research,
-        and this organization does not present them as credibility signals.
-      </p>
-    </section>
-  </div>
-
-  <script>
-    const cards = Array.from(document.querySelectorAll('[data-project]'));
-    const search = document.getElementById('proj-search');
-    const count = document.getElementById('proj-count');
-    const active = new Set();
-    function apply() {
-      const q = (search.value || '').toLowerCase().trim();
-      let shown = 0;
-      for (const c of cards) {
-        const areas = (c.dataset.areas || '').split(' ');
-        const okArea = active.size === 0 || areas.some((a) => active.has(a));
-        const okText = !q || (c.dataset.text || '').includes(q);
-        const show = okArea && okText;
-        c.classList.toggle('hidden', !show);
-        if (show) shown++;
-      }
-      count.textContent = shown + ' of ' + cards.length + ' projects shown';
-    }
-    document.querySelectorAll('.filter-btn[data-area]').forEach((b) => {
-      b.addEventListener('click', () => {
-        const a = b.dataset.area;
-        if (active.has(a)) { active.delete(a); b.setAttribute('aria-pressed', 'false'); }
-        else { active.add(a); b.setAttribute('aria-pressed', 'true'); }
-        apply();
-      });
-    });
-    document.getElementById('filter-clear').addEventListener('click', () => {
-      active.clear();
-      document.querySelectorAll('.filter-btn[data-area]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-      search.value = '';
-      apply();
-    });
-    search.addEventListener('input', apply);
-    apply();
-  </script>
-</Base>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Projects have moved — Agorail Labs</title>
+  <meta name="description" content="The project catalogue now lives in Agorail Labs." />
+  <link rel="canonical" href="https://agorail.org/labs/" />
+  <meta name="robots" content="noindex, follow" />
+  <meta http-equiv="refresh" content="0; url=/labs/" />
+</head>
+<body>
+  <p>The open-source projects are now presented in <a href="/labs/">Agorail Labs</a>. This address redirects there.</p>
+</body>
+</html>

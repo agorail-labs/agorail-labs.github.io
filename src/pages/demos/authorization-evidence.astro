@@ -2,76 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import DemoA from '../../components/DemoA.astro';
 ---
-<Base
-  title="Demo A — What does this evidence establish?"
-  description="Interactive demonstration of Authorization Evidence Links semantics: identical-looking execution records support different conclusions depending on which evidence — grant, decision, execution, observation, effect — is available. Simulated inputs, illustrative."
->
-  <div class="wrap">
-    <section class="block">
+<Base title="Authorization evidence demo" description="Interactive demonstration: which conclusions a set of authorization evidence establishes, contradicts, or cannot carry." current="">
+  <section class="block">
+    <div class="wrap">
+      <p class="crumb"><a href="/demos/">Interactive demos</a> · Authorization</p>
       <h1>What does this evidence establish?</h1>
-      <p class="measure">
-        An agent's execution record, on its own, asserts that something happened. Whether a
-        third party can <em>check</em> what happened — and whether the agent was authorized to
-        do it — depends on what other records exist and how they link together. This
-        demonstration applies the reasoning of
-        <a href="https://github.com/agorail-labs/authorization-evidence-links">Authorization Evidence Links</a> (AEL):
-        conclusions are drawn from the evidence present, not from what the record asserts.
-      </p>
-      <div class="breakout">
-        <DemoA />
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="read-verdicts">
-      <h2 id="read-verdicts">How to read the verdicts</h2>
-      <div class="measure">
-        <p>
-          <strong>Established</strong> means the evidence present carries the conclusion: the
-          linked records exist and connect in the way the conclusion requires.
-          <strong>Contradicted</strong> means the evidence present actively rules the
-          conclusion out — in this demonstration, a decision that exceeds the grant's scope.
-          <strong>Not established</strong> is neither: it means this evidence cannot carry the
-          conclusion, which is a statement about the evidence, not a negative finding about
-          what happened. Collapsing “not established” into “did not happen” — or into “was
-          authorized” — is the failure mode the checker exists to prevent.
-        </p>
-        <p>
-          The five evidence items mirror the AEL profile's four link types plus the
-          authority-state observation: a grant (the authority that was given), a decision made
-          under it, an execution attempt that followed the decision, an observation of whether
-          the authority still held at execution time, and an effect recorded by a party other
-          than the executor. Remove the observation and the record can no longer say whether
-          the authority was still in force when the agent acted — the question at the centre
-          of the <a href="/standards">Authorization in Force</a> work.
-        </p>
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="demoa-limits">
-      <h2 id="demoa-limits">What this demonstration is — and is not</h2>
-      <div class="measure">
-        <p>
-          The inputs are simulated and the conclusion rules are a faithful simplification of
-          the AEL checker's semantics, presented for explanation. The checker itself is a
-          real, published artifact: a profile, input formats and a checker for links between
-          a grant, a decision, an execution and an effect, archived at Zenodo
-          (DOI <a href="https://doi.org/10.5281/zenodo.25163087">10.5281/zenodo.25163087</a>).
-          Its rc3 scored 41/42 and 57/57 on its regression suites; one sealed query (C06b)
-          remains a mismatch in every version, by adjudication, and is documented as such.
-        </p>
-        <div class="limitations">
-          <span class="lim-label">Limits</span>
-          <p>
-            AEL is experimental and not a standard, and it is not exhaustively verified.
-            Established links show what a set of records supports; they do not by themselves
-            authenticate the records or enforce anything.
-          </p>
-        </div>
-        <p>
-          Project page: <a href="/projects#authorization-evidence-links">Authorization Evidence Links — details and quick-start</a> ·
-          Repository: <a href="https://github.com/agorail-labs/authorization-evidence-links">github.com/agorail-labs/authorization-evidence-links</a>
-        </p>
-      </div>
-    </section>
-  </div>
+      <p class="lede read">An action occurring, and records establishing the authority behind it, are different things. This demonstration — an illustrative scenario introducing the research, not a report of a real transaction — lets you remove evidence and watch provability change.</p>
+      <div style="max-width:64rem"><DemoA /></div>
+      <p style="margin-top:2rem"><a class="arrow-link" href="/research/authorization-evidence/">Read the research behind this demo</a></p>
+    </div>
+  </section>
 </Base>

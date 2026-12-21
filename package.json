@@ -1,9 +1,9 @@
 {
-  "name": "agorail-labs-website",
-  "version": "0.1.0",
+  "name": "agorail-v2",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Agorail Labs — official research website (private preview build, AG-03).",
+  "description": "Agorail V2 — private release candidate. Not deployed.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

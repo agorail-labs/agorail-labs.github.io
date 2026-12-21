@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import Illustration from '../../components/Illustration.astro';
+import { items, groups } from '../../data/research-items';
+
+const anchor = (g: string) => g.toLowerCase().replace(/[^a-z]+/g, '-');
+---
+<Base
+  title="Research"
+  description="Investigations into how commerce and payment systems behave, where information is lost, and what changes when software makes decisions on our behalf."
+  current="Research"
+>
+  <section class="block" style="padding-bottom:2rem">
+    <div class="wrap">
+      <h1>Research</h1>
+      <p class="lede">
+        Investigations into how commerce and payment systems behave, where information is
+        lost, and what changes when software makes decisions on our behalf.
+      </p>
+      <p class="read">
+        Each investigation is presented the same way: the problem, why it matters, what was
+        examined, what was found — and, where one exists, a way to try it yourself. The
+        technical record, with sources, fixtures and citations, sits inside each page for
+        the reader who wants it. Formal publications live in the
+        <a href="/notes/">Agorail Research Notes</a>.
+      </p>
+      <nav class="jump-nav" aria-label="Research domains">
+        {groups.map((g) => (
+          <a href={`#${anchor(g)}`}>{g}</a>
+        ))}
+        <a href="#formal-publications">Formal publications</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:2rem">
+    <div class="wrap">
+      {groups.map((g) => (
+        <div class="research-group" id={anchor(g)}>
+          <h2 class="section-title">{g}</h2>
+          <div class="research-cards">
+            {items.filter((i) => i.group === g).map((i) => (
+              <article class="research-card">
+                <a href={`/research/${i.slug}/`} aria-label={`Read ${i.title}`}>
+                  <Illustration name={i.illustration} variant="thumb" showCaption={false} />
+                </a>
+                <div>
+                  <h3><a href={`/research/${i.slug}/`}>{i.title}</a></h3>
+                  <p>{i.standfirst}</p>
+                  <a class="arrow-link" href={`/research/${i.slug}/`}>Read the research</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="research-group" id="formal-publications">
+        <h2 class="section-title">Formal publications</h2>
+        <ul class="research-list">
+          <li>
+            <div>
+              <h3><a href="/notes/">Agorail Research Notes</a></h3>
+              <p>
+                The formal publication series: self-contained notes with fixtures, replay
+                tooling and verification records. AGRN-0001, on payment identity preservation
+                in a SEPA parser, is the first note.
+              </p>
+            </div>
+            <a class="arrow-link" href="/notes/">Browse the series</a>
+          </li>
+          <li>
+            <div>
+              <h3><a href="/standards/">Standards work</a></h3>
+              <p>
+                Proposals and contributions in open standards communities, presented by the
+                problems they address — with their precise status kept in the technical record.
+              </p>
+            </div>
+            <a class="arrow-link" href="/standards/">Standards work</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
