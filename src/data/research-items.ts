@@ -136,7 +136,7 @@ export const items: ResearchItem[] = [
     found: [
       'After the correction, external interoperability testing reported both grant-named receipts accepted by the new verifier, tamper controls (changed selector identifier, nonce, audience or issuer) rejected, and the token verifier still rejecting the grant-named receipts, as expected.',
       'The correction was accompanied by 37 new tests; the full suite at the correction commit is 92 tests.',
-      'A scoped implementation-experience record (grant-named verification support and the external interop result, naming no third party) is published in the repository at the pinned commit below.',
+      'An implementation-experience record (grant-named verification support and the external interop result) is published in the repository at the pinned commit below. The record in the repository is the named version, published with the implementer’s explicit consent to repository publication; this page remains a neutral summary because that consent covers the repository, and links directly to the record.',
     ],
     limitations: [
       'The external prototype exercised an existing revocation route on a non-shipping test branch, with proof validation and revocation operations stubbed. It demonstrates the receipt logic and the verifier correction, not a deployment.',
@@ -144,10 +144,36 @@ export const items: ResearchItem[] = [
       'Revision -04 is an individual Internet-Draft (posted 20 December 2026, submission 174565), not a working-group document.',
     ],
     tech: [
-      { label: 'Scoped implementation-experience record — pinned commit', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/5f27477734ce85c7cc79d8afdefcedd60cf4d12a' },
+      { label: 'Implementation-experience record (named, with implementer consent) — pinned commit', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/b79756ba1caa9272ae8e4555fcd5f4babc2bed8d' },
       { label: 'Verifier correction — commit 636cbbe', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/636cbbe92c37a1c8c4ba662847a921c7b37b38be' },
       { label: 'draft-garg-oauth-revocation-acknowledgement-04 (individual Internet-Draft, expires 23 June 2027)', href: 'https://datatracker.ietf.org/doc/draft-garg-oauth-revocation-acknowledgement/' },
-      { label: 'Citation: Garg, A. (2026). “Grant-named verification support — implementation note”. Agorail Labs.', href: 'https://github.com/agorail-labs/revocation-ack-demo/blob/5f27477734ce85c7cc79d8afdefcedd60cf4d12a/docs/grant-named-verification.md' },
+      { label: 'Citation: Garg, A. (2026). “Grant-named verification — implementation experience record”. Agorail Labs.', href: 'https://github.com/agorail-labs/revocation-ack-demo/blob/b79756ba1caa9272ae8e4555fcd5f4babc2bed8d/docs/grant-named-verification.md' },
+    ],
+  },
+  {
+    slug: 'grant-identity-approval-evidence',
+    group: 'Authorization and consent',
+    title: 'Grant identity is not approval of the current terms',
+    standfirst: 'A grant identifier can be stable while the terms approved under it change. A small synthetic evaluation separates continuing grant identity from the terms approved at a particular revision — and shows exactly what approval evidence can and cannot establish after a grant is narrowed.',
+    illustration: 'consent',
+    problem: 'Where an approval artefact (for example a user’s signature in a certificate-based approval flow) covers a grant identifier and the approved terms, the signature can be checked on its own. But if the grant is later narrowed in place, the identifier is unchanged and the terms are not: a verifier reading the identifier alone would miss the change, and might treat approval of an earlier revision as approval of the current one.',
+    why: 'The distinction decides what evidence of approval is worth after the fact. If approval evidence binds only the identifier, the approved terms are indeterminate; if it binds the identifier to an unambiguous representation or revision of the approved terms, it proves that revision was approved — and still says nothing about what is currently in effect.',
+    examined: 'A synthetic, implementation-neutral evaluation (by Arjun Garg) in the revocation-ack-demo repository: eight matched histories — unchanged terms; narrowing in place; identical terms on different grants; approval evidence bound only to the identifier; evidence bound to the specific approved revision; unavailable or unverifiable evidence; earlier approval against a since-revoked grant; issuer-namespace separation and parent–child grants — plus tamper and approver-mismatch controls. Expectations were frozen and committed before the implementation.',
+    found: [
+      'All 23 checks pass in the author’s run (synthetic model; no external implementation has run it).',
+      'Revision-bound evidence establishes exactly the bound revision and nothing more: after narrowing, approval of the earlier revision remains established as a historical fact, approval of the narrowed terms is not established, and current effect is indeterminate from approval evidence alone.',
+      'Identifier-only evidence leaves the approved terms indeterminate, and unavailable evidence records as unknown — not as the current terms, and not as unapproved.',
+      'A digest mismatch alone cannot distinguish tampering from evidence honestly bound to an earlier revision; the evaluation records that limit rather than resolving it.',
+    ],
+    limitations: [
+      'Synthetic model, author-run. It demonstrates the semantics of the proposed common grant-identifier section; it is not an implementation result and no external party has executed it.',
+      'The proposed common section is a contribution to an existing multi-party discussion (identifier semantics from Ilja Radusch and Festus, the identity-versus-approved-revision distinction raised by Jonghak Na); it has not been adopted by any document.',
+    ],
+    tech: [
+      { label: 'Grant-identity vs approved-revision evaluation — pinned commit', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/ba205b51b4d11226a49cc3ea5285e5bbf9fe46ff' },
+      { label: 'Expectations frozen before implementation — commit 5184211', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/51842114303f1d7dac1489694f7aa7cfc633e74f' },
+      { label: 'draft-garg-oauth-revocation-acknowledgement-04 (individual Internet-Draft)', href: 'https://datatracker.ietf.org/doc/draft-garg-oauth-revocation-acknowledgement/' },
+      { label: 'Citation: Garg, A. (2026). “Grant identity versus approved terms: a synthetic evaluation”. Agorail Labs.', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/ba205b51b4d11226a49cc3ea5285e5bbf9fe46ff' },
     ],
   },
   {
@@ -166,6 +192,9 @@ export const items: ResearchItem[] = [
       'Six-property evidence matrix (guardaid-interop-v0.3, pinned commit 47e9314): against the six evidence properties proposed on the OAuth list by Thomas Madaras and taken up by Chris Hopley, GUARDAID is assessed as Supported for evidence that authority was originally granted, Supported for evidence that a specific action was authorized, Supported for evidence that cancellation was requested, Partially supported for evidence that cancellation was received and accepted, Unsupported for evidence that cancellation became effective at the enforcement boundary (a stated limit of the design), and Partially supported for evidence that previously issued authorization cannot subsequently be exercised contrary to the applicable cancellation semantics.',
       'Two new cases, GA-18 and GA-19, were frozen before implementation and pass in the reference-model run (22 of 22 cases). All implementation results in the matrix are from Arjun Garg’s reference model only — GUARDAID has not run this package.',
       'On 21 December 2026 the GUARDAID authors announced they have added a six-property table to their forthcoming draft — their table, built on Thomas Madaras’s framework as proposed by Chris Hopley, not on this evaluation.',
+      'An independent specification-level review of the matrix and source review (Chris Hopley, 21 December 2026, on the OAuth list) agreed with all six classifications, found no misreading of GUARDAID -00, and agreed with both precision corrections recorded in the package. He stated explicitly that he has not run the cases and that his table is read from the text: this is technical agreement with the reading, not an execution result, an endorsement, or adoption.',
+      'That review also produced a citation refinement: the phrase “a single signed response format” in GUARDAID -00 §11.5 occurs only in the sentence naming evidence on request as an extension; it is not tied to the claim query and does not say who signs, so it does not establish claim-query response signing. A clarifying note was added to the matrix, source review, CSV, editor table and the GA-18/GA-19 material at the pinned commit below; no classification and no executable outcome changed.',
+      'The evaluation method has also been written up in reusable, implementation-neutral form (six-property-methodology, same pinned commit), and applied at specification level to the public texts of GUARDAID -00, revocation-acknowledgement -04, GNA -00 and PRE-RCT -00, each within its intended scope.',
     ],
     limitations: [
       'No GUARDAID v0.3 specification text exists yet; the package rests on the v0.2 draft text (draft-martinez-guardaid-00) plus the authors’ written answers, and says so in the package.',
@@ -173,6 +202,7 @@ export const items: ResearchItem[] = [
     ],
     tech: [
       { label: 'GUARDAID six-property evidence matrix (guardaid-interop-v0.3) — pinned commit 47e9314', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/47e9314f7d2f7b36e86ba8be96628c77e6e025c0' },
+      { label: '§11.5 citation refinement, external-review record and six-property methodology — pinned commit d059133', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/d059133367bc7db5b55898b7bd0c9bd756b0a154' },
       { label: 'draft-garg-oauth-revocation-acknowledgement-04 (individual Internet-Draft, expires 23 June 2027)', href: 'https://datatracker.ietf.org/doc/draft-garg-oauth-revocation-acknowledgement/' },
       { label: 'Citation: Garg, A. (2026). “GUARDAID six-property evidence matrix and interoperability tests (guardaid-interop-v0.3)”. Agorail Labs.', href: 'https://github.com/agorail-labs/revocation-ack-demo/commit/47e9314f7d2f7b36e86ba8be96628c77e6e025c0' },
     ],
