@@ -63,6 +63,24 @@
       "quote": "I reproduced all four cases at 08dbb41. The two runs without a basis_ref produced identical bank_trace values, as you reported.",
       "title": "AgentProto Q1 — independent reproduction, with an open question",
       "who": "Poke-nushi (GitHub: Poke-nushi) — independent reproduction reported in agentproto-freshness-demo issue #1"
+    },
+    {
+      "body": "Iman Schrock reported on the OAuth working-group list on 21 December 2026 that she reran all 23 checks of the grant-identity vs approved-revision evaluation at pinned commit ba205b5 and they passed. The evaluation's expectations had been frozen and committed (5184211) before its implementation. Her report states the result and the commit; it does not publish her run methodology or environment, and none is inferred. A permanent mailarchive URL for the message had not been located as of 22 December 2026 and is recorded as pending in the repository record.",
+      "framing": "An external execution of the author's synthetic suite, reported by the person who ran it — recorded as exactly that: not an independent implementation, not an interoperability result, and not an adoption. The same message proposed extensions (a narrowed-grant payment decision; an operation-identifier pair), which were implemented separately afterwards and are not covered by her rerun.",
+      "id": "grant-identity-repro",
+      "links": [
+        [
+          "Reproduction record (repository)",
+          "https://github.com/agorail-labs/revocation-ack-demo/blob/99d1bbdccaac99ac817b5bf828fa50df9f3df2df/grant-identity-approval-evidence/REPRODUCTION-RECORD.md"
+        ],
+        [
+          "Evaluation — pinned commit ba205b5",
+          "https://github.com/agorail-labs/revocation-ack-demo/commit/ba205b51b4d11226a49cc3ea5285e5bbf9fe46ff"
+        ]
+      ],
+      "quote": "I reran all 23 checks at ba205b5 and they passed.",
+      "title": "Grant-identity evaluation — independent rerun reported on the OAuth list",
+      "who": "Iman Schrock (EMILIA Protocol, as she signs her messages) — reported execution on the OAuth working-group list, 21 December 2026"
     }
   ],
   "intro": "Independent work by other people that reproduced, incorporated, or credited specific Agorail Labs contributions. None of it is an adoption of an Agorail Labs repository as a tool, and none of it is an endorsement — the records below say exactly what each record says, including disagreements and open questions."
