@@ -160,13 +160,15 @@ export const items: ResearchItem[] = [
     why: 'The distinction decides what evidence of approval is worth after the fact. If approval evidence binds only the identifier, the approved terms are indeterminate; if it binds the identifier to an unambiguous representation or revision of the approved terms, it proves that revision was approved — and still says nothing about what is currently in effect.',
     examined: 'A synthetic, implementation-neutral evaluation (by Arjun Garg) in the revocation-ack-demo repository: eight matched histories — unchanged terms; narrowing in place; identical terms on different grants; approval evidence bound only to the identifier; evidence bound to the specific approved revision; unavailable or unverifiable evidence; earlier approval against a since-revoked grant; issuer-namespace separation and parent–child grants — plus tamper and approver-mismatch controls. Expectations were frozen and committed before the implementation.',
     found: [
-      'All 23 checks pass in the author’s run (synthetic model; no external implementation has run it).',
+      'All 23 checks pass in the author’s run (synthetic model).',
+      'Independent reproduction: Iman Schrock (EMILIA Protocol, as she signs her messages) reported to the OAuth working-group list on 21 December 2026 that she reran all 23 checks at the pinned commit ba205b5 and they passed. That is her reported result — the details of her run were not published — and it is recorded here as an external execution of this evaluation, not as an independent implementation or an adoption.',
+      'Related work: EMILIA authorization receipts already separate a stable policy identifier from the policy version it names (-00 §4) and bind lifecycle evidence to a stable operation identifier (-09 §7). This evaluation claims neither principle; its contribution is the same separation stated as OAuth grant-identifier verifier semantics — an identifier does not identify the terms approved at a revision — with executable cases.',
       'Revision-bound evidence establishes exactly the bound revision and nothing more: after narrowing, approval of the earlier revision remains established as a historical fact, approval of the narrowed terms is not established, and current effect is indeterminate from approval evidence alone.',
       'Identifier-only evidence leaves the approved terms indeterminate, and unavailable evidence records as unknown — not as the current terms, and not as unapproved.',
       'A digest mismatch alone cannot distinguish tampering from evidence honestly bound to an earlier revision; the evaluation records that limit rather than resolving it.',
     ],
     limitations: [
-      'Synthetic model, author-run. It demonstrates the semantics of the proposed common grant-identifier section; it is not an implementation result and no external party has executed it.',
+      'Synthetic model, author-run. It demonstrates the semantics of the proposed common grant-identifier section; it is not an implementation result. One external party has since reported executing it, as recorded above.',
       'The proposed common section is a contribution to an existing multi-party discussion (identifier semantics from Ilja Radusch and Festus, the identity-versus-approved-revision distinction raised by Jonghak Na); it has not been adopted by any document.',
     ],
     tech: [
