@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "affiliation": {
+      "type": "string"
+    },
+    "orcid": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "series": {
+      "type": "string"
+    },
+    "doi": {
+      "type": "string"
+    },
+    "conceptDoi": {
+      "type": "string"
+    },
+    "licence": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "finding": {
+      "type": "string"
+    },
+    "pdfUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "reproUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "sourceUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "bibtex": {
+      "type": "string"
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "author",
+    "affiliation",
+    "orcid",
+    "date",
+    "version",
+    "kind",
+    "series",
+    "doi",
+    "conceptDoi",
+    "licence",
+    "subject",
+    "finding",
+    "pdfUrl",
+    "reproUrl",
+    "sourceUrl",
+    "bibtex"
+  ]
+}

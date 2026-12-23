@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://agorail.org/</loc></url>
+  <url><loc>https://agorail.org/research/</loc></url>
+  <url><loc>https://agorail.org/labs/</loc></url>
+  <url><loc>https://agorail.org/about/</loc></url>
+  <url><loc>https://agorail.org/contribute/</loc></url>
+  <url><loc>https://agorail.org/notes/</loc></url>
+  <url><loc>https://agorail.org/standards/</loc></url>
+  <url><loc>https://agorail.org/reproductions/</loc></url>
+  <url><loc>https://agorail.org/demos/</loc></url>
+  <url><loc>https://agorail.org/demos/authorization-evidence/</loc></url>
+  <url><loc>https://agorail.org/demos/payment-identity/</loc></url>
+  <url><loc>https://agorail.org/research/payment-identity/</loc></url>
+  <url><loc>https://agorail.org/research/authorization-evidence/</loc></url>
+  <url><loc>https://agorail.org/research/destination-binding/</loc></url>
+  <url><loc>https://agorail.org/research/standing-consent-revocation/</loc></url>
+  <url><loc>https://agorail.org/research/revocation-acknowledgement-implementation-experience/</loc></url>
+  <url><loc>https://agorail.org/research/grant-identity-approval-evidence/</loc></url>
+  <url><loc>https://agorail.org/research/guardaid-cancellation-evidence/</loc></url>
+  <url><loc>https://agorail.org/research/cea-coverage-matrix/</loc></url>
+  <url><loc>https://agorail.org/research/agent-mandates/</loc></url>
+  <url><loc>https://agorail.org/research/execution-records/</loc></url>
+  <url><loc>https://agorail.org/research/authorization-freshness/</loc></url>
+  <url><loc>https://agorail.org/research/authorization-freshness-examples/</loc></url>
+  <url><loc>https://agorail.org/research/conflict-disclosure/</loc></url>
+  <url><loc>https://agorail.org/research/subscriptions-mutation-safety/</loc></url>
+  <url><loc>https://agorail.org/notes/agrn-0001/</loc></url>
+</urlset>

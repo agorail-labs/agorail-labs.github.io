@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Agorail Research Notes</title>
+    <link>https://agorail.org/notes</link>
+    <atom:link href="https://agorail.org/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Formal research publications from Agorail Labs.</description>
+    <item>
+      <title>When the Report Cannot Say Which Invoice Was Rejected: OrgnlUETR Preservation in a SEPA pain.002 Parser</title>
+      <link>https://agorail.org/notes/agrn-0001/</link>
+      <guid isPermaLink="true">https://agorail.org/notes/agrn-0001/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <description>In hupe1980/sepa 0.10.0, two schema-valid pain.002 reports differing only in OrgnlUETR parsed identically; across the preserved 66-document corpus the parser preserved 0/313 UETRs. After the maintainer's TransactionRefs fix, 0.11.0 and 0.12.0 each preserved 313/313 with correct per-transaction association.</description>
+    </item>
+  </channel>
+</rss>

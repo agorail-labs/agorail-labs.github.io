@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>When the Report Cannot Say Which Invoice Was Rejected: OrgnlUETR Preservation in a SEPA pain.002 Parser — Agorail</title><meta name="description" content="In hupe1980/sepa 0.10.0, two schema-valid pain.002 reports differing only in OrgnlUETR parsed identically; across the preserved 66-document corpus the parser preserved 0/313 UETRs. After the maintainer's TransactionRefs fix, 0.11.0 and 0.12.0 each preserved 313/313 with correct per-transaction association."><link rel="canonical" href="https://agorail.org/notes/agrn-0001/"><meta property="og:type" content="article"><meta property="og:site_name" content="Agorail"><meta property="og:title" content="When the Report Cannot Say Which Invoice Was Rejected: OrgnlUETR Preservation in a SEPA pain.002 Parser — Agorail"><meta property="og:description" content="In hupe1980/sepa 0.10.0, two schema-valid pain.002 reports differing only in OrgnlUETR parsed identically; across the preserved 66-document corpus the parser preserved 0/313 UETRs. After the maintainer's TransactionRefs fix, 0.11.0 and 0.12.0 each preserved 313/313 with correct per-transaction association."><meta property="og:url" content="https://agorail.org/notes/agrn-0001/"><meta property="og:image" content="https://agorail.org/assets/agorail-mark.svg"><meta name="twitter:card" content="summary"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Agorail Research Notes" href="/feed.xml"><link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/ss4-600.woff2" as="font" type="font/woff2" crossorigin><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Agorail","alternateName":"Agorail Labs","url":"https://agorail.org/","logo":"https://agorail.org/assets/agorail-mark.svg","description":"An independent research and engineering platform exploring how commerce and payments work today, and how AI agents are transforming them.","founder":{"@type":"Person","name":"Arjun Garg","identifier":"https://orcid.org/0009-0003-3474-0840"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Report","name":"When the Report Cannot Say Which Invoice Was Rejected: OrgnlUETR Preservation in a SEPA pain.002 Parser","author":{"@type":"Person","name":"Arjun Garg","identifier":"https://orcid.org/0009-0003-3474-0840"},"publisher":{"@type":"Organization","name":"Agorail Labs"},"datePublished":"2026-12-20","version":"1.0.0","identifier":"https://doi.org/10.5281/zenodo.25453798","license":"https://creativecommons.org/licenses/by/4.0/"}</script><script>
+    (function () {
+      try {
+        var t = localStorage.getItem('agorail-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script><link rel="stylesheet" href="/_astro/Base.xcHSscHB.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="wrap"><a class="brand" href="/" aria-label="Agorail — home"><img src="/assets/agorail-mark.svg" alt="" width="32" height="32"><span class="word">Agorail</span></a><button class="icon-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13"></path></svg></button><nav class="main-nav" id="mainNav" aria-label="Primary"><ul><li><a href="/research/" aria-current="page">Research</a></li><li><a href="/insights/">Insights</a></li><li><a href="/guides/">Guides</a></li><li><a href="/labs/">Labs</a></li><li><a href="/about/">About</a></li></ul></nav><div class="header-actions"><a class="icon-btn" href="https://github.com/agorail-labs" aria-label="Agorail Labs on GitHub" rel="noopener"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path></svg></a><button class="icon-btn" id="themeToggle" type="button" aria-label="Switch between light and dark theme" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6.5"></circle><path d="M9 2.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" stroke="none"></path></svg></button></div></div></header><script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var nav = document.getElementById('mainNav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var open = nav.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+      }
+      var theme = document.getElementById('themeToggle');
+      var syncThemeBtn = function () {
+        if (theme) {
+          theme.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark'));
+        }
+      };
+      syncThemeBtn();
+      if (theme) {
+        theme.addEventListener('click', function () {
+          var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          syncThemeBtn();
+          try { localStorage.setItem('agorail-theme', next); } catch (e) {}
+        });
+      }
+    })();
+  </script><main id="main"><section class="block"><div class="wrap"><p class="crumb"><a href="/notes/">Agorail Research Notes</a> · AGRN-0001</p><div class="read"><h1>When the Report Cannot Say Which Invoice Was Rejected: OrgnlUETR Preservation in a SEPA pain.002 Parser</h1><div class="note-meta"><dl><dt>Author</dt><dd>Arjun Garg (Agorail Labs) · ORCID <a href="https://orcid.org/0009-0003-3474-0840">0009-0003-3474-0840</a></dd><dt>Published</dt><dd>2026-12-20 · Version 1.0.0 · Upstream engineering case study</dd><dt>DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25453798">10.5281/zenodo.25453798</a> · Concept DOI <a href="https://doi.org/10.5281/zenodo.25453797">10.5281/zenodo.25453797</a></dd><dt>Subject</dt><dd>hupe1980/sepa (Rust), releases 0.10.0, 0.11.0 and 0.12.0</dd><dt>License</dt><dd>CC BY 4.0 (prose); Apache-2.0 (fixtures and example code)</dd><dt>Downloads</dt><dd><a href="https://github.com/agorail-labs/research-notes/releases/download/v1.0.0/AGRN-0001.pdf" rel="noopener">PDF</a> · <a href="https://github.com/agorail-labs/research-notes/releases/download/v1.0.0/reproducibility-package.zip" rel="noopener">Reproducibility package</a> · <a href="https://github.com/agorail-labs/research-notes/blob/main/notes/AGRN-0001-fin09a-sepa-uetr/note.md" rel="noopener">Source</a></dd></dl></div><p class="small muted">This is the formal publication, presented with its exact published title and text. An accessible presentation of the same research is at <a href="/research/payment-identity/">When a payment report loses its reference</a>. This note is not peer-reviewed.</p><article class="note-body"><h2 id="abstract">Abstract</h2>
+<p>An application that keeps a roster of payment instructions and later receives a bank status report must route each rejected payment to the correct invoice. This note reports a minimal, reproducible case in which that routing is impossible from the parsed report alone. In hupe1980/sepa 0.10.0, two schema-valid pain.002 reports that differ only in the standard <code>OrgnlUETR</code> field parsed to identical results, so neither the roster nor the parsed object can distinguish which of two otherwise identical payments was rejected. The finding was reported upstream (hupe1980/sepa#1); the maintainer implemented a broader shared design, <code>TransactionRefs</code>, in release 0.11.0. Replaying the independent reproducer fixtures against 0.11.0 shows every identity-loss case in that set closed. A fresh three-version replay executed on 2026-12-20 (§4) additionally ran the original 66-document corpus against 0.10.0, 0.11.0 and 0.12.0 with per-transaction association checks: 0.10.0 preserved 0/313 UETRs, while 0.11.0 and 0.12.0 each preserved 313/313 with correct identifier-to-transaction association — the first preserved, fully documented replay of the original corpus on the fixed versions, including the corpus on 0.12.0. The contribution is the minimal-pair construction and its controls, not the field — UETR is a standard ISO 20022 identifier — and not the fix, which is the maintainer’s design.</p>
+<h2 id="1-motivation-and-practical-relevance">1. Motivation and practical relevance</h2>
+<p>Rejection handling is where payment automation meets accounting: a rejected instruction must be matched back to the obligation it was meant to settle before anyone re-issues, refunds, or writes it off. Libraries that parse ISO 20022 reports are the layer at which that matching either survives or is silently lost. A parser that drops a distinguishing field does not produce an error; it produces two records that look the same. Downstream code then matches by position, by amount, or not at all — none of which the standards sanction. A small, exact demonstration of one such loss, with a closed upstream outcome, is useful to anyone building reconciliation on top of parsed bank reports.</p>
+<p>This note claims no production incident, no incorrect payment, no financial loss, and no prevalence for the report shape at its centre. It is a statement about what a parser must preserve, demonstrated on synthetic documents.</p>
+<h2 id="2-prior-work">2. Prior work</h2>
+<p>UETR (Unique End-to-End Transaction Reference) is an ISO 20022 UUIDv4 reference carried across the payment chain; in pain.002 it appears as <code>TxInfAndSts/OrgnlUETR [0..1]</code>. No novelty is claimed for the field. Within the library itself, sepa 0.6.0 had already added preservation of a sibling reference, <code>original_instruction_id</code> (<code>OrgnlInstrId</code>), establishing that sibling references were in scope by the maintainer’s own precedent.</p>
+<p>Before the issue was filed, a search of the hupe1980/sepa repository found <strong>zero issues and zero pull requests at all</strong> — open or closed, on any topic. Within that search scope, there was no pending equivalent fix and no competing report to duplicate; this statement covers the searches of that repository and of the profile and schema sources cited here, and no broader prior-art claim is made.</p>
+<p>Banking profiles differ on which references they mandate — CGI-MP requires EndToEndId at transaction level, and Erste Hungary’s profile makes <code>OrgnlEndToEndId</code> mandatory — which is precisely why a parser should preserve what the report actually carries rather than assume a profile.</p>
+<h2 id="3-methodology">3. Methodology</h2>
+<p>The research question was: <em>can an application identify the rejected invoice using its roster and the public parsed object alone?</em> The method is a minimal pair plus controls, all on synthetic XML against the released crate (0.10.0, pinned by crates.io checksum).</p>
+<ul>
+<li><strong>Minimal pair:</strong> two schema-valid pain.002 reports differing only in <code>OrgnlUETR</code>, over an otherwise identical two-invoice roster.</li>
+<li><strong>Original corpus (kept separate from the minimal pair):</strong> the original run parsed <strong>66 synthetic XML documents in total</strong> across all of its cases. Those 66 documents contain <strong>313 <code>&lt;OrgnlUETR&gt;</code> occurrences</strong> and <strong>100 distinct UETR values</strong> (recounted from the preserved fixtures; the corpus is included in this repository under <code>corpus66/</code> with a SHA256SUMS manifest, and the original corpus archive SHA-256 is <code>eafe36f82ea1de01e630a4e3cbe3b7219065e62dcb59bb5264da6e3e3c852438</code>; see <code>fixtures/README.md</code> in this note’s directory). 313 is an occurrence count, not a distinct-value count.</li>
+<li><strong>Permutation control:</strong> the 24 permutations of <strong>UETR-to-status assignments</strong> — four UETRs assigned to the four statuses ACSC, RJCT, PDNG and ACSP in every possible way.</li>
+<li><strong>Roster-swap control:</strong> a 100-payment roster in which the rejected entry is swapped.</li>
+<li><strong>Independent reproducer:</strong> a second, independently written reproducer — different roster, different UUIDs, 8 generated fixtures — replayed the original evidence package end to end and agreed on every comparable row.</li>
+<li><strong>Post-fix replay (0.11.0):</strong> the independent reproducer’s 8 fixtures, copied byte-identically, run against 0.11.0 (see §4 for exactly what this replay does and does not cover).</li>
+</ul>
+<h2 id="4-findings">4. Findings</h2>
+<p>In 0.10.0 the minimal pair parses identically: the distinguishing field is lost at the documented interface, so the disproof is constructive — in one of the two worlds, any roster-based routing must be wrong, and positional matching has no ordering guarantee to rest on. The 24 permutations of UETR-to-status assignments collapse to one distinct parsed result; the 100-payment roster swap is likewise indistinguishable.</p>
+<p>The issue was filed as hupe1980/sepa#1 on 19 December 2026 and closed as completed the same day (filed 2026-12-19T14:08:50Z, closed 2026-12-19T19:04:35Z, an interval of 4h 55m 45s).</p>
+<p><strong>The fix is the maintainer’s, not the author’s.</strong> hupe1980 implemented a broader shared <code>TransactionRefs</code> structure — nine keys, conflict-aware matching (<code>Matched</code> / <code>Conflict</code> / <code>Unrelated</code>), the UETR exposed as <code>refs.uetr</code> — across pain.002 and camt.052/053/054/029 in commit <code>49d6379a2c01efc1b9d0353ea949dfd101cc2cbc</code>, released as 0.11.0, with a permanent regression test (<code>orgnl_uetr_distinguishes_otherwise_identical_reports</code>) and a changelog entry “Reported in #1”. The author’s proposed single optional field, <code>original_uetr</code>, was <strong>not</strong> adopted as such.</p>
+<p><strong>0.11.0 replay — stated exactly.</strong> Replaying the <strong>independent reproducer fixtures</strong> (8 files, generated by that reproducer and copied byte-identically into the replay tree) against 0.11.0 shows every identity-loss case <strong>in that set</strong> closed: the minimal pair is distinct, the 24 permutations give 24 distinct results, the roster swap is distinguishable, and the negative control is unchanged. This replay did <strong>not</strong> re-run the original 66-fixture corpus through the parser.</p>
+<p><strong>Original corpus on the fixed versions — historical report and preserved replay.</strong> The author first reported the result for the original corpus in a public comment on issue #1 (comment 7879174605, 2026-12-20), stating that he had rerun the original 66 documents against 0.11.0 and 0.12.0 with all 313 UETRs preserved. That historical report is distinct from the fresh, preserved three-version execution recorded in the next subsection, which covers the original corpus on all three versions with per-transaction association checks and preserved outputs. The 313 figure is also recomputed directly from the preserved input fixtures (§3).</p>
+<p><strong>0.12.0 — source-level observations.</strong> Independent of any replay, the following are established: (a) the regression test is still present at the 0.12.0 head (<code>011fa561e0f96986abae256bd3b9887fba82b99a</code>); (b) the 0.12.0 changelog and the v0.11.0…v0.12.0 compare show <strong>no UETR, reader, <code>refs</code>, or pain.002 change at all</strong> — the release contains builder read-back getters, a <code>with_</code>-prefix setter rename, documentation, and a serde_json dev-dependency floor, and the compare states emitted XML is byte-identical. That is a changelog-and-compare determination, not a line-by-line diff audit of the parser source between the tags. The preservation result for 0.12.0 itself rests on the fresh, preserved replay recorded in the next subsection.</p>
+<h3 id="fresh-three-version-replay--2026-12-20">Fresh three-version replay — 2026-12-20</h3>
+<p>On 2026-12-20, a fresh three-version replay — the <strong>first preserved, fully documented replay</strong> of the original corpus — was executed in a disposable environment. It is distinct from (a) the historical original run (0.10.0), (b) the independent reproducer (0.10.0), (c) the preserved 2026-12-20 replay of the 8-fixture reproducer set against 0.11.0, and (d) the author’s earlier public comment on issue #1 (7879174605), which reported an earlier rerun of the original corpus on the fixed versions. No upstream contact was made beyond crates.io downloads.</p>
+<p><strong>Corpus integrity, verified before processing.</strong> The original corpus archive SHA-256 <code>eafe36f82ea1de01e630a4e3cbe3b7219065e62dcb59bb5264da6e3e3c852438</code> matches the preservation record kept with the original research; its internal SHA256SUMS verified with all entries OK. Ground truth was extracted from the XML inputs (Python stdlib): 66 documents, 313 <code>&lt;OrgnlUETR&gt;</code> occurrences, 100 distinct values, 342 transaction rows (29 rows carry no UETR). The independent reproducer 8-fixture set was replayed as a <strong>separate</strong> evidence set (8 documents, 210 occurrences, 101 distinct values, 211 transaction rows), byte-identical to the preserved reproducer fixtures.</p>
+<p><strong>Method.</strong> A new Rust harness (one source, three crates pinned <code>sepa =0.10.0 / =0.11.0 / =0.12.0</code>, <code>features=["serde"]</code>; cargo/rustc 1.100.1) parsed each fixture and checked association <strong>per transaction</strong>: the parsed transaction at index <em>i</em> must carry exactly the UETR the XML assigns to transaction <em>i</em> — not merely matching aggregate counts. Exact commands, lockfiles, crate checksums (0.10.0 <code>ab945438…</code>, 0.11.0 <code>80e96e45…</code>, 0.12.0 <code>6b2a9141…</code>), raw per-transaction outputs and comparison reports are included in this repository under <code>replay/</code> (harness crates, ground-truth tooling, exact commands and expected comparison outputs).</p>
+<p><strong>Results — original 66-document corpus (313 occurrences, 100 distinct):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Preserved</th>
+<th>Missing</th>
+<th>Altered</th>
+<th>Association correct</th>
+<th>Distinct parsed documents (of 66)</th>
+<th>24-permutation set distinct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.10.0</td>
+<td>0 / 313</td>
+<td>313</td>
+<td>0</td>
+<td>0 / 313</td>
+<td>27</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0.11.0</td>
+<td>313 / 313</td>
+<td>0</td>
+<td>0</td>
+<td>313 / 313</td>
+<td>63</td>
+<td>24</td>
+</tr>
+<tr>
+<td>0.12.0</td>
+<td>313 / 313</td>
+<td>0</td>
+<td>0</td>
+<td>313 / 313</td>
+<td>63</td>
+<td>24</td>
+</tr>
+</tbody>
+</table>
+<p>The remaining 0.11.0/0.12.0 “collisions” (66 → 63 distinct parsed documents) are only <code>none1–none4.xml</code>, which are byte-identical duplicate input files — identical inputs, not a parser collision. End-to-end references were preserved 6/6 in all versions (control that the harness reads the right transactions).</p>
+<p><strong>Results — independent reproducer 8-fixture set (kept separate):</strong> 0.10.0 preserved 0/210 with the minimal pair identical; 0.11.0 and 0.12.0 each preserved 210/210 with association 210/210 and the minimal pair distinct — matching the preserved 2026-12-20 0.11.0 replay results for this set exactly.</p>
+<p><strong>Negative control.</strong> Fixtures with no references parse identically in all three versions, gain no UETR (0 unexpected values on all 29 no-UETR corpus rows and the 1 no-UETR reproducer row), and are unchanged by the fix — the negative control behaves as expected in every version.</p>
+<p><strong>Summary of the fresh replay.</strong> The fresh, preserved replay confirms the preservation behaviour across all three versions: 0.10.0 preserves 0/313 UETRs, while 0.11.0 and 0.12.0 each preserve 313/313, with identifier-to-transaction association verified per transaction rather than by aggregate counts alone. The negative controls are unchanged in every version — documents without references gain no UETR — and the reproducer set results match the earlier preserved replay of that set exactly.</p>
+<p><strong>Minimal example — executed.</strong> Both crates in <code>example/</code> were executed in the same disposable environment: the 0.10.0 output (<code>uetr=&lt;not exposed by sepa 0.10.0&gt;</code>, <code>parsed documents identical: true</code>) and the 0.11.0 output (each fixture’s own UETR exposed as <code>refs.uetr</code>, <code>identical: false</code>) match <code>example/EXAMPLE_SPEC.md</code> §3 and §4 line-for-line.</p>
+<p><strong>Limitations of this replay.</strong> Association is checked by flattened document order (the parser preserves transaction order in these fixtures; parsed transaction counts matched ground truth 342/342 and 211/211 in all versions). Document distinctness uses a deterministic FNV-1a hash of the serde serialisation — adequate for collision grouping, not a cryptographic digest; SHA-256 manifests cover the inputs. Statuses and references beyond UETR/E2E/instruction were extracted but not independently adjudicated.</p>
+<h2 id="5-reproduction-instructions">5. Reproduction instructions</h2>
+<p>A minimal, self-contained developer example accompanies this note in <code>example/</code> (two pinned crates, two fixtures, expected outputs). Full steps are in this note’s <code>reproduction.md</code>. In outline:</p>
+<ol>
+<li>In <code>example/v0.10.0/</code>, run the pinned 0.10.0 crate against <code>example/fixtures/report_alpha.xml</code> and <code>report_beta.xml</code>; the parsed documents are identical and no UETR is exposed.</li>
+<li>In <code>example/v0.11.0/</code>, run the pinned 0.11.0 crate against the same fixtures; each result exposes its own UETR as <code>refs.uetr</code> and the parsed documents differ.</li>
+<li>For the full controls, use the 8 reproducer fixtures in <code>fixtures/</code> (minimal pair, mixed pair, permutation representative, 100-payment rosters, accept stress) and the counts in §3–§4.</li>
+</ol>
+<p><strong>Verification status:</strong> the example code in <code>example/</code> was executed on 2026-12-20 in a disposable environment, and both crates’ outputs match <code>example/EXAMPLE_SPEC.md</code> §3/§4 line-for-line (§4, fresh replay subsection). The underlying research results were reproduced by the independent reproducer (0.10.0), in the preserved 2026-12-20 replay (0.11.0, reproducer set), and in the fresh three-version replay of the original corpus (0.10.0 / 0.11.0 / 0.12.0).</p>
+<p>No bank data, credentials, or production system is involved; all fixtures are synthetic XML. Building the example requires a one-time crates.io fetch.</p>
+<h2 id="6-limitations">6. Limitations</h2>
+<p>The UETR-only row at the centre of the minimal pair is <strong>schema-permitted, not observed bank practice</strong>: all references in the relevant pain.002 type are optional, no at-least-one rule exists in the schema, and no official example of a UETR-only row was found. Some profiles (e.g. LHV) permit the shape; CGI-MP and Erste profiles are counter-profiles that mandate other references. The claim is therefore about what a parser must preserve, not about how often banks emit such rows. No deployment impact, incorrect payment execution, financial loss, or prevalence is claimed. A separate documentation point concerning <code>is_fully_accepted()</code> was identified during the original investigation and is deliberately not bundled into this note. Results are pinned to the named releases. The 0.12.0 preservation statement now rests on the fresh replay in §4; the separate changelog-and-compare determination in §4 remains a changelog-level statement, not a line-by-line source diff audit, and the fresh replay’s own limitations are stated with it.</p>
+<h2 id="7-attribution">7. Attribution</h2>
+<ul>
+<li><strong>Arjun Garg</strong> — discovery, experimental demonstration, independent reproduction, upstream reporting (issue #1), and independent regression checks (the 0.11.0 reproducer-fixture replay, the 313-occurrence recomputation, and the fresh three-version replay of 2026-12-20).</li>
+<li><strong>Upstream maintainer (hupe1980)</strong> — implementation of the fix: the broader shared <code>TransactionRefs</code> design, the conflict-aware matcher, the camt.052/053/054/029 extensions, and the permanent regression test.</li>
+</ul>
+<p>A personal upstream contribution incorporated by a maintainer is not adoption of Agorail Labs software, and this note does not describe it as such.</p>
+<h2 id="8-references">8. References</h2>
+<ul>
+<li>ISO 20022, pain.002.001.10 (Customer Payment Status Report), <code>TxInfAndSts/OrgnlUETR</code>.</li>
+<li>hupe1980/sepa, <a href="https://github.com/hupe1980/sepa/issues/1">issue #1</a></li>
+<li>hupe1980/sepa, <a href="https://github.com/hupe1980/sepa/commit/49d6379a2c01efc1b9d0353ea949dfd101cc2cbc">fix commit 49d6379a2c01efc1b9d0353ea949dfd101cc2cbc</a></li>
+<li>hupe1980/sepa, <a href="https://github.com/hupe1980/sepa/releases">releases (0.10.0, 0.11.0, 0.12.0)</a></li>
+<li>hupe1980/sepa, <a href="https://github.com/hupe1980/sepa/blob/011fa561e0f96986abae256bd3b9887fba82b99a/CHANGELOG.md">CHANGELOG at 0.12.0 head 011fa561e0f96986abae256bd3b9887fba82b99a</a></li>
+<li>hupe1980/sepa, <a href="https://github.com/hupe1980/sepa/compare/v0.11.0...v0.12.0">compare v0.11.0…v0.12.0</a></li>
+<li>Garg, A. Original research record, Agorail Labs, December 2026. The 66-document corpus and the three-version replay tooling are included in this repository (<code>corpus66/</code>, <code>replay/</code>); the original corpus archive SHA-256 is <code>eafe36f82ea1de01e630a4e3cbe3b7219065e62dcb59bb5264da6e3e3c852438</code>.</li>
+</ul>
+<h2 id="citation-metadata">Citation metadata</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bibtex"><code><span class="line"><span style="color:#F97583">@misc</span><span style="color:#E1E4E8">{</span><span style="color:#B392F0">garg2026agrn0001</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  author</span><span style="color:#E1E4E8">       = </span><span style="color:#9ECBFF">{</span><span style="color:#E1E4E8">Garg, Arjun</span><span style="color:#9ECBFF">}</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  title</span><span style="color:#E1E4E8">        = </span><span style="color:#9ECBFF">{</span><span style="color:#E1E4E8">When the Report Cannot Say Which Invoice Was Rejected:</span></span>
+<span class="line"><span style="color:#E1E4E8">                  OrgnlUETR Preservation in a SEPA pain.002 Parser</span><span style="color:#9ECBFF">}</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  year</span><span style="color:#E1E4E8">         = </span><span style="color:#9ECBFF">{</span><span style="color:#E1E4E8">2026</span><span style="color:#9ECBFF">}</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  publisher</span><span style="color:#E1E4E8">    = </span><span style="color:#9ECBFF">{</span><span style="color:#E1E4E8">Agorail Labs</span><span style="color:#9ECBFF">}</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  note</span><span style="color:#E1E4E8">         = </span><span style="color:#9ECBFF">{</span><span style="color:#E1E4E8">Agorail Research Notes (AGRN), AGRN-0001, v1.0.0, 20 December 2026.</span></span>
+<span class="line"><span style="color:#E1E4E8">                  ORCID: 0009-0003-3474-0840.</span></span>
+<span class="line"><span style="color:#E1E4E8">                  Upstream issue: hupe1980/sepa#1; fix in sepa 0.11.0 by the maintainer.</span><span style="color:#9ECBFF">}</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+</article><p class="small muted">BibTeX citation metadata is included in the note itself, in its Citation metadata section above.</p></div></div></section></main><footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="/" aria-label="Agorail — home"><img src="/assets/agorail-mark.svg" alt="" width="30" height="30"><span class="word">Agorail</span></a><p class="small muted" style="margin-top:.85rem; max-width:21rem">Where commerce meets payments. Agorail Labs is the research and open-source engineering initiative within Agorail.</p></div><nav aria-label="Explore"><p class="f-head">Explore</p><ul><li><a href="/research/">Research</a></li><li><a href="/insights/">Insights</a></li><li><a href="/guides/">Guides</a></li><li><a href="/labs/">Agorail Labs</a></li><li><a href="/about/">About</a></li></ul></nav><nav aria-label="Research record"><p class="f-head">Research record</p><ul><li><a href="/notes/">Agorail Research Notes</a></li><li><a href="/demos/">Interactive demos</a></li><li><a href="/standards/">Standards work</a></li><li><a href="/reproductions/">Reproductions</a></li></ul></nav><nav aria-label="Participate"><p class="f-head">Participate</p><ul><li><a href="/contribute/">Contribute</a></li><li><a href="https://github.com/agorail-labs" rel="noopener">GitHub</a></li><li><a href="/feed.xml">RSS — Research Notes</a></li></ul></nav></div><div class="footer-note"><span>© 2026 Agorail Labs. Research prose CC BY 4.0; code and fixtures Apache-2.0, unless a project states otherwise.</span><span>Fonts: Source Serif 4, Inter, IBM Plex Mono — open-source, self-hosted (<a href="/fonts/licenses/INTER-LICENSE">licenses</a>).</span></div></div></footer></body></html>
