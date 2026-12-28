@@ -303,6 +303,7 @@ export const items: ResearchItem[] = [
     found: [
       'The Q1 cases were independently reproduced (issue #1 of the demo repository): all four cases, plus a previously untested branch exercised in both directions.',
       'The reproduction raised an open question about bank_trace scope — whether it should show only what the gateway sent, or also the authority’s reply, which was the deciding input in each pair. That question remains open.',
+      'Cited by another specification: Justin Kintzele’s draft-kintzele-agentproto-lora-idempotent-mailbox-01 (13 December 2026) cites the authorization-freshness draft (Arjun Garg) in its Section 3.7, where an operation’s lifecycle is separated into checkpoint approval / execution authorization, operation execution, and outcome-receipt retrieval, and again in Section 6 at the execution/retrieval boundary; the citation and the “Garg, A.” reference are retained unchanged in -02 (19 December 2026). The citation is informative, in an individual draft by a collaborator in the same public discussion — not a normative dependency, deployment, or working-group adoption. One inaccuracy is noted for the record: the reference gives the freshness draft’s title as “Authorization Freshness and Checkpoint Responses Across Multi-Hop Agent Dialogs”; the actual title of -01 and of the current -03 is “Authorization Freshness and Checkpoint Attribution in Agent Dialogs: Requirements from a Payments Case”.',
     ],
     limitations: [
       'Simulated parties and records throughout. The demo is not an implementation of the full agentproto draft.',
@@ -312,6 +313,8 @@ export const items: ResearchItem[] = [
       { label: 'agentproto-freshness-demo repository', href: 'https://github.com/agorail-labs/agentproto-freshness-demo' },
       { label: 'Independent reproduction — issue #1 (Poke-nushi)', href: 'https://github.com/agorail-labs/agentproto-freshness-demo/issues/1' },
       { label: 'ietf-wg-agentproto issue #101', href: 'https://github.com/ietf-wg-agentproto/agentic-ai-usecases-requirements/issues/101' },
+      { label: 'draft-kintzele-agentproto-lora-idempotent-mailbox-02, Section 3.7 — cites the authorization-freshness draft (citation first published in -01)', href: 'https://datatracker.ietf.org/doc/html/draft-kintzele-agentproto-lora-idempotent-mailbox-02#section-3.7' },
+      { label: 'draft-garg-agentproto-authorization-freshness-03 (current revision)', href: 'https://datatracker.ietf.org/doc/html/draft-garg-agentproto-authorization-freshness-03' },
     ],
   },
   {
